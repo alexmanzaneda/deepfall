@@ -1,0 +1,61 @@
+# ---------------------------------------------------------------
+# Material de la asignatura: NO se publica (el repo es portfolio)
+# ---------------------------------------------------------------
+enunciados/
+AsteroidRunner/
+
+# Entregables generados aparte (zip de entrega, vídeo demo, binarios)
+*.zip
+*.avi
+Binari/
+Entrega/
+
+# ---------------------------------------------------------------
+# Unity: carpetas generadas (en cualquier subcarpeta)
+# ---------------------------------------------------------------
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Mm]emoryCaptures/
+**/[Rr]ecordings/
+
+# Unity: ficheros generados
+sysinfo.txt
+crashlytics-buildid.txt
+*.unitypackage
+*.apk
+*.aab
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+**/[Aa]ssets/AssetStoreTools*
+**/[Aa]ssets/Plugins/Editor/JetBrains*
+**/[Aa]ssets/StreamingAssets/aa.meta
+**/[Aa]ssets/StreamingAssets/aa/*
+
+# ---------------------------------------------------------------
+# IDEs (Unity regenera .sln y .csproj al abrir el proyecto)
+# ---------------------------------------------------------------
+.idea/
+.vs/
+.vscode/
+*.sln
+*.slnx
+*.csproj
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
