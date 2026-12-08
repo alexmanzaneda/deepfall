@@ -1,0 +1,151 @@
+% =====================================================================
+%  3. Descripció del projecte
+%  L'enunciat demana que la memòria sigui autocontinguda: s'ha de poder
+%  entendre com es juga i què fa el joc només llegint aquest apartat.
+%  Cada entitat del joc ha d'anar acompanyada d'una imatge.
+%  Res de llistes sense explicació: cada llista necessita text al voltant.
+% =====================================================================
+\section{Descripció del projecte}
+
+\subsection{Descripció breu}
+
+% Objectius del joc i principals trets característics.
+% Idees de partida: rail shooter submarí, descens per biomes fins a l'abisme,
+% criatures abissals inventades, estil low-poly de colors plans.
+\pendent{objectiu del joc, ambientació i trets que el caracteritzen.}
+
+\subsection{Instruccions de joc}
+
+\pendent{com es juga: objectiu, què fa perdre una vida, com es guanya.}
+
+La taula~\ref{tab:controls} resumeix els controls.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.8\textwidth}{>{\bfseries}l X}
+\toprule
+Control & Acció \\
+\midrule
+W A S D & Moure la nau dins de l'espai limitat al voltant del raïl \\
+Ratolí & Apuntar \\
+Clic esquerre & Disparar el làser \\
+Clic dret & Llançar una bomba \\
+\pendent{tecla} & Barrel roll \\
+Esc & \pendent{pausa o tornar al menú principal} \\
+0 / 1 / 2 / 3 & Anar a l'inici, al checkpoint 1, al checkpoint 2 o al boss \\
+\bottomrule
+\end{tabularx}
+\caption{Controls del joc.}
+\label{tab:controls}
+\end{table}
+
+\subsection{Diagrama de finestres i flowchart}
+
+\figura{diagrama-finestres.png}{Diagrama de finestres: menú, joc i crèdits.}{fig:finestres}
+
+\pendent{comentar la figura~\ref{fig:finestres}: com es passa d'una pantalla a una altra.}
+
+\figura{flowchart.png}{Flowchart d'una partida.}{fig:flowchart}
+
+\pendent{comentar la figura~\ref{fig:flowchart}: vides, checkpoints, game over i victòria.}
+
+\subsection{Funcionalitats implementades}
+
+\pendent{introducció breu a l'apartat.}
+
+% Per a cada entitat: què és, com es comporta, com interactua amb el jugador
+% i quin feedback visual i sonor té (l'enunciat penalitza que una entitat
+% simplement desaparegui).
+
+\subsubsection{Nau del jugador}
+
+\figura[0.5\textwidth]{nau.png}{Nau del jugador.}{fig:nau}
+
+\pendent{moviment al voltant del raïl, apuntat, làser, bombes, barrel roll, escut i vides (figura~\ref{fig:nau}).}
+
+\subsubsection{Enemic 1: \pendent{nom}}
+
+\figura[0.5\textwidth]{enemic-1.png}{\pendent{nom de l'enemic 1}.}{fig:enemic1}
+
+\pendent{comportament, atacs, vida, ítems que deixa i feedback en morir.}
+
+\subsubsection{Enemic 2: \pendent{nom}}
+
+\figura[0.5\textwidth]{enemic-2.png}{\pendent{nom de l'enemic 2}.}{fig:enemic2}
+
+\pendent{comportament, atacs, vida, ítems que deixa i feedback en morir.}
+
+\subsubsection{Enemic 3: \pendent{nom}}
+
+\figura[0.5\textwidth]{enemic-3.png}{\pendent{nom de l'enemic 3}.}{fig:enemic3}
+
+\pendent{comportament, atacs, vida, ítems que deixa i feedback en morir.}
+
+\subsubsection{Boss: \pendent{nom}}
+
+\figura[0.6\textwidth]{boss.png}{\pendent{nom del boss}.}{fig:boss}
+
+\pendent{fases, patrons d'atac, barra de vida i què passa en derrotar-lo.}
+
+\subsubsection{Ítems}
+
+\figura[0.5\textwidth]{item-supply-ring.png}{Supply Ring.}{fig:supply-ring}
+
+\pendent{Supply Ring: quanta part de l'escut restaura i com es mostra en recollir-lo.}
+
+\figura[0.5\textwidth]{item-laser-upgrade.png}{Laser upgrade.}{fig:laser-upgrade}
+
+\pendent{Laser upgrade: com millora el làser i com es perd en morir.}
+
+\figura[0.5\textwidth]{item-3.png}{\pendent{nom del tercer ítem}.}{fig:item3}
+
+\pendent{tercer ítem: què fa.}
+
+\subsubsection{Obstacles}
+
+\figura[0.5\textwidth]{obstacles.png}{Obstacles que cal esquivar.}{fig:obstacles}
+
+\pendent{els dos obstacles, com s'esquiven i quin mal fan.}
+
+\subsubsection{Elements decoratius}
+
+\figura{decorat.png}{Elements decoratius del nivell.}{fig:decorat}
+
+\pendent{quins elements hi ha, amb quins es pot col·lidir i quin mal fan.}
+
+\subsubsection{Nivell i checkpoints}
+
+\figura{nivell.png}{Vista del nivell.}{fig:nivell}
+
+\pendent{estructura del nivell de 5 minuts, biomes, on són els checkpoints i què fan les tecles 0--3.}
+
+\subsubsection{Interfície (HUD)}
+
+\figura{hud.png}{Interfície durant la partida.}{fig:hud}
+
+\pendent{com es mostren l'escut, les vides i les bombes.}
+
+\subsubsection{Pantalles}
+
+\figura{menu.png}{Menú principal.}{fig:menu}
+
+\figura{credits.png}{Pantalla de crèdits.}{fig:credits}
+
+\pendent{menú, joc i crèdits; com es torna al menú des del joc.}
+
+\subsubsection{So i música}
+
+\pendent{música de cada pantalla, efectes de so per a cada interacció i d'on surten (llicències).}
+
+\subsubsection{Game feel}
+
+\pendent{partícules, animacions, sacsejades de càmera, transicions i altres recursos de feedback.}
+
+\subsection{Decisions preses i desestimades}
+
+% Decisions ja preses (vegeu CLAUDE.md), a explicar amb el seu perquè:
+%  - temàtica submarina sense física d'aigua (només visual)
+%  - nivell fix en lloc de procedural, perquè checkpoints i tecles 0-3 siguin deterministes
+%  - la càmera penja del raïl i no de la nau
+%  - estil low-poly de colors plans i assets només CC0 o propis
+\pendent{decisions de disseny i tècniques, i alternatives descartades amb el motiu.}

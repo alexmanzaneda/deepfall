@@ -1,4 +1,4 @@
-# Sprint 00 · 16/11 – 22/11 · Preparación
+# Sprint 00 · 17/11 – 22/11 · Preparación
 
 **Objetivo del sprint:** tener el proyecto Unity creado, la organización montada y una nave que avance por el raíl y se mueva con WASD.
 **Milestone:** <pendiente de crear>

@@ -27,7 +27,7 @@ Usamos un **Scrum ligero adaptado a un equipo de dos personas**:
 
 ### Por qué esta metodología (justificación para la memoria)
 
-- Con poco más de 4 semanas (del 16/11 al 18/12) y dos personas, un sprint semanal da un punto de control frecuente sin burocracia.
+- Con cinco semanas (del 17/11 al 18/12) y dos personas, un sprint semanal da un punto de control frecuente sin burocracia.
 - Uno de los dos está aprendiendo Unity. Las tareas pequeñas y comprobables ("dale a Play y deberías ver X") reducen el riesgo de bloquearse.
 - El enunciado pide un juego jugable sí o sí (sin reglas o sin reinicio = 0). Por eso priorizamos tener **cada semana algo que funcione de principio a fin** antes que pulir.
 

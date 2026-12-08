@@ -1,0 +1,75 @@
+% =====================================================================
+%  Diagrama de Gantt previst (docs/metodologia/planificacion.md).
+%  Eix X en dies des del dimarts 17/11/2026 (dia 0) fins al 18/12 (dia 31).
+%    \gbar{fila}{dia inici}{dia final, exclòs}{color}{etiqueta}
+%    \ggrup{fila}{títol del grup}
+%    \gfita{fila}{dia}{etiqueta}
+% =====================================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  \def\dw{0.32}   % amplada d'un dia (cm)
+  \def\rh{0.42}   % alçada d'una fila (cm)
+  \def\lw{5.3}    % amplada de la columna d'etiquetes (cm)
+  \def\nd{32}     % dies totals
+  \def\nr{29}     % files totals
+
+  \newcommand{\gbar}[5]{%
+    \node[anchor=west] at (-\lw,-#1*\rh) {#5};
+    \fill[#4] (#2*\dw,-#1*\rh-0.14) rectangle (#3*\dw,-#1*\rh+0.14);}
+  \newcommand{\ggrup}[2]{%
+    \node[anchor=west,font=\footnotesize\bfseries] at (-\lw,-#1*\rh) {#2};}
+  \newcommand{\gfita}[3]{%
+    \node[anchor=west] at (-\lw,-#1*\rh) {#3};
+    \fill[black] (#2*\dw,-#1*\rh) +(0,0.15) -- +(0.15,0) -- +(0,-0.15) -- +(-0.15,0) -- cycle;}
+
+  % Quadrícula: inici de cada sprint
+  \foreach \x/\lab in {0/17-11, 6/23-11, 13/30-11, 20/07-12, 27/14-12, 31/18-12} {
+    \draw[gray!40] (\x*\dw,0) -- (\x*\dw,-\nr*\rh-0.3);
+    \node[anchor=south,font=\scriptsize] at (\x*\dw,0) {\lab};
+  }
+  \draw[gray!40] (\nd*\dw,0) -- (\nd*\dw,-\nr*\rh-0.3);
+  % Congelació de funcionalitats (dimecres 16/12)
+  \draw[red!70,dashed] (29*\dw,0) -- (29*\dw,-\nr*\rh-0.3);
+
+  \ggrup{1}{Sprints}
+  \gbar{2}{0}{6}{gray!60}{S0 Preparació}
+  \gbar{3}{6}{13}{gray!60}{S1 Nau i combat}
+  \gbar{4}{13}{20}{gray!60}{S2 Regles del joc}
+  \gbar{5}{20}{27}{gray!60}{S3 Nivell, boss i so}
+  \gbar{6}{27}{32}{gray!60}{S4 Poliment i lliurament}
+
+  \ggrup{7}{Jugador (A)}
+  \gbar{8}{0}{6}{blue!55}{Raïl i moviment}
+  \gbar{9}{6}{13}{blue!55}{Apuntat, làser, bombes, roll}
+  \gbar{10}{13}{20}{blue!55}{Escut, HUD, ítems, pantalles}
+  \gbar{11}{20}{27}{blue!55}{Checkpoints, tecles 0--3, fosos}
+  \gbar{12}{27}{29}{blue!55}{Game feel}
+
+  \ggrup{13}{Món (B)}
+  \gbar{14}{0}{6}{teal!60}{Art i fitxa de Star Fox 64}
+  \gbar{15}{6}{13}{teal!60}{Ambient, decorat, enemic 1}
+  \gbar{16}{13}{20}{teal!60}{Enemics 2--3, ítems, obstacles}
+  \gbar{17}{20}{27}{teal!60}{Nivell i boss}
+  \gbar{18}{27}{29}{teal!60}{Coherència visual}
+
+  \ggrup{19}{Compartit (A+B)}
+  \gbar{20}{20}{27}{orange!70}{So i música}
+  \gbar{21}{27}{29}{orange!70}{Correcció d'errors}
+  \gbar{22}{29}{30}{orange!70}{Build i vídeo}
+
+  \ggrup{23}{Memòria (A+B)}
+  \gbar{24}{0}{6}{violet!55}{Portada, índex, fitxa SF64}
+  \gbar{25}{6}{13}{violet!55}{Diagrames de pantalles i flux}
+  \gbar{26}{13}{20}{violet!55}{Descripció i instruccions}
+  \gbar{27}{20}{27}{violet!55}{Entitats i metodologia}
+  \gbar{28}{30}{31}{violet!55}{Versió final i format}
+
+  \gfita{29}{13}{Fites: v0.1, v0.2, v0.3, v1.0}
+  \fill[black] (20*\dw,-29*\rh) +(0,0.15) -- +(0.15,0) -- +(0,-0.15) -- +(-0.15,0) -- cycle;
+  \fill[black] (27*\dw,-29*\rh) +(0,0.15) -- +(0.15,0) -- +(0,-0.15) -- +(-0.15,0) -- cycle;
+  \fill[black] (31.5*\dw,-29*\rh) +(0,0.15) -- +(0.15,0) -- +(0,-0.15) -- +(-0.15,0) -- cycle;
+\end{tikzpicture}
+\caption{Diagrama de Gantt previst. Cada columna és un sprint d'una setmana. La línia vermella discontínua marca la congelació de funcionalitats (16/12) i els rombes, les versions.}
+\label{fig:gantt-previst}
+\end{figure}

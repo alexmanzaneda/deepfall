@@ -1,0 +1,157 @@
+% =====================================================================
+%  Memòria de l'Exercici 3D (VJ, FIB-UPC, 2026/27 Q1) — Deepfall
+%  Compilar des d'aquesta carpeta:  latexmk -pdf memoria.tex
+% =====================================================================
+\documentclass[a4paper,12pt]{article}
+
+% === Paquets ===
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[catalan]{babel}
+\usepackage{a4wide}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{setspace}
+\usepackage{parskip}      % separa paràgrafs amb espai, sense haver de fer servir \\
+\usepackage{hyperref}     % sempre l'últim
+
+% L'índex: subseccions sense negreta
+\renewcommand{\cftsubsecfont}{\normalfont}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    filecolor=black,
+    urlcolor=blue
+}
+
+% Fragments de codi C#
+\lstset{
+    language=[Sharp]C,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    captionpos=b
+}
+
+% === Estil de pàgina ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{UPC -- FIB}
+\fancyhead[R]{Videojocs -- Exercici 3D}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+
+% === Estil de seccions ===
+\titleformat{\section}{\Large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+
+% === Ordres pròpies ===
+
+% Text pendent d'escriure. Surt en vermell al PDF perquè es vegi què falta.
+% Abans de lliurar:  grep -rn "\\pendent" docs/memoria   ha de donar 0 resultats.
+\newcommand{\pendent}[1]{\textcolor{red}{\textit{[PENDENT: #1]}}}
+
+% Figura numerada amb llegenda i etiqueta. Si la imatge encara no existeix,
+% dibuixa un requadre amb el nom del fitxer que falta.
+%   \figura[amplada]{fitxer.png}{Llegenda}{fig:etiqueta}
+% Recordeu: tota figura s'ha de citar i comentar al text (figura~\ref{fig:etiqueta}).
+\newcommand{\figura}[4][0.8\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{images/#2}{%
+      \includegraphics[width=#1]{images/#2}%
+    }{%
+      \fbox{\parbox[c][4cm][c]{#1}{\centering
+        \textcolor{red}{\textit{Falta la imatge}}\\[2pt]
+        \texttt{images/\detokenize{#2}}}}%
+    }
+    \caption{#3}
+    \label{#4}
+  \end{figure}}
+
+% Logo de la portada: la imatge si existeix; si no, un requadre amb el nom.
+\newcommand{\logo}[2]{%
+  \IfFileExists{images/#1}{%
+    \includegraphics[height=2.2cm]{images/#1}%
+  }{%
+    \fbox{\parbox[c][2cm][c]{4cm}{\centering\footnotesize
+      \textcolor{red}{#2}\\\texttt{images/\detokenize{#1}}}}%
+  }}
+
+\begin{document}
+
+% === Portada ===
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\rule{\textwidth}{1.2pt}\par
+\vspace{0.45cm}
+{\large\bfseries UNIVERSITAT POLITÈCNICA DE CATALUNYA\par}
+\vspace{0.12cm}
+{\normalsize FACULTAT D'INFORMÀTICA DE BARCELONA\par}
+\vspace{0.45cm}
+\rule{\textwidth}{0.5pt}\par
+\vspace{1cm}
+\logo{logo-fib.png}{Logo FIB}\hspace{1.5cm}\logo{logo-upc.png}{Logo UPC}\par
+
+\vspace{1.8cm}
+{\Huge\bfseries Deepfall\par}
+\vspace{0.65cm}
+{\LARGE Memòria de l'Exercici 3D\par}
+\vspace{0.45cm}
+{\Large\itshape Un rail shooter submarí inspirat en Star Fox 64\par}
+
+\vfill
+\begin{tabular}{r@{\hspace{0.6cm}}l}
+\textbf{Assignatura:} & Videojocs (VJ) \\
+\textbf{Pràctica:} & Exercici 3D \\
+\textbf{Professor tutor:} & Antonio Chica \\
+\textbf{Curs acadèmic:} & 2026--2027, Q1
+\end{tabular}
+
+\vspace{1.2cm}
+{\normalsize Álex Manzaneda \quad Sara Vidal\par}
+
+\vspace{1.2cm}
+{\normalsize 18 de desembre de 2026\par}
+\vspace{0.8cm}
+\rule{\textwidth}{1.2pt}\par
+\end{titlepage}
+
+% === Índex ===
+% Interlineat 1,15: l'enunciat demana que no superi 1,5.
+\setstretch{1.15}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\newpage
+
+% === Apartats (numerats tal com demana l'enunciat, a partir de "El joc") ===
+\input{seccions/01-el-joc}
+\newpage
+\input{seccions/02-descripcio}
+\newpage
+\input{seccions/03-metodologia}
+\newpage
+\input{seccions/04-conclusions}
+\newpage
+\input{seccions/05-bibliografia}
+
+\end{document}

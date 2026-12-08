@@ -59,3 +59,32 @@ crashlytics-buildid.txt
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ---------------------------------------------------------------
+# LaTeX (memoria): ficheros que genera la compilación
+# ---------------------------------------------------------------
+*.aux
+*.toc
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.lof
+*.lot
+*.dvi
+*.ps
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Editores (.vscode/ e .idea/ ya están arriba)
+*.swp
+*.swo
+
+# Ficheros de traza (demasiado grandes para GitHub)
+*.prv
