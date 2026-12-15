@@ -10,6 +10,7 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
+        Music.Play(Sfx.Bank.musicMenu);
         playButton.onClick.AddListener(Play);
         creditsButton.onClick.AddListener(() => ScreenFader.Load(SceneNames.Credits));
         quitButton.onClick.AddListener(Application.Quit); // en el editor no hace nada

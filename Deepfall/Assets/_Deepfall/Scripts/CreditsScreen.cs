@@ -7,7 +7,11 @@ public class CreditsScreen : MonoBehaviour
 {
     public Button menuButton;
 
-    void Start() => menuButton.onClick.AddListener(GoToMenu);
+    void Start()
+    {
+        menuButton.onClick.AddListener(GoToMenu);
+        Music.Play(Sfx.Bank.musicMenu); // la misma que en el menú: entre los dos no se corta
+    }
 
     void Update()
     {

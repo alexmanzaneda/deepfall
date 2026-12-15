@@ -11,6 +11,10 @@ public class Health : MonoBehaviour, IDamageable
     [Tooltip("Efecto de partículas que aparece al morir")]
     public GameObject deathEffect;
 
+    [Header("Sonido (vacío = el genérico de los enemigos)")]
+    public AudioClip hurtSound;
+    public AudioClip deathSound;
+
     public int Current { get; private set; }
 
     // Mientras sea true, el daño no le afecta (por ejemplo, el boss antes de empezar el combate)
@@ -34,12 +38,14 @@ public class Health : MonoBehaviour, IDamageable
         Damaged?.Invoke();
 
         if (Current == 0) Die();
+        else Sfx.Play(hurtSound != null ? hurtSound : Sfx.Bank.enemyHurt);
     }
 
     void Die()
     {
         if (deathEffect != null)
             Instantiate(deathEffect, transform.position, Quaternion.identity);
+        Sfx.Play(deathSound != null ? deathSound : Sfx.Bank.enemyDeath);
 
         Died?.Invoke();
         Destroy(gameObject);

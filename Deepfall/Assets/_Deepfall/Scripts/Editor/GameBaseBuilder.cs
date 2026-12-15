@@ -16,6 +16,8 @@ public static class GameBaseBuilder
     const string Prefabs = Root + "/Prefabs";
     const string Scenes = Root + "/Scenes";
 
+    internal const string ControlsHelp =
+        "WASD mover   ·   Ratón apuntar   ·   Clic izquierdo láser   ·   Clic derecho bomba   ·   Espacio barrel roll   ·   Esc pausa";
     static readonly Color Water = new Color(0.02f, 0.16f, 0.24f);
     static readonly Color Cyan = new Color(0.45f, 1f, 0.95f);
     static readonly Color Orange = new Color(1f, 0.62f, 0.18f);
@@ -179,7 +181,7 @@ public static class GameBaseBuilder
         menu.quitButton = CreateButton(root, "Quit", "Salir", new Vector2(0, -190));
 
         CreateText(root, "Help",
-            "WASD mover   ·   Ratón apuntar   ·   Clic izquierdo láser   ·   Esc pausa",
+            ControlsHelp,
             28, TextAnchor.LowerCenter, new Vector2(0.5f, 0f), new Vector2(0, 50), new Vector2(1800, 50));
 
         EditorSceneManager.SaveScene(scene, ScenePath(SceneNames.Menu));
@@ -307,7 +309,7 @@ public static class GameBaseBuilder
     }
 
     // Estallido de cubitos: encaja con el estilo low-poly.
-    static GameObject ParticlePrefab(string name, Color color, int count, float speed, float size, float life)
+    internal static GameObject ParticlePrefab(string name, Color color, int count, float speed, float size, float life)
     {
         if (TryLoad(name, out var existing)) return existing;
 
@@ -353,7 +355,7 @@ public static class GameBaseBuilder
         return Save(go);
     }
 
-    static void Kinematic(GameObject go, bool smooth = false)
+    internal static void Kinematic(GameObject go, bool smooth = false)
     {
         var body = go.AddComponent<Rigidbody>();
         body.isKinematic = true;
@@ -362,7 +364,7 @@ public static class GameBaseBuilder
         if (smooth) body.interpolation = RigidbodyInterpolation.Interpolate;
     }
 
-    static void Part(GameObject parent, PrimitiveType type, string name, Vector3 pos, Vector3 euler, Vector3 scale, Material mat)
+    internal static void Part(GameObject parent, PrimitiveType type, string name, Vector3 pos, Vector3 euler, Vector3 scale, Material mat)
     {
         var go = GameObject.CreatePrimitive(type);
         go.name = name;
@@ -374,13 +376,13 @@ public static class GameBaseBuilder
         go.GetComponent<Renderer>().sharedMaterial = mat;
     }
 
-    static bool TryLoad(string name, out GameObject prefab)
+    internal static bool TryLoad(string name, out GameObject prefab)
     {
         prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "/" + name + ".prefab");
         return prefab != null;
     }
 
-    static GameObject Save(GameObject go)
+    internal static GameObject Save(GameObject go)
     {
         var prefab = PrefabUtility.SaveAsPrefabAsset(go, Prefabs + "/" + go.name + ".prefab");
         Object.DestroyImmediate(go);
@@ -388,9 +390,9 @@ public static class GameBaseBuilder
     }
 
     static Material Lit(string name, Color color) => GetMaterial(name, color, "Universal Render Pipeline/Lit");
-    static Material Unlit(string name, Color color) => GetMaterial(name, color, "Universal Render Pipeline/Unlit");
+    internal static Material Unlit(string name, Color color) => GetMaterial(name, color, "Universal Render Pipeline/Unlit");
 
-    static Material GetMaterial(string name, Color color, string shader)
+    internal static Material GetMaterial(string name, Color color, string shader)
     {
         string path = Materials + "/" + name + ".mat";
         var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -501,11 +503,11 @@ public static class GameBaseBuilder
 
     // ==================== utilidades ====================
 
-    static string ScenePath(string name) => Scenes + "/" + name + ".unity";
+    internal static string ScenePath(string name) => Scenes + "/" + name + ".unity";
 
     static bool SceneExists(string name) => AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath(name)) != null;
 
-    static T GetOrAdd<T>(GameObject go) where T : Component =>
+    internal static T GetOrAdd<T>(GameObject go) where T : Component =>
         go.TryGetComponent<T>(out var existing) ? existing : go.AddComponent<T>();
 
     static void DestroyIfExists(string name)
@@ -514,7 +516,7 @@ public static class GameBaseBuilder
         if (go != null) Object.DestroyImmediate(go);
     }
 
-    static void EnsureFolder(string parent, string child)
+    internal static void EnsureFolder(string parent, string child)
     {
         if (!AssetDatabase.IsValidFolder(parent + "/" + child))
             AssetDatabase.CreateFolder(parent, child);

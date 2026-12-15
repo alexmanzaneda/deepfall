@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f06d560191c6834db3d30fdbaf4afb4, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier: Assembly-CSharp::SoundBank
+  laser: {fileID: 8300000, guid: 2cfce1fa1763f724ea8fa1c40453ed13, type: 3}
+  impact: {fileID: 8300000, guid: 952173a75965ad74b8171c1e2d97d46c, type: 3}
+  shipHurt: {fileID: 8300000, guid: 0a6b2d4e385c57344b2c06dc9ac49d9a, type: 3}
+  shipExplosion: {fileID: 8300000, guid: 094edfd7506b6964f9dab2587085290c, type: 3}
+  bombLaunch: {fileID: 8300000, guid: 878db75845b314b41845f4a0e599584d, type: 3}
+  bombExplosion: {fileID: 8300000, guid: 47fb99ef06de90d468df3ecfd9777265, type: 3}
+  bombEmpty: {fileID: 8300000, guid: 9438235a80647f648b066b114557b2c1, type: 3}
+  barrelRoll: {fileID: 8300000, guid: c0b09aaedd8576840876a5f85669a4c7, type: 3}
+  enemyHurt: {fileID: 8300000, guid: 4879ee735e451b943b92b25abe1cb6bd, type: 3}
+  enemyDeath: {fileID: 8300000, guid: a64a92de3516e3d498ffe787c538937a, type: 3}
+  enemyShoot: {fileID: 8300000, guid: da3f5cc46cb85854f894b86c6a72cbf7, type: 3}
+  enemyRam: {fileID: 8300000, guid: 58a96c98078208145b9657c14828fa46, type: 3}
+  enemyCharge: {fileID: 8300000, guid: 57ff5faf8641a934994e5d0a9ea643d8, type: 3}
+  obstacle: {fileID: 8300000, guid: 7b4a754565b4d14448d61ab92d7d2317, type: 3}
+  ventEruption: {fileID: 8300000, guid: 523187928447a5644b6a903ee0b5c2c2, type: 3}
+  pickupShield: {fileID: 8300000, guid: c9822ca1b6874f04699f83a2824051d6, type: 3}
+  pickupLaser: {fileID: 8300000, guid: 22bedbd6e9606f24fabc09f2b177c35b, type: 3}
+  pickupBomb: {fileID: 8300000, guid: 7977026bfc4ecd44e82dee1158703057, type: 3}
+  bossWarning: {fileID: 8300000, guid: be87a420e539e8045918aba2d6b90045, type: 3}
+  bossRoar: {fileID: 8300000, guid: 364d39ba96605104fb9d63dcade3d127, type: 3}
+  bossAttack: {fileID: 8300000, guid: 23eacacb2f1454743aeac417e16dd709, type: 3}
+  bossPhase: {fileID: 8300000, guid: 5ab5a2e6866ac23408ae3d48e63bf51a, type: 3}
+  bossArmor: {fileID: 8300000, guid: 22beb3eff2fdc474db8b522085236090, type: 3}
+  bossDeath: {fileID: 8300000, guid: 90f107fedda202445a81fa58d7762414, type: 3}
+  checkpoint: {fileID: 8300000, guid: 3cb331665cb808d47b4e0e8da0b4d90b, type: 3}
+  gameOver: {fileID: 8300000, guid: de73713511e4ae14ca023631dd1ed282, type: 3}
+  victory: {fileID: 8300000, guid: 1259eba7419260b43b68a3a5dcbe596a, type: 3}
+  uiClick: {fileID: 8300000, guid: bb5fa3bd190390c4ca1197de0651bcee, type: 3}
+  uiHover: {fileID: 8300000, guid: d847e6a02124f7b4dabb57ad85bc5638, type: 3}
+  musicMenu: {fileID: 8300000, guid: d3d264e513e09634d9b38f57c8c234ad, type: 3}
+  musicLevel: {fileID: 8300000, guid: 14b28be8cc23d5948ad9d7ca5aae8b8d, type: 3}
+  musicBoss: {fileID: 8300000, guid: 8adac143d42cb7d45adc7780d6241ad3, type: 3}

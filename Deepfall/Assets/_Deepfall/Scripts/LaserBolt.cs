@@ -37,6 +37,9 @@ public class LaserBolt : MonoBehaviour
         // Destroy con un segundo parámetro no destruye ya: programa la destrucción
         // para dentro de 'lifetime' segundos. Así ningún rayo se queda vivo para siempre.
         Destroy(gameObject, lifetime);
+
+        // Con disparo doble nacen dos rayos a la vez, pero Sfx ignora el segundo sonido.
+        Sfx.Play(Sfx.Bank.laser, 0.7f);
     }
 
     // FixedUpdate se ejecuta a ritmo fijo (por defecto 50 veces por segundo),
@@ -73,6 +76,7 @@ public class LaserBolt : MonoBehaviour
 
         if (impactEffect != null)
             Instantiate(impactEffect, transform.position, Quaternion.identity);
+        Sfx.Play(Sfx.Bank.impact, 0.7f);
 
         Destroy(gameObject);
     }

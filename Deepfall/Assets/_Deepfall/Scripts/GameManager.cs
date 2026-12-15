@@ -40,7 +40,11 @@ public class GameManager : MonoBehaviour
         rail.transform.position = pos;
     }
 
-    void Start() => Cursor.visible = false; // en la partida se ve la retícula, no el cursor
+    void Start()
+    {
+        Cursor.visible = false; // en la partida se ve la retícula, no el cursor
+        Music.Play(Sfx.Bank.musicLevel); // si ya sonaba (reaparición), sigue por donde iba
+    }
 
     void OnDestroy() => Cursor.visible = true;
 
@@ -79,6 +83,7 @@ public class GameManager : MonoBehaviour
         {
             GameSession.StartPoint = next;
             hud.ShowMessage("CHECKPOINT");
+            Sfx.Play(Sfx.Bank.checkpoint, 1f, 0f);
         }
 
         if (!bossStarted && z >= startPoints[BossPoint]) StartBoss();
@@ -91,6 +96,8 @@ public class GameManager : MonoBehaviour
         boss.Activate(player.transform);
         hud.ShowBoss(boss.Health);
         hud.ShowMessage("¡PELIGRO!");
+        Sfx.Play(Sfx.Bank.bossWarning, 1f, 0f);
+        Music.Play(Sfx.Bank.musicBoss);
     }
 
     // Salta a un punto del nivel empezando una partida nueva desde ahí.
@@ -110,6 +117,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f; // congela todo lo que depende de deltaTime y la física
         Cursor.visible = true;
         hud.ShowPause(true);
+        Sfx.Play(Sfx.Bank.uiClick);
     }
 
     public void Resume()
@@ -118,6 +126,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         Cursor.visible = false;
         hud.ShowPause(false);
+        Sfx.Play(Sfx.Bank.uiClick); // también se sale con Esc, sin pasar por el botón
     }
 
     public void Retry() => JumpTo(0);
@@ -152,6 +161,8 @@ public class GameManager : MonoBehaviour
         {
             Cursor.visible = true;
             hud.ShowGameOver();
+            Music.Play(null);
+            Sfx.Play(Sfx.Bank.gameOver, 1f, 0f);
         }
     }
 
@@ -162,6 +173,8 @@ public class GameManager : MonoBehaviour
         state = State.Ended;
         CameraShake.Shake(0.8f, 1f);
         hud.ShowVictory();
+        Music.Play(null);
+        Sfx.Play(Sfx.Bank.victory, 1f, 0f);
         StartCoroutine(VictoryRoutine());
     }
 
