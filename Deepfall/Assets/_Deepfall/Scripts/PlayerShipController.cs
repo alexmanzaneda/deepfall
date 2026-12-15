@@ -23,11 +23,19 @@ public class PlayerShipController : MonoBehaviour
     public float maxBankAngle = 30f;   // alabeo (rotación en Z) al moverse de lado
     public float maxPitchAngle = 15f;  // cabeceo (rotación en X) al subir o bajar
 
+    // Lado hacia el que va la nave: 1 = derecha, -1 = izquierda. Lo usa el barrel roll.
+    // Manda la tecla pulsada; si no hay ninguna, el último movimiento.
+    public float Side => Mathf.Sign(input.x != 0f ? input.x : velocity.x);
+
     InputAction moveAction;
+    Vector2 input;
     Vector2 velocity;
+    BarrelRoll roll;
 
     void Awake()
     {
+        roll = GetComponent<BarrelRoll>(); // null si la nave no lo lleva
+
         // Acción del Input System nuevo, creada por código.
         // Un "2DVector composite" combina cuatro teclas en un Vector2:
         // W = (0, 1), S = (0, -1), A = (-1, 0), D = (1, 0).
@@ -46,7 +54,7 @@ public class PlayerShipController : MonoBehaviour
 
     void Update()
     {
-        Vector2 input = moveAction.ReadValue<Vector2>();
+        input = moveAction.ReadValue<Vector2>();
 
         // En vez de saltar de golpe a la velocidad deseada, nos acercamos poco a poco.
         // Esto da la sensación de inercia de un vehículo bajo el agua.
@@ -55,6 +63,8 @@ public class PlayerShipController : MonoBehaviour
 
         Vector3 pos = transform.localPosition;
         pos.x += velocity.x * Time.deltaTime;
+        // El impulso del barrel roll se suma antes de aplicar los límites: no puede sacar la nave.
+        if (roll != null) pos.x += roll.SideVelocity * Time.deltaTime;
         pos.y += velocity.y * Time.deltaTime;
 
         // Mathf.Clamp encierra el valor entre un mínimo y un máximo.
@@ -71,6 +81,9 @@ public class PlayerShipController : MonoBehaviour
         // Rotar en X positivo baja el morro: al subir usamos el signo negativo.
         float bank = -velocity.x / moveSpeed * maxBankAngle;
         float pitch = -velocity.y / moveSpeed * maxPitchAngle;
+        // El giro del barrel roll se suma al alabeo. Quaternion.Euler aplica primero la rotación
+        // en Z, así que la nave siempre gira sobre su propio eje, aunque esté cabeceando.
+        if (roll != null) bank += roll.Angle;
         if (model != null)
             model.localRotation = Quaternion.Euler(pitch, 0f, bank);
     }

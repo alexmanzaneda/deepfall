@@ -17,6 +17,11 @@ public class ShipAim : MonoBehaviour
     // "private set" = cualquiera puede leerlo, pero solo este script lo cambia.
     public Vector3 AimPoint { get; private set; }
 
+    [Tooltip("Hasta qué distancia busca FindTarget un blanco debajo del cursor")]
+    public float maxTargetDistance = 120f;
+
+    const float MinAhead = 2f;
+
     Camera cam;
 
     void Start()
@@ -51,5 +56,16 @@ public class ShipAim : MonoBehaviour
 
         // Línea roja visible solo en la vista Scene, para depurar
         Debug.DrawLine(transform.position, AimPoint, Color.red);
+    }
+
+    // Punto al que hay que disparar para dar a lo que se ve debajo del cursor.
+    // Cámara y nave están en sitios distintos: si hay algo sólido bajo el cursor, es ese punto;
+    // si no hay nada (o queda detrás del morro), es el punto de mira.
+    public Vector3 FindTarget()
+    {
+        Vector3 origin = cam.transform.position;
+        bool found = Physics.Raycast(origin, AimPoint - origin, out RaycastHit hit, maxTargetDistance,
+                                     Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        return found && hit.point.z > transform.position.z + MinAhead ? hit.point : AimPoint;
     }
 }
