@@ -1,0 +1,173 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+// Reglas de la partida: vidas, checkpoints, boss, pausa, victoria y derrota.
+public class GameManager : MonoBehaviour
+{
+    enum State { Playing, Paused, Ended }
+
+    public static GameManager Instance { get; private set; }
+    public static bool IsPlaying => Instance != null && Instance.state == State.Playing;
+
+    public RailMover rail;
+    public PlayerHealth player;
+    public Boss boss;
+    public HUD hud;
+
+    [Tooltip("Z del raíl en: inicio, checkpoint 1, checkpoint 2 y boss")]
+    public float[] startPoints = { 0f, 320f, 640f, 950f };
+
+    [Tooltip("Segundos que se ve la explosión antes de reaparecer o de acabar la partida")]
+    public float deathDelay = 1.6f;
+
+    [Tooltip("Segundos que se ve el mensaje de victoria antes de los créditos")]
+    public float victoryDelay = 4f;
+
+    const int BossPoint = 3;
+
+    State state;
+    bool bossStarted;
+
+    void Awake()
+    {
+        Instance = this;
+        state = State.Playing;
+
+        // Colocamos el raíl en el último checkpoint antes de que se dibuje el primer frame.
+        Vector3 pos = rail.transform.position;
+        pos.z = startPoints[GameSession.StartPoint];
+        rail.transform.position = pos;
+    }
+
+    void Start() => Cursor.visible = false; // en la partida se ve la retícula, no el cursor
+
+    void OnDestroy() => Cursor.visible = true;
+
+    void Update()
+    {
+        ReadKeys();
+        if (state == State.Playing) CheckProgress();
+    }
+
+    void ReadKeys()
+    {
+        var keyboard = Keyboard.current;
+        if (keyboard == null) return;
+
+        if (keyboard.escapeKey.wasPressedThisFrame)
+        {
+            if (state == State.Playing) Pause();
+            else if (state == State.Paused) Resume();
+        }
+
+        // Teclas que pide el enunciado: 0 = inicio, 1 y 2 = checkpoints, 3 = boss
+        if (keyboard.digit0Key.wasPressedThisFrame || keyboard.numpad0Key.wasPressedThisFrame) JumpTo(0);
+        if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame) JumpTo(1);
+        if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame) JumpTo(2);
+        if (keyboard.digit3Key.wasPressedThisFrame || keyboard.numpad3Key.wasPressedThisFrame) JumpTo(BossPoint);
+    }
+
+    void CheckProgress()
+    {
+        float z = rail.transform.position.z;
+
+        // ¿Hemos llegado al siguiente checkpoint?
+        // El boss no es un checkpoint: si mueres contra él, vuelves al checkpoint 2.
+        int next = GameSession.StartPoint + 1;
+        if (next < BossPoint && z >= startPoints[next])
+        {
+            GameSession.StartPoint = next;
+            hud.ShowMessage("CHECKPOINT");
+        }
+
+        if (!bossStarted && z >= startPoints[BossPoint]) StartBoss();
+    }
+
+    void StartBoss()
+    {
+        bossStarted = true;
+        rail.enabled = false; // el raíl se para: el combate es en un sitio fijo
+        boss.Activate(player.transform);
+        hud.ShowBoss(boss.Health);
+        hud.ShowMessage("¡PELIGRO!");
+    }
+
+    // Salta a un punto del nivel empezando una partida nueva desde ahí.
+    public void JumpTo(int point)
+    {
+        GameSession.NewGame();
+        GameSession.StartPoint = point;
+        state = State.Ended;
+        ScreenFader.Load(SceneNames.Level);
+    }
+
+    // ---------- pausa ----------
+
+    void Pause()
+    {
+        state = State.Paused;
+        Time.timeScale = 0f; // congela todo lo que depende de deltaTime y la física
+        Cursor.visible = true;
+        hud.ShowPause(true);
+    }
+
+    public void Resume()
+    {
+        state = State.Playing;
+        Time.timeScale = 1f;
+        Cursor.visible = false;
+        hud.ShowPause(false);
+    }
+
+    public void Retry() => JumpTo(0);
+
+    public void GoToMenu()
+    {
+        state = State.Ended;
+        ScreenFader.Load(SceneNames.Menu);
+    }
+
+    // ---------- final ----------
+
+    public void PlayerDied()
+    {
+        if (state == State.Ended) return;
+        state = State.Ended;
+        rail.enabled = false;
+        GameSession.Lives--;
+        hud.Refresh();
+        StartCoroutine(DeathRoutine());
+    }
+
+    IEnumerator DeathRoutine()
+    {
+        yield return new WaitForSeconds(deathDelay);
+
+        if (GameSession.Lives > 0)
+        {
+            ScreenFader.Load(SceneNames.Level); // reaparece en GameSession.StartPoint
+        }
+        else
+        {
+            Cursor.visible = true;
+            hud.ShowGameOver();
+        }
+    }
+
+    public void Win()
+    {
+        // Si la nave ha muerto en el mismo instante que el boss, cuenta la muerte.
+        if (state == State.Ended) return;
+        state = State.Ended;
+        CameraShake.Shake(0.8f, 1f);
+        hud.ShowVictory();
+        StartCoroutine(VictoryRoutine());
+    }
+
+    IEnumerator VictoryRoutine()
+    {
+        yield return new WaitForSeconds(victoryDelay);
+        ScreenFader.Load(SceneNames.Credits);
+    }
+}
