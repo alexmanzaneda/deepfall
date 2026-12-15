@@ -135,7 +135,7 @@ public class GameManager : MonoBehaviour
         if (state == State.Ended) return;
         state = State.Ended;
         rail.enabled = false;
-        GameSession.Lives--;
+        GameSession.LoseLife();
         hud.Refresh();
         StartCoroutine(DeathRoutine());
     }
