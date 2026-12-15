@@ -7,16 +7,14 @@ using UnityEngine.UI;
 
 // Herramienta de EDITOR: menú "Deepfall → Montar base del juego".
 // Crea los prefabs y las escenas de menú y créditos SOLO si no existen, y rehace en Level01
-// los objetos "Gameplay" y "HUD". El resto de la escena no se toca.
-// OJO: lo que se ponga a mano dentro de "Gameplay" o "HUD" se pierde al volver a ejecutarlo.
+// los objetos "Gameplay", "HUD" y "Environment". El resto de la escena no se toca.
+// OJO: lo que se ponga a mano dentro de ellos se pierde al volver a ejecutarlo.
 public static class GameBaseBuilder
 {
     const string Root = "Assets/_Deepfall";
     const string Materials = Root + "/Materials";
     const string Prefabs = Root + "/Prefabs";
     const string Scenes = Root + "/Scenes";
-
-    static readonly float[] StartPoints = { 0f, 320f, 640f, 950f };
 
     static readonly Color Water = new Color(0.02f, 0.16f, 0.24f);
     static readonly Color Cyan = new Color(0.45f, 1f, 0.95f);
@@ -63,7 +61,6 @@ public static class GameBaseBuilder
         // Al abrir una escena Unity puede descargar assets: cargamos los prefabs después, no antes.
         TryLoad("LaserBolt", out var bolt);
         TryLoad("FX_ShipExplosion", out var shipDeath);
-        TryLoad("EnemyDrifter", out var drifter);
         TryLoad("Boss", out var bossPrefab);
 
         var rail = Object.FindAnyObjectByType<RailMover>();
@@ -83,8 +80,8 @@ public static class GameBaseBuilder
         GetOrAdd<ShipLaser>(ship).boltPrefab = bolt.GetComponent<LaserBolt>();
         GetOrAdd<CameraShake>(cam.gameObject);
 
-        // --- Decorado: chocar con una roca hace daño ---
-        GetOrAdd<ContactDamage>(GameObject.Find("Seabed/Rocks")).damage = 25;
+        // --- Decorado ---
+        LevelBuilder.BuildEnvironment(rail.transform, cam, Object.FindAnyObjectByType<Light>());
 
         // --- Gameplay ---
         DestroyIfExists("Gameplay");
@@ -95,35 +92,21 @@ public static class GameBaseBuilder
         var enemies = new GameObject("Enemies");
         enemies.transform.SetParent(gameplay.transform);
 
-        // Colocación provisional, siempre igual. Se deja un hueco tras cada punto de inicio.
-        int index = 0;
-        for (float z = 60f; z < 900f; z += 22f, index++)
-        {
-            if (NearStartPoint(z)) continue;
-            var enemy = (GameObject)PrefabUtility.InstantiatePrefab(drifter, enemies.transform);
-            enemy.transform.position = new Vector3(Mathf.Sin(index * 2.1f) * 6f, Mathf.Cos(index * 1.3f) * 3f, z);
-        }
+        LevelBuilder.PlaceEnemies(enemies.transform);
 
         var boss = (GameObject)PrefabUtility.InstantiatePrefab(bossPrefab, gameplay.transform);
-        boss.transform.position = new Vector3(0f, 1f, StartPoints[3] + 32f);
+        boss.transform.position = new Vector3(0f, 1f, LevelBuilder.StartPoints[3] + 32f);
 
         var manager = new GameObject("GameManager").AddComponent<GameManager>();
         manager.transform.SetParent(gameplay.transform);
         manager.rail = rail;
         manager.player = health;
         manager.boss = boss.GetComponent<Boss>();
-        manager.startPoints = (float[])StartPoints.Clone();
+        manager.startPoints = (float[])LevelBuilder.StartPoints.Clone();
         manager.hud = BuildHud(health);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
-    }
-
-    static bool NearStartPoint(float z)
-    {
-        foreach (float start in StartPoints)
-            if (z > start - 5f && z < start + 45f) return true;
-        return false;
     }
 
     static HUD BuildHud(PlayerHealth player)
