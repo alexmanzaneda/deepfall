@@ -60,6 +60,7 @@ public class PlayerHealth : MonoBehaviour
             Die();
             return;
         }
+        Sfx.Play(Sfx.Bank.shipHurt);
         blinkUntil = Time.time + hitInvulnerability;
         AddInvulnerability(hitInvulnerability);
     }
@@ -72,7 +73,7 @@ public class PlayerHealth : MonoBehaviour
         ShieldChanged?.Invoke();
     }
 
-    // También la usará el barrel roll. Nunca acorta una invulnerabilidad más larga.
+    // También la usa el barrel roll. Nunca acorta una invulnerabilidad más larga.
     public void AddInvulnerability(float seconds)
     {
         invulnerableUntil = Mathf.Max(invulnerableUntil, Time.time + seconds);
@@ -83,6 +84,7 @@ public class PlayerHealth : MonoBehaviour
         if (explosionEffect != null)
             Instantiate(explosionEffect, transform.position, Quaternion.identity);
         CameraShake.Shake(0.8f, 0.6f);
+        Sfx.Play(Sfx.Bank.shipExplosion);
 
         // Avisamos antes de desactivar la nave: un objeto inactivo deja de ejecutar sus scripts.
         GameManager.Instance.PlayerDied();
