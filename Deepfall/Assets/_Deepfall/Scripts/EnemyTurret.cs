@@ -3,7 +3,7 @@ using UnityEngine;
 // Enemigo 2: erizo-mina. Está anclado al fondo y no se mueve; cuando la nave entra en su
 // alcance, carga (el ojo crece y se pone del color de peligro) y le dispara.
 [RequireComponent(typeof(Health))]
-public class EnemyMine : MonoBehaviour
+public class EnemyTurret : MonoBehaviour
 {
     public EnemyBullet bulletPrefab;
 

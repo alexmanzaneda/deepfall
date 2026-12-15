@@ -4,7 +4,7 @@ using UnityEngine;
 // Repite siempre el mismo ciclo: calma → aviso (la boca brilla y burbujea) → chorro.
 // El collider del chorro solo está encendido mientras se ve la lava.
 [RequireComponent(typeof(ContactDamage))]
-public class ObstacleLavaVent : MonoBehaviour
+public class ObstacleVent : MonoBehaviour
 {
     enum Phase { Calm, Warning, Eruption }
 

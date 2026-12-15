@@ -50,7 +50,8 @@ public class ObstacleTentacle : MonoBehaviour
             if (ahead > activationDistance || ahead < 0f) return;
 
             active = true;
-            if (riseEffect != null) Instantiate(riseEffect, transform.position, Quaternion.identity);
+            // El padre de la cadena está en el suelo, que es por donde sale el tentáculo.
+            if (riseEffect != null) Instantiate(riseEffect, root.parent.position, Quaternion.identity);
             OneShotSound.Play(riseSound);
         }
 

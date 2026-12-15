@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // Enemigo 3: depredador que embiste. Es una máquina de estados:
@@ -24,6 +25,9 @@ public class EnemyCharger : MonoBehaviour
     [Tooltip("Lo rápido que copia el movimiento de la nave. Más bajo = más retraso")]
     public float followSpeed = 2.5f;
 
+    [Tooltip("Si hay varios acechando a la vez, distancia a la que empiezan a apartarse unos de otros")]
+    public float separation = 7f;
+
     [Header("Embestida")]
     [Tooltip("Segundos de aviso antes de embestir")]
     public float warningTime = 0.9f;
@@ -47,6 +51,10 @@ public class EnemyCharger : MonoBehaviour
     public AudioClip warningSound;
     public AudioClip chargeSound;
 
+    // Depredadores vivos, para que no se amontonen. Cada uno se borra de la lista al destruirse,
+    // así que tampoco quedan restos de la partida anterior aunque sea estática.
+    static readonly List<EnemyCharger> all = new List<EnemyCharger>();
+
     const float WindUp = 3f; // lo que retrocede para coger impulso
 
     State state;
@@ -55,6 +63,9 @@ public class EnemyCharger : MonoBehaviour
     Vector2 side;                // posición en X/Y
     Vector2 chargeFrom, chargeTo;
     float jaw;                   // 0 = fauces cerradas, 1 = abiertas
+
+    void OnEnable() => all.Add(this);
+    void OnDisable() => all.Remove(this);
 
     void Start()
     {
@@ -157,8 +168,32 @@ public class EnemyCharger : MonoBehaviour
     }
 
     // Lerp con un factor pequeño en cada frame: se acerca rápido si está lejos y frena al llegar.
-    void Follow(Transform ship) =>
-        side = Vector2.Lerp(side, ship.position, followSpeed * Time.deltaTime);
+    void Follow(Transform ship)
+    {
+        Vector2 target = (Vector2)ship.position + AvoidOthers();
+        side = Vector2.Lerp(side, target, followSpeed * Time.deltaTime);
+    }
+
+    // Todos persiguen a la misma nave: sin esto, una fila de tres acabaría siendo uno encima de otro.
+    // Cada vecino cercano empuja el punto que seguimos hacia el lado contrario, más cuanto más cerca.
+    Vector2 AvoidOthers()
+    {
+        Vector2 push = Vector2.zero;
+        int me = all.IndexOf(this);
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (i == me || all[i].state == State.Waiting) continue;
+
+            Vector2 away = side - all[i].side;
+            float distance = away.magnitude;
+            if (distance >= separation) continue;
+
+            // Justo en el mismo sitio no hay dirección de huida: uno va a cada lado.
+            Vector2 direction = distance > 0.01f ? away / distance : (me < i ? Vector2.left : Vector2.right);
+            push += direction * (1.5f * (separation - distance));
+        }
+        return push;
+    }
 
     void Place(Transform ship) =>
         transform.position = new Vector3(side.x, side.y, ship.position.z + ahead);

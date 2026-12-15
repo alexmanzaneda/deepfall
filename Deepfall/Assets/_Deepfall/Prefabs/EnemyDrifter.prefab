@@ -375,6 +375,7 @@ GameObject:
   - component: {fileID: 4799046406084975678}
   - component: {fileID: 2807507564040883870}
   - component: {fileID: 4462240528450061617}
+  - component: {fileID: 7523559962013244243}
   m_Layer: 0
   m_Name: EnemyDrifter
   m_TagString: Untagged
@@ -510,6 +511,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDrift
   amplitude: {x: 2, y: 1.5}
   frequency: {x: 0.7, y: 1.1}
+--- !u!114 &7523559962013244243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3989487768209549391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06fd7e260aefdcd4cbcef5948de79c5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDrop
+  itemPrefab: {fileID: 0}
 --- !u!1 &5977020758222232237
 GameObject:
   m_ObjectHideFlags: 0

@@ -40,11 +40,12 @@ public static class EnemiesItemsBuilder
             return;
         }
 
-        BuildMine();
+        BuildTurret();
         BuildCharger();
+        AddItemDropToDrifter();
         BuildItems();
         BuildTentacle();
-        BuildLavaVent();
+        BuildVent();
 
         AssetDatabase.SaveAssets();
         Debug.Log("Deepfall: enemigos, ítems y obstáculos creados en " + Prefabs);
@@ -52,14 +53,14 @@ public static class EnemiesItemsBuilder
 
     // ==================== enemigos ====================
 
-    static void BuildMine()
+    static void BuildTurret()
     {
-        if (TryLoad("EnemyMine", out _)) return;
-        var shell = Lit("Enemy_MineShell", Shell, 0.35f);
-        var spine = Lit("Enemy_MineSpine", Spine, 0.5f);
-        var calm = Unlit("Enemy_MineEye", Amber);
+        if (TryLoad("EnemyTurret", out _)) return;
+        var shell = Lit("Enemy_TurretShell", Shell, 0.35f);
+        var spine = Lit("Enemy_TurretSpine", Spine, 0.5f);
+        var calm = Unlit("Enemy_TurretEye", Amber);
 
-        var go = new GameObject("EnemyMine");
+        var go = new GameObject("EnemyTurret");
         var body = Empty(go.transform, "Body", Vector3.zero);
         Part(body, LowPolyMeshes.Sphere(), "Shell", Vector3.zero, Vector3.zero, Vector3.one * 2.4f, shell);
 
@@ -83,17 +84,17 @@ public static class EnemiesItemsBuilder
         Part(go.transform, LowPolyMeshes.Cylinder(), "Stalk", new Vector3(0f, -15f, 0f), Vector3.zero, new Vector3(0.28f, 14f, 0.28f), shell);
 
         go.AddComponent<SphereCollider>().radius = 1.5f;
-        AddEnemyParts(go, 4, 25, Burst("FX_MineDeath", Spine, 45, 12f, 0.5f, 0.8f));
+        AddEnemyParts(go, 4, 25, Burst("FX_TurretDeath", Spine, 45, 12f, 0.5f, 0.8f));
 
-        var mine = go.AddComponent<EnemyMine>();
+        var turret = go.AddComponent<EnemyTurret>();
         TryLoad("EnemyBullet", out var bullet);
-        mine.bulletPrefab = bullet.GetComponent<EnemyBullet>();
-        mine.body = body;
-        mine.aimPivot = pivot;
-        mine.eye = eye;
-        mine.calmMaterial = calm;
-        mine.warningMaterial = Unlit("Danger", Danger);
-        mine.shotEffect = Burst("FX_MineShot", Danger, 10, 5f, 0.25f, 0.35f);
+        turret.bulletPrefab = bullet.GetComponent<EnemyBullet>();
+        turret.body = body;
+        turret.aimPivot = pivot;
+        turret.eye = eye;
+        turret.calmMaterial = calm;
+        turret.warningMaterial = Unlit("Danger", Danger);
+        turret.shotEffect = Burst("FX_TurretShot", Danger, 10, 5f, 0.25f, 0.35f);
         Save(go);
     }
 
@@ -183,7 +184,19 @@ public static class EnemiesItemsBuilder
         Save(go);
     }
 
-    // Lo que comparten todos los enemigos: vida, parpadeo, daño por contacto e ítem.
+    // EnemyDrifter lo crea GameBaseBuilder. Aquí solo le añadimos lo que le falta.
+    static void AddItemDropToDrifter()
+    {
+        if (!TryLoad("EnemyDrifter", out var drifter) || drifter.GetComponent<ItemDrop>() != null) return;
+
+        string path = AssetDatabase.GetAssetPath(drifter);
+        var contents = PrefabUtility.LoadPrefabContents(path);
+        contents.AddComponent<ItemDrop>();
+        PrefabUtility.SaveAsPrefabAsset(contents, path);
+        PrefabUtility.UnloadPrefabContents(contents);
+    }
+
+    // Lo que comparten los enemigos de esta herramienta: vida, parpadeo, daño por contacto e ítem.
     static void AddEnemyParts(GameObject go, int hp, int contactDamage, GameObject deathEffect)
     {
         Kinematic(go);
@@ -260,7 +273,9 @@ public static class EnemiesItemsBuilder
     }
 
     // ==================== obstáculos ====================
-    // El origen de los dos está en el suelo: se colocan con Y = -8, la altura del fondo.
+    // Se colocan con Y = 0, la altura del raíl, como el resto del nivel. Todo lo visible cuelga
+    // de "Ground", que baja hasta el fondo marino (Y = -8).
+    static Transform Ground(GameObject go) => Empty(go.transform, "Ground", new Vector3(0f, -8f, 0f));
 
     static void BuildTentacle()
     {
@@ -271,9 +286,10 @@ public static class EnemiesItemsBuilder
         const float length = 1.9f;
 
         var go = new GameObject("ObstacleTentacle");
-        Part(go.transform, LowPolyMeshes.Mound(), "Mound", new Vector3(0f, -0.2f, 0f), Vector3.zero, new Vector3(5.5f, 1.1f, 5.5f), Lit("Obstacle_Rock", Rock));
+        var ground = Ground(go);
+        Part(ground, LowPolyMeshes.Mound(), "Mound", new Vector3(0f, -0.2f, 0f), Vector3.zero, new Vector3(5.5f, 1.1f, 5.5f), Lit("Obstacle_Rock", Rock));
 
-        var chain = Empty(go.transform, "Chain", Vector3.zero);
+        var chain = Empty(ground, "Chain", Vector3.zero);
         var joints = new Transform[count];
         Transform parent = chain;
         for (int i = 0; i < count; i++)
@@ -305,19 +321,20 @@ public static class EnemiesItemsBuilder
         Save(go);
     }
 
-    static void BuildLavaVent()
+    static void BuildVent()
     {
-        if (TryLoad("ObstacleLavaVent", out _)) return;
+        if (TryLoad("ObstacleVent", out _)) return;
         const float mouthY = 2.2f;
         const float columnHeight = 12f;
         var cylinder = LowPolyMeshes.Cylinder();
         var calm = Unlit("Obstacle_VentCalm", Ember);
 
-        var go = new GameObject("ObstacleLavaVent");
-        Part(go.transform, LowPolyMeshes.Mound(), "Vent", new Vector3(0f, -0.2f, 0f), Vector3.zero, new Vector3(6f, mouthY + 0.2f, 6f), Lit("Obstacle_Rock", Rock));
-        var mouth = Part(go.transform, cylinder, "Mouth", new Vector3(0f, mouthY - 0.1f, 0f), Vector3.zero, new Vector3(2.6f, 0.3f, 2.6f), calm);
+        var go = new GameObject("ObstacleVent");
+        var ground = Ground(go);
+        Part(ground, LowPolyMeshes.Mound(), "Vent", new Vector3(0f, -0.2f, 0f), Vector3.zero, new Vector3(6f, mouthY + 0.2f, 6f), Lit("Obstacle_Rock", Rock));
+        var mouth = Part(ground, cylinder, "Mouth", new Vector3(0f, mouthY - 0.1f, 0f), Vector3.zero, new Vector3(2.6f, 0.3f, 2.6f), calm);
 
-        var column = Empty(go.transform, "Column", new Vector3(0f, mouthY, 0f));
+        var column = Empty(ground, "Column", new Vector3(0f, mouthY, 0f));
         Part(column, cylinder, "Core", Vector3.zero, Vector3.zero, new Vector3(1.4f, columnHeight, 1.4f), Unlit("Obstacle_LavaCore", LavaCore));
         Part(column, cylinder, "Outer", Vector3.zero, Vector3.zero, new Vector3(2.5f, columnHeight, 2.5f), Transparent("Obstacle_Lava", new Color(Lava.r, Lava.g, Lava.b, 0.6f)));
         Part(column, LowPolyMeshes.Sphere(), "Crown", new Vector3(0f, columnHeight, 0f), Vector3.zero, new Vector3(3.2f, 1.6f, 3.2f), Unlit("Obstacle_LavaCrown", Lava));
@@ -330,13 +347,13 @@ public static class EnemiesItemsBuilder
 
         Kinematic(go);
         go.AddComponent<ContactDamage>().damage = 30;
-        var vent = go.AddComponent<ObstacleLavaVent>();
+        var vent = go.AddComponent<ObstacleVent>();
         vent.column = column;
         vent.mouth = mouth;
         vent.calmMaterial = calm;
         vent.warningMaterial = Unlit("Danger", Danger);
-        vent.bubbles = Fountain(go.transform, "Bubbles", mouthY, 30f, 5f, 0.4f, 1.4f, Unlit("FX_VentBubbles", Amber));
-        vent.embers = Fountain(go.transform, "Embers", mouthY, 60f, 16f, 0.5f, 0.9f, Unlit("FX_VentEmbers", Lava));
+        vent.bubbles = Fountain(ground, "Bubbles", mouthY, 30f, 5f, 0.4f, 1.4f, Unlit("FX_VentBubbles", Amber));
+        vent.embers = Fountain(ground, "Embers", mouthY, 60f, 16f, 0.5f, 0.9f, Unlit("FX_VentEmbers", Lava));
         Save(go);
     }
 
