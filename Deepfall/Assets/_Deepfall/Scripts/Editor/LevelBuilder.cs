@@ -148,7 +148,7 @@ public static class LevelBuilder
     static void BuildFloor(Transform parent)
     {
         const float length = 200f;
-        var mesh = SaveMesh(LowPolyMeshes.Seabed("Seabed", 200f, length, 5f));
+        var mesh = SaveMesh(SceneryMeshes.Seabed("Seabed", 200f, length, 5f));
         Material[] mats =
         {
             Mat("Floor_Coral", new Color(0.72f, 0.64f, 0.46f)),
@@ -306,7 +306,7 @@ public static class LevelBuilder
 
         var renderer = go.GetComponent<ParticleSystemRenderer>();
         renderer.renderMode = ParticleSystemRenderMode.Mesh;
-        renderer.mesh = SaveMesh(LowPolyMeshes.Lathe("Bubble",
+        renderer.mesh = SaveMesh(SceneryMeshes.Lathe("Bubble",
             new[] { -0.5f, -0.25f, 0.25f, 0.5f }, new[] { 0f, 0.45f, 0.45f, 0f }, 6, 0f, rng));
         renderer.sharedMaterial = Mat("Bubble", new Color(0.65f, 0.95f, 1f), true);
     }
@@ -314,34 +314,34 @@ public static class LevelBuilder
     // ==================== piezas ====================
 
     static GameObject RockPrefab(string name, Color color) => Piece(name, color, false, true, go =>
-        AddMesh(go, LowPolyMeshes.Lathe(name, new[] { -0.4f, 0f, 0.5f, 0.95f, 1.15f },
+        AddMesh(go, SceneryMeshes.Lathe(name, new[] { -0.4f, 0f, 0.5f, 0.95f, 1.15f },
             new[] { 0.6f, 0.95f, 0.9f, 0.5f, 0f }, 7, 0.22f, rng)));
 
     static GameObject ColumnPrefab(string name, Color color) => Piece(name, color, false, true, go =>
-        AddMesh(go, LowPolyMeshes.Lathe(name, new[] { 0f, 2f, 5f, 9f, 13f, 16f, 18f },
+        AddMesh(go, SceneryMeshes.Lathe(name, new[] { 0f, 2f, 5f, 9f, 13f, 16f, 18f },
             new[] { 2.4f, 1.5f, 1.15f, 1f, 1.2f, 0.8f, 0f }, 7, 0.2f, rng)));
 
     static GameObject ArchPrefab(string name, Color color, float radius, float thickness, float jitter) =>
         Piece(name, color, false, true, go =>
-            AddMesh(go, LowPolyMeshes.Arch(name, radius, thickness, 12, 6, jitter, rng)));
+            AddMesh(go, SceneryMeshes.Arch(name, radius, thickness, 12, 6, jitter, rng)));
 
     static GameObject CoralPrefab(string name, Color color) => Piece(name, color, false, false, go =>
     {
-        var branch = LowPolyMeshes.Lathe(name, new[] { 0f, 0.6f, 1.3f, 1.6f }, new[] { 0.2f, 0.15f, 0.17f, 0f }, 5, 0.15f, rng);
+        var branch = SceneryMeshes.Lathe(name, new[] { 0f, 0.6f, 1.3f, 1.6f }, new[] { 0.2f, 0.15f, 0.17f, 0f }, 5, 0.15f, rng);
         for (int i = 0; i < 6; i++)
             AddMesh(go, branch, Quaternion.Euler(Range(12f, 48f), i * 60f + Range(-15f, 15f), 0f), Range(0.7f, 1.2f));
     });
 
     static GameObject CrystalPrefab(string name, Color color) => Piece(name, color, true, false, go =>
     {
-        var shard = LowPolyMeshes.Lathe(name, new[] { 0f, 1.5f, 2.1f }, new[] { 0.22f, 0.3f, 0f }, 5, 0.08f, rng);
+        var shard = SceneryMeshes.Lathe(name, new[] { 0f, 1.5f, 2.1f }, new[] { 0.22f, 0.3f, 0f }, 5, 0.08f, rng);
         for (int i = 0; i < 4; i++)
             AddMesh(go, shard, Quaternion.Euler(i == 0 ? 4f : Range(20f, 42f), i * 120f, 0f), i == 0 ? 1.2f : Range(0.5f, 0.9f));
     });
 
     static GameObject KelpPrefab() => Piece("Kelp", new Color(0.20f, 0.58f, 0.36f), false, false, go =>
     {
-        var blade = LowPolyMeshes.Lathe("Kelp", new[] { 0f, 1.5f, 3f, 4.5f, 6f, 7f },
+        var blade = SceneryMeshes.Lathe("Kelp", new[] { 0f, 1.5f, 3f, 4.5f, 6f, 7f },
             new[] { 0.14f, 0.26f, 0.16f, 0.26f, 0.15f, 0f }, 4, 0.3f, rng);
         for (int i = 0; i < 4; i++)
         {
@@ -388,7 +388,7 @@ public static class LevelBuilder
         for (int side = -1; side <= 1; side += 2)
         {
             float x = Range(near, far);
-            // El suelo sube hacia los lados (ver LowPolyMeshes.Seabed); se hunde un poco para que no flote
+            // El suelo sube hacia los lados (ver SceneryMeshes.Seabed); se hunde un poco para que no flote
             float y = FloorY + Mathf.Max(0f, x - 14f) * 0.2f - 0.6f;
             Place(prefab, parent, new Vector3(side * x, y, z + Range(-5f, 5f)), Range(minScale, maxScale));
         }

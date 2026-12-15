@@ -7,9 +7,13 @@ public static class GameSession
 {
     public const int StartLives = 3;
     public const int StartBombs = 3;
+    public const int MaxLaserLevel = 3;
 
     public static int Lives { get; set; }
     public static int Bombs { get; set; }
+
+    // 1 = láser normal. Lo sube el ítem Laser upgrade y ShipLaser lo usa para disparar.
+    public static int LaserLevel { get; set; }
 
     // Desde dónde empieza el raíl: 0 = inicio, 1 y 2 = checkpoints, 3 = boss
     public static int StartPoint { get; set; }
@@ -21,6 +25,16 @@ public static class GameSession
     {
         Lives = StartLives;
         Bombs = StartBombs;
+        LaserLevel = 1;
         StartPoint = 0;
+    }
+
+    // Se pierde una vida y también la mejora del láser. Las bombas se rellenan hasta las iniciales:
+    // quien las ha gastado no reaparece sin ninguna, y quien lleva de más las conserva.
+    public static void LoseLife()
+    {
+        Lives--;
+        LaserLevel = 1;
+        Bombs = Mathf.Max(Bombs, StartBombs);
     }
 }
