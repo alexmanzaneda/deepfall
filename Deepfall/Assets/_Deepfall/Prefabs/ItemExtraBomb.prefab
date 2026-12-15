@@ -465,7 +465,7 @@ MonoBehaviour:
   magnetSpeed: 14
   visual: {fileID: 3560895552254979710}
   pickupEffect: {fileID: 6998543873355749064, guid: 321b20d736037f04ba3f2d69410ebf08, type: 3}
-  pickupSound: {fileID: 0}
+  pickupSound: {fileID: 8300000, guid: 7977026bfc4ecd44e82dee1158703057, type: 3}
 --- !u!1 &7781197513418210747
 GameObject:
   m_ObjectHideFlags: 0

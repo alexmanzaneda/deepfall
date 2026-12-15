@@ -2410,6 +2410,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 4
   deathEffect: {fileID: 6645017630168353499, guid: c65cd629bddcd854599b4e31b0b1d6cf, type: 3}
+  hurtSound: {fileID: 0}
+  deathSound: {fileID: 0}
 --- !u!114 &5395680340979981550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2475,7 +2477,7 @@ MonoBehaviour:
   calmMaterial: {fileID: 2100000, guid: e97f17db32ad79547b9c7dedf2678bbb, type: 2}
   warningMaterial: {fileID: 2100000, guid: 63103fe032b45a8418e62a2ca5c7a3a9, type: 2}
   shotEffect: {fileID: 2022238826459305408, guid: 899ddd971b1d4414692f5d9c44f3db17, type: 3}
-  shotSound: {fileID: 0}
+  shotSound: {fileID: 8300000, guid: da3f5cc46cb85854f894b86c6a72cbf7, type: 3}
 --- !u!1 &8268103395635024506
 GameObject:
   m_ObjectHideFlags: 0

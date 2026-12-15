@@ -2399,8 +2399,8 @@ MonoBehaviour:
   warningMaterial: {fileID: 2100000, guid: 63103fe032b45a8418e62a2ca5c7a3a9, type: 2}
   bubbles: {fileID: 7846532053548558830}
   embers: {fileID: 970188145756008940}
-  warningSound: {fileID: 0}
-  eruptionSound: {fileID: 0}
+  warningSound: {fileID: 8300000, guid: 7b4a754565b4d14448d61ab92d7d2317, type: 3}
+  eruptionSound: {fileID: 8300000, guid: 523187928447a5644b6a903ee0b5c2c2, type: 3}
 --- !u!1 &3832059252754282575
 GameObject:
   m_ObjectHideFlags: 0

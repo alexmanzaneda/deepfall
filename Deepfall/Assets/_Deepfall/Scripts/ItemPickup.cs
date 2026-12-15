@@ -110,7 +110,7 @@ public class ItemPickup : MonoBehaviour
         // El efecto cuelga de la nave para avanzar con ella; si no, se quedaría atrás enseguida.
         if (pickupEffect != null)
             Instantiate(pickupEffect, player.transform.position, Quaternion.identity, player.transform);
-        OneShotSound.Play(pickupSound);
+        Sfx.Play(pickupSound);
         StartCoroutine(CollectRoutine(player.transform));
     }
 

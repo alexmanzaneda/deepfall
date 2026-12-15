@@ -597,6 +597,7 @@ GameObject:
   - component: {fileID: 1580267090}
   - component: {fileID: 1580267089}
   - component: {fileID: 1580267088}
+  - component: {fileID: 1580267092}
   m_Layer: 0
   m_Name: Menu
   m_TagString: Untagged
@@ -706,6 +707,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -330}
   m_SizeDelta: {x: 460, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1580267092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1580267087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e45979fc2f72464f82b8af336f906df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &1766680158
 GameObject:
   m_ObjectHideFlags: 0
@@ -769,7 +782,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 100
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1

@@ -2029,6 +2029,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 6
   deathEffect: {fileID: 1625865188878631821, guid: 61c95c5b7bf7fab4caeb8beb2756bf95, type: 3}
+  hurtSound: {fileID: 0}
+  deathSound: {fileID: 0}
 --- !u!114 &5697664127565835584
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2104,8 +2106,8 @@ MonoBehaviour:
   - {fileID: 5826993541512039622}
   warningMaterial: {fileID: 2100000, guid: 63103fe032b45a8418e62a2ca5c7a3a9, type: 2}
   lane: {fileID: 6844970001747769225}
-  warningSound: {fileID: 0}
-  chargeSound: {fileID: 0}
+  warningSound: {fileID: 8300000, guid: 58a96c98078208145b9657c14828fa46, type: 3}
+  chargeSound: {fileID: 8300000, guid: 57ff5faf8641a934994e5d0a9ea643d8, type: 3}
 --- !u!1 &6465335255044028889
 GameObject:
   m_ObjectHideFlags: 0

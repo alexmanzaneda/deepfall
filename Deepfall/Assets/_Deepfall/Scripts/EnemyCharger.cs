@@ -128,7 +128,7 @@ public class EnemyCharger : MonoBehaviour
         chargeTo = ship.position;
         foreach (var part in glowParts) part.sharedMaterial = warningMaterial;
         lane.gameObject.SetActive(true);
-        OneShotSound.Play(warningSound);
+        Sfx.Play(warningSound);
     }
 
     void Warn(Transform ship)
@@ -150,7 +150,7 @@ public class EnemyCharger : MonoBehaviour
         if (stateTime < warningTime) return;
         lane.gameObject.SetActive(false);
         ChangeState(State.Charging);
-        OneShotSound.Play(chargeSound);
+        Sfx.Play(chargeSound);
     }
 
     void Charge(Transform ship)

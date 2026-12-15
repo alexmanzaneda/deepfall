@@ -79,6 +79,7 @@ public static class BossBuilder
         Remove<Health>(root);
         Remove<Collider>(root);
         Remove<Rigidbody>(root);
+        Remove<AudioSource>(root); // los sonidos van por Sfx
     }
 
     // ==================== boss ====================
@@ -88,10 +89,6 @@ public static class BossBuilder
         // Un solo ContactDamage en la raíz vale para todo: la nave lo busca en los padres
         // del collider que la ha tocado.
         GetOrAdd<ContactDamage>(root).damage = BodyDamage;
-
-        var audio = GetOrAdd<AudioSource>(root);
-        audio.playOnAwake = false;
-        audio.spatialBlend = 0f; // 2D: se oye igual esté donde esté la serpiente
 
         var serpent = Child(root.transform, "Serpent", Vector3.zero);
         var body = serpent.AddComponent<SerpentBody>();
@@ -121,7 +118,6 @@ public static class BossBuilder
         boss.plateEffect = plateFx;
         boss.segmentEffect = segmentFx;
         boss.headEffect = headFx;
-        boss.audioSource = audio;
     }
 
     // Grosor del cuerpo: cuello fino, máximo al 25 % y afinándose hasta la cola.

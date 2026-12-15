@@ -52,7 +52,7 @@ public class ObstacleTentacle : MonoBehaviour
             active = true;
             // El padre de la cadena está en el suelo, que es por donde sale el tentáculo.
             if (riseEffect != null) Instantiate(riseEffect, root.parent.position, Quaternion.identity);
-            OneShotSound.Play(riseSound);
+            Sfx.Play(riseSound);
         }
 
         // El tiempo cuenta desde que se activa, y eso siempre pasa a la misma distancia:

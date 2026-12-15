@@ -117,7 +117,6 @@ public class Boss : MonoBehaviour
     public GameObject headEffect;
 
     [Header("Sonido (si un clip está vacío, no suena)")]
-    public AudioSource audioSource;
     public AudioClip roarClip;
     public AudioClip warningClip;
     public AudioClip shootClip;
@@ -589,8 +588,5 @@ public class Boss : MonoBehaviour
 
     static void Shake(float strength, float duration) => CameraShake.Shake(strength, duration);
 
-    void Play(AudioClip clip)
-    {
-        if (clip != null) audioSource.PlayOneShot(clip);
-    }
+    static void Play(AudioClip clip) => Sfx.Play(clip);
 }

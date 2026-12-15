@@ -18,6 +18,7 @@ public static class GameBaseBuilder
 
     internal const string ControlsHelp =
         "WASD mover   ·   Ratón apuntar   ·   Clic izquierdo láser   ·   Clic derecho bomba   ·   Espacio barrel roll   ·   Esc pausa";
+
     static readonly Color Water = new Color(0.02f, 0.16f, 0.24f);
     static readonly Color Cyan = new Color(0.45f, 1f, 0.95f);
     static readonly Color Orange = new Color(1f, 0.62f, 0.18f);
@@ -25,6 +26,14 @@ public static class GameBaseBuilder
     static readonly Color Pink = new Color(1f, 0.45f, 0.80f);
     static readonly Color Red = new Color(0.95f, 0.22f, 0.25f);
     static readonly Color PanelColor = new Color(0.01f, 0.07f, 0.11f, 0.85f);
+
+    // Rehace el juego entero en el orden correcto. Es el único menú que hace falta normalmente.
+    [MenuItem("Deepfall/Montar todo", priority = 0)]
+    public static void BuildAll()
+    {
+        Build();                     // prefabs básicos, menú, créditos y nivel
+        CombatAudioBuilder.Build();  // bombas, barrel roll y sonido, encima de lo anterior
+    }
 
     [MenuItem("Deepfall/Montar base del juego")]
     public static void Build()
@@ -35,10 +44,12 @@ public static class GameBaseBuilder
 
         var impact = ParticlePrefab("FX_Impact", Cyan, 10, 6f, 0.18f, 0.3f);
         var enemyDeath = ParticlePrefab("FX_EnemyDeath", Pink, 35, 10f, 0.45f, 0.7f);
-        var shipDeath = ParticlePrefab("FX_ShipExplosion", Orange, 60, 14f, 0.55f, 1f);
+        ParticlePrefab("FX_ShipExplosion", Orange, 60, 14f, 0.55f, 1f);
         LaserPrefab(impact);
         DrifterPrefab(enemyDeath);
-        BossPrefab(EnemyBulletPrefab(impact), shipDeath);
+        EnemyBulletPrefab(impact);
+        if (!TryLoad("Boss", out _)) BossBuilder.Build();
+        EnemiesItemsBuilder.Build();
 
         BuildMenu();
         BuildCredits();
@@ -277,34 +288,6 @@ public static class GameBaseBuilder
         go.AddComponent<HitFlash>();
         go.AddComponent<ContactDamage>().damage = 20;
         go.AddComponent<EnemyDrift>();
-        return Save(go);
-    }
-
-    static GameObject BossPrefab(GameObject bullet, GameObject death)
-    {
-        if (TryLoad("Boss", out var existing)) return existing;
-
-        var body = Lit("Boss_Body", new Color(0.35f, 0.08f, 0.18f));
-        var eye = Unlit("Boss_Eye", Orange);
-
-        var go = new GameObject("Boss");
-        Part(go, PrimitiveType.Sphere, "Body", Vector3.zero, Vector3.zero, Vector3.one * 6f, body);
-        Part(go, PrimitiveType.Sphere, "Eye", new Vector3(0, 0.4f, -2.6f), Vector3.zero, Vector3.one * 1.8f, eye);
-        for (int i = 0; i < 8; i++)
-        {
-            float angle = i * 45f;
-            Vector3 dir = Quaternion.Euler(0, 0, angle) * Vector3.up;
-            Part(go, PrimitiveType.Cube, "Spike_" + i, dir * 3.4f, new Vector3(0, 0, angle), new Vector3(0.6f, 2.2f, 0.6f), body);
-        }
-        go.AddComponent<SphereCollider>().radius = 3.2f;
-        Kinematic(go);
-
-        var health = go.AddComponent<Health>();
-        health.maxHealth = 80;
-        health.deathEffect = death;
-        go.AddComponent<HitFlash>();
-        go.AddComponent<ContactDamage>().damage = 40;
-        go.AddComponent<Boss>().bulletPrefab = bullet.GetComponent<EnemyBullet>();
         return Save(go);
     }
 

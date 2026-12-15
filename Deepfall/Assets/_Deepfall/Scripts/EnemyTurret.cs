@@ -84,7 +84,7 @@ public class EnemyTurret : MonoBehaviour
         Instantiate(bulletPrefab, muzzle, Quaternion.LookRotation(target - muzzle));
 
         if (shotEffect != null) Instantiate(shotEffect, muzzle, Quaternion.identity);
-        OneShotSound.Play(shotSound);
+        Sfx.Play(shotSound);
     }
 
     // La nave avanza con el raíl mientras el proyectil viaja: si apuntáramos a donde está ahora,

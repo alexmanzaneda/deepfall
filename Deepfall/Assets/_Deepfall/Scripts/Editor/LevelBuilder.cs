@@ -13,6 +13,9 @@ public static class LevelBuilder
 
     const float FloorY = -8f;
     const float LevelEnd = 2800f;
+
+    // Zona del combate final: aquí el boss nada por los lados y por encima, así que no hay nada alto
+    const float ArenaStart = 2560f, ArenaEnd = 2690f;
     const string Root = "Assets/_Deepfall";
 
     // Prefabs que se colocan en el nivel. Si alguno no existe todavía, se avisa y se sustituye
@@ -23,6 +26,11 @@ public static class LevelBuilder
     const string ObstacleA = "ObstacleTentacle";
     const string ObstacleB = "ObstacleVent";
 
+    // Ítems. En cada grupo con premio lo suelta un solo enemigo, el del centro.
+    const string Ring = "ItemSupplyRing";
+    const string Laser = "ItemLaserUpgrade";
+    const string ExtraBomb = "ItemExtraBomb";
+
     static System.Random rng;
 
     // ==================== enemigos y obstáculos ====================
@@ -31,9 +39,9 @@ public static class LevelBuilder
 
     struct Group
     {
-        public float z; public string prefab; public Shape shape; public int count; public float x, y;
-        public Group(float z, string prefab, Shape shape, int count = 1, float x = 0f, float y = 0f)
-        { this.z = z; this.prefab = prefab; this.shape = shape; this.count = count; this.x = x; this.y = y; }
+        public float z; public string prefab; public Shape shape; public int count; public float x, y; public string drop;
+        public Group(float z, string prefab, Shape shape, int count = 1, float x = 0f, float y = 0f, string drop = null)
+        { this.drop = drop; this.z = z; this.prefab = prefab; this.shape = shape; this.count = count; this.x = x; this.y = y; }
     }
 
     // Cada zona presenta primero lo nuevo por separado y después lo combina.
@@ -43,50 +51,51 @@ public static class LevelBuilder
         new Group(75, Drifter, Shape.Single, 1, 0, 1),
         new Group(125, Drifter, Shape.Row, 2),
         new Group(180, Drifter, Shape.Row, 3, 0, 1),
-        new Group(240, Drifter, Shape.Wave, 4),
+        new Group(240, Drifter, Shape.Wave, 4, drop: Laser),
         new Group(320, Turret, Shape.Single, 1, -6, -4),
         new Group(370, Turret, Shape.Single, 1, 6, -4),
-        new Group(415, Drifter, Shape.Arrow, 3),
+        new Group(415, Drifter, Shape.Arrow, 3, drop: Ring),
         new Group(490, ObstacleA, Shape.Single),
         new Group(540, Drifter, Shape.Column, 3, -4),
-        new Group(585, Drifter, Shape.Column, 3, 4),
+        new Group(585, Drifter, Shape.Column, 3, 4, drop: ExtraBomb),
         new Group(650, Turret, Shape.Row, 2, 0, -4),
         new Group(700, ObstacleA, Shape.Single),
-        new Group(750, Drifter, Shape.Arrow, 5),
+        new Group(750, Drifter, Shape.Arrow, 5, drop: Laser),
 
         // --- Cementerio de gigantes: aparecen las criaturas que embisten ---
         new Group(930, Charger, Shape.Single, 1, 0, 1),
-        new Group(985, Charger, Shape.Row, 2),
+        new Group(985, Charger, Shape.Row, 2, drop: Ring),
         new Group(1050, Turret, Shape.Row, 2, 0, -4),
-        new Group(1110, Drifter, Shape.Wave, 5),
+        new Group(1110, Drifter, Shape.Wave, 5, drop: Laser),
         new Group(1200, ObstacleB, Shape.Single, 1, -4),
         new Group(1245, ObstacleB, Shape.Single, 1, 4),
-        new Group(1300, Charger, Shape.Row, 2, 0, 2),
+        new Group(1300, Charger, Shape.Row, 2, 0, 2, drop: ExtraBomb),
         new Group(1365, Drifter, Shape.Row, 4, 0, -1),
-        new Group(1430, Turret, Shape.Row, 3, 0, -4),
+        new Group(1430, Turret, Shape.Row, 3, 0, -4, drop: Ring),
         new Group(1500, ObstacleA, Shape.Single),
-        new Group(1555, Charger, Shape.Arrow, 3),
-        new Group(1640, Drifter, Shape.Arrow, 5),
+        new Group(1555, Charger, Shape.Arrow, 3, drop: Laser),
+        new Group(1640, Drifter, Shape.Arrow, 5, drop: Ring),
 
         // --- El abismo: todo mezclado y más seguido ---
         new Group(1825, Charger, Shape.Row, 2),
-        new Group(1875, Turret, Shape.Row, 2, 0, -4),
+        new Group(1875, Turret, Shape.Row, 2, 0, -4, drop: Laser),
         new Group(1930, ObstacleB, Shape.Row, 2),
-        new Group(1980, Drifter, Shape.Wave, 6),
-        new Group(2070, Charger, Shape.Arrow, 3),
+        new Group(1980, Drifter, Shape.Wave, 6, drop: Ring),
+        new Group(2070, Charger, Shape.Arrow, 3, drop: ExtraBomb),
         new Group(2125, ObstacleA, Shape.Single),
-        new Group(2175, Turret, Shape.Row, 3, 0, -4),
-        new Group(2230, Drifter, Shape.Row, 4, 0, 1),
+        new Group(2175, Turret, Shape.Row, 3, 0, -4, drop: Laser),
+        new Group(2230, Drifter, Shape.Row, 4, 0, 1, drop: Ring),
         new Group(2285, ObstacleB, Shape.Row, 2),
-        new Group(2335, Charger, Shape.Row, 3),
-        new Group(2395, Drifter, Shape.Arrow, 5),
+        new Group(2335, Charger, Shape.Row, 3, drop: ExtraBomb),
+        new Group(2395, Drifter, Shape.Arrow, 5, drop: Ring),
         new Group(2450, ObstacleA, Shape.Single),
-        new Group(2500, Charger, Shape.Arrow, 3),
+        new Group(2500, Charger, Shape.Arrow, 3, drop: Ring),
     };
 
     public static void PlaceEnemies(Transform parent)
     {
         var missing = new HashSet<string>();
+        int tentacles = 0;
         foreach (var group in Groups)
         {
             var prefab = LoadPrefab(group.prefab);
@@ -100,11 +109,36 @@ public static class LevelBuilder
             {
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
                 go.transform.position = Position(group, i);
+
+                if (group.drop != null && i == group.count / 2)
+                {
+                    var itemDrop = go.GetComponent<ItemDrop>();
+                    itemDrop.itemPrefab = LoadPrefab(group.drop).GetComponent<ItemPickup>();
+                    KeepChanges(itemDrop);
+                }
+
+                // Cada tentáculo pilla a la nave en un punto distinto del barrido: centro, derecha, izquierda
+                if (go.TryGetComponent(out ObstacleTentacle tentacle))
+                {
+                    tentacle.phase = new[] { 90f, 0f, 180f }[tentacles++ % 3];
+                    KeepChanges(tentacle);
+                }
+
+                // En una pareja de fumarolas, cuando una escupe la otra está en calma: siempre hay un lado libre
+                if (go.TryGetComponent(out ObstacleVent vent))
+                {
+                    vent.startOffset = i % 2 == 0 ? 1f : 2.75f;
+                    KeepChanges(vent);
+                }
             }
         }
         foreach (string name in missing)
             Debug.LogWarning("Nivel: todavía no existe el prefab " + name + ", se usa un sustituto.");
     }
+
+    // Cambiar un valor en la copia de un prefab que hay en la escena es un "override". Desde código
+    // hay que registrarlo: si no, al guardar la escena se perdería.
+    static void KeepChanges(Object component) => PrefabUtility.RecordPrefabInstancePropertyModifications(component);
 
     static Vector3 Position(Group g, int i)
     {
@@ -231,14 +265,16 @@ public static class LevelBuilder
 
         for (float z = 1760f; z < LevelEnd; z += 11f)
         {
-            Scatter(column, solid, z, 16f, 40f, 1.4f, 3.2f);
-            Scatter(rock, solid, z, 13f, 30f, 2f, 5f);
+            bool arena = z > ArenaStart && z < ArenaEnd;
+            if (arena) Scatter(column, solid, z, 52f, 70f, 1.4f, 3.2f);
+            else Scatter(column, solid, z, 16f, 40f, 1.4f, 3.2f);
+            Scatter(rock, solid, z, 13f, 30f, arena ? 1f : 2f, arena ? 2.5f : 5f);
             Scatter(Pick(crystals), decoration, z, 6f, 24f, 0.8f, 2f);
             Scatter(Pick(crystals), decoration, z, 10f, 30f, 1f, 2.6f);
         }
         foreach (float z in new[] { 1900f, 2155f, 2370f })
             Place(arch, solid, new Vector3(0f, FloorY - 1f, z), 1f, 0f);
-        foreach (float z in new[] { 1850f, 2045f, 2205f, 2310f, 2425f, 2480f, 2545f })
+        foreach (float z in new[] { 1800f, 2045f, 2205f, 2310f, 2425f, 2480f, 2545f })
             Place(column, solid, new Vector3(Side() * Range(2f, 5f), FloorY - 1f, z), 1.3f);
     }
 

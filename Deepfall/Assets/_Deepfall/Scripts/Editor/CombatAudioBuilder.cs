@@ -74,7 +74,6 @@ public static class CombatAudioBuilder
         ("ItemExtraBomb", "pickupSound", "pickupBomb"),
 
         // coreHitClip se deja vacío: al herir el núcleo ya suena enemyHurt desde Health
-        ("Boss", "deathSound", "bossDeath"),
         ("Boss", "roarClip", "bossRoar"),
         ("Boss", "warningClip", "bossAttack"),
         ("Boss", "shootClip", "enemyShoot"),
@@ -82,7 +81,7 @@ public static class CombatAudioBuilder
         ("Boss", "armorHitClip", "bossArmor"),
         ("Boss", "plateBreakClip", "bossPhase"),
         ("Boss", "segmentExplosionClip", "enemyDeath"),
-        ("Boss", "headExplosionClip", "shipExplosion"),
+        ("Boss", "headExplosionClip", "bossDeath"),
     };
 
     static void AssignPrefabSounds()

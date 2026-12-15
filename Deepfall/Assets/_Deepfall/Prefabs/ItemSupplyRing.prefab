@@ -409,4 +409,4 @@ MonoBehaviour:
   magnetSpeed: 14
   visual: {fileID: 436273607935889616}
   pickupEffect: {fileID: 7461854930085653666, guid: 3c6431f772ba6dd4da4aa8b8877779fa, type: 3}
-  pickupSound: {fileID: 0}
+  pickupSound: {fileID: 8300000, guid: c9822ca1b6874f04699f83a2824051d6, type: 3}

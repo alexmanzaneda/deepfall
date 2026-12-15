@@ -106,8 +106,8 @@ public class ObstacleVent : MonoBehaviour
         Toggle(bubbles, next == Phase.Warning);
         Toggle(embers, next == Phase.Eruption);
 
-        if (next == Phase.Warning) OneShotSound.Play(warningSound);
-        if (next == Phase.Eruption) OneShotSound.Play(eruptionSound);
+        if (next == Phase.Warning) Sfx.Play(warningSound);
+        if (next == Phase.Eruption) Sfx.Play(eruptionSound);
     }
 
     // Stop deja de emitir, pero las partículas que ya han salido terminan su vida.

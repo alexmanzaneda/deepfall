@@ -681,6 +681,7 @@ GameObject:
   - component: {fileID: 1440248810}
   - component: {fileID: 1440248809}
   - component: {fileID: 1440248808}
+  - component: {fileID: 1440248812}
   m_Layer: 0
   m_Name: Play
   m_TagString: Untagged
@@ -790,6 +791,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 10}
   m_SizeDelta: {x: 460, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1440248812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440248807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e45979fc2f72464f82b8af336f906df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &1570318248
 GameObject:
   m_ObjectHideFlags: 0
@@ -853,7 +866,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 150
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -960,6 +973,7 @@ GameObject:
   - component: {fileID: 1581728297}
   - component: {fileID: 1581728296}
   - component: {fileID: 1581728295}
+  - component: {fileID: 1581728299}
   m_Layer: 0
   m_Name: Credits
   m_TagString: Untagged
@@ -1069,6 +1083,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -90}
   m_SizeDelta: {x: 460, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1581728299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581728294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e45979fc2f72464f82b8af336f906df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &1635477992
 GameObject:
   m_ObjectHideFlags: 0
@@ -1139,7 +1165,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "WASD mover   \xB7   Rat\xF3n apuntar   \xB7   Clic izquierdo l\xE1ser   \xB7   Esc pausa"
+  m_Text: "WASD mover   \xB7   Rat\xF3n apuntar   \xB7   Clic izquierdo l\xE1ser   \xB7   Clic derecho bomba   \xB7   Espacio barrel roll   \xB7   Esc pausa"
 --- !u!222 &1635477995
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1239,6 +1265,7 @@ GameObject:
   - component: {fileID: 2021525529}
   - component: {fileID: 2021525528}
   - component: {fileID: 2021525527}
+  - component: {fileID: 2021525531}
   m_Layer: 0
   m_Name: Quit
   m_TagString: Untagged
@@ -1348,6 +1375,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -190}
   m_SizeDelta: {x: 460, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2021525531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2021525526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e45979fc2f72464f82b8af336f906df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

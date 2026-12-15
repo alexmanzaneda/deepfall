@@ -24,6 +24,9 @@ public class GameManager : MonoBehaviour
     [Tooltip("Segundos que se ve el mensaje de victoria antes de los créditos")]
     public float victoryDelay = 4f;
 
+    [Tooltip("Multiplicador de la vida del boss según el nivel del láser al llegar: 1, 2 y 3")]
+    public float[] bossHealthByLaser = { 1f, 1.4f, 2.2f };
+
     const int BossPoint = 3;
 
     State state;
@@ -93,6 +96,9 @@ public class GameManager : MonoBehaviour
     {
         bossStarted = true;
         rail.enabled = false; // el raíl se para: el combate es en un sitio fijo
+        // Con el láser mejorado se hace hasta 4 veces más daño. El boss aguanta algo más, pero menos
+        // que esa diferencia: llegar con el láser al máximo tiene que seguir siendo una ventaja.
+        boss.healthMultiplier = bossHealthByLaser[Mathf.Min(GameSession.LaserLevel, bossHealthByLaser.Length) - 1];
         boss.Activate(player.transform);
         hud.ShowBoss(boss.Health);
         hud.ShowMessage("¡PELIGRO!");

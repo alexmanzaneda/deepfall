@@ -15,9 +15,6 @@ public class ShipLaser : MonoBehaviour
     [Tooltip("Distancia del centro de la nave a la que aparece el rayo")]
     public float muzzleDistance = 1.8f;
 
-    [Tooltip("Hasta qué distancia se busca un blanco debajo del cursor")]
-    public float maxAimDistance = 120f;
-
     [Header("Mejoras del láser")]
     [Tooltip("Separación entre los dos rayos a partir del nivel 2")]
     public float doubleSpacing = 1f;
@@ -29,17 +26,11 @@ public class ShipLaser : MonoBehaviour
     public float poweredScale = 1.6f;
 
     ShipAim aim;
-    Camera cam;
     float nextShotTime;
 
     void Awake()
     {
         aim = GetComponent<ShipAim>();
-    }
-
-    void Start()
-    {
-        cam = Camera.main;
     }
 
     void Update()
@@ -57,7 +48,7 @@ public class ShipLaser : MonoBehaviour
 
     public void Fire()
     {
-        Vector3 direction = (GetTarget() - transform.position).normalized;
+        Vector3 direction = (aim.FindTarget() - transform.position).normalized;
         Vector3 muzzle = transform.position + direction * muzzleDistance;
         Quaternion rotation = Quaternion.LookRotation(direction);
 
@@ -86,20 +77,5 @@ public class ShipLaser : MonoBehaviour
             bolt.damage = poweredDamage;
             bolt.transform.localScale *= poweredScale;
         }
-    }
-
-    // Cámara y nave están en sitios distintos, así que no ven el cursor sobre el mismo punto.
-    // Si debajo del cursor hay algo sólido, disparamos justo ahí; si no, al punto de mira.
-    Vector3 GetTarget()
-    {
-        Vector3 origin = cam.transform.position;
-        Vector3 toAim = aim.AimPoint - origin;
-
-        bool found = Physics.Raycast(origin, toAim, out RaycastHit hit, maxAimDistance,
-                                     Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-
-        // Descartamos lo que quede por detrás del morro: la nave no dispara hacia atrás.
-        if (found && hit.point.z > transform.position.z + muzzleDistance) return hit.point;
-        return aim.AimPoint;
     }
 }

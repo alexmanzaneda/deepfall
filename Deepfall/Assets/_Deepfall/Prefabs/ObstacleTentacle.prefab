@@ -2654,7 +2654,7 @@ MonoBehaviour:
   - {fileID: 7147800859631158625}
   hiddenDepth: 18
   riseEffect: {fileID: 7951241301148866996, guid: ba7566845689be3449d45d3f4f379adc, type: 3}
-  riseSound: {fileID: 0}
+  riseSound: {fileID: 8300000, guid: 7b4a754565b4d14448d61ab92d7d2317, type: 3}
 --- !u!1 &8709010989109805541
 GameObject:
   m_ObjectHideFlags: 0
