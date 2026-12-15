@@ -199,7 +199,7 @@ public static class CombatAudioBuilder
     }
 
     // Chorro de burbujas que se quedan en el agua (simulación en el mundo) y suben despacio.
-    static ParticleSystem Bubbles(Transform parent, string name, Vector3 position, float rate, float size, float life)
+    internal static ParticleSystem Bubbles(Transform parent, string name, Vector3 position, float rate, float size, float life)
     {
         var go = new GameObject(name);
         go.transform.SetParent(parent, false);
@@ -270,16 +270,16 @@ public static class CombatAudioBuilder
         GameBaseBuilder.GetOrAdd<BarrelRoll>(ship).trail = RollTrail(ship.transform);
     }
 
-    // Un chorro en cada punta de las aletas (que miden 3 de lado a lado).
+    // Un chorro en el motor de cada punta de las aletas (ver ShipBuilder).
     static Transform RollTrail(Transform ship)
     {
         var existing = ship.Find("RollTrail");
-        if (existing != null) return existing;
+        if (existing != null) Object.DestroyImmediate(existing.gameObject);
 
         var trail = new GameObject("RollTrail").transform;
         trail.SetParent(ship, false);
-        Bubbles(trail, "Left", new Vector3(-1.5f, 0f, -0.3f), 110f, 0.34f, 0.8f);
-        Bubbles(trail, "Right", new Vector3(1.5f, 0f, -0.3f), 110f, 0.34f, 0.8f);
+        Bubbles(trail, "Left", new Vector3(-1.6f, -0.18f, -1.1f), 110f, 0.34f, 0.8f);
+        Bubbles(trail, "Right", new Vector3(1.6f, -0.18f, -1.1f), 110f, 0.34f, 0.8f);
         return trail;
     }
 }

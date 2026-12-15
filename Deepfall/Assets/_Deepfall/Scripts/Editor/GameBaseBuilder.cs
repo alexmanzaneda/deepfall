@@ -33,6 +33,7 @@ public static class GameBaseBuilder
     {
         Build();                     // prefabs básicos, menú, créditos y nivel
         CombatAudioBuilder.Build();  // bombas, barrel roll y sonido, encima de lo anterior
+        LookBuilder.Build();         // brillo y postprocesado: al final, cuando ya existen todos los materiales
     }
 
     [MenuItem("Deepfall/Montar base del juego")]
@@ -45,6 +46,7 @@ public static class GameBaseBuilder
         var impact = ParticlePrefab("FX_Impact", Cyan, 10, 6f, 0.18f, 0.3f);
         var enemyDeath = ParticlePrefab("FX_EnemyDeath", Pink, 35, 10f, 0.45f, 0.7f);
         ParticlePrefab("FX_ShipExplosion", Orange, 60, 14f, 0.55f, 1f);
+        ParticlePrefab("FX_ShipHit", Orange, 26, 13f, 0.3f, 0.6f);
         LaserPrefab(impact);
         DrifterPrefab(enemyDeath);
         EnemyBulletPrefab(impact);
@@ -74,6 +76,7 @@ public static class GameBaseBuilder
         // Al abrir una escena Unity puede descargar assets: cargamos los prefabs después, no antes.
         TryLoad("LaserBolt", out var bolt);
         TryLoad("FX_ShipExplosion", out var shipDeath);
+        TryLoad("FX_ShipHit", out var shipHit);
         TryLoad("Boss", out var bossPrefab);
 
         var rail = Object.FindAnyObjectByType<RailMover>();
@@ -90,11 +93,13 @@ public static class GameBaseBuilder
         var health = GetOrAdd<PlayerHealth>(ship);
         health.model = ship.transform.Find("Model").gameObject;
         health.explosionEffect = shipDeath;
+        health.hitEffect = shipHit;
+        ShipBuilder.Build(ship);
         GetOrAdd<ShipLaser>(ship).boltPrefab = bolt.GetComponent<LaserBolt>();
         GetOrAdd<CameraShake>(cam.gameObject);
 
         // --- Decorado ---
-        LevelBuilder.BuildEnvironment(rail.transform, cam, Object.FindAnyObjectByType<Light>());
+        LevelBuilder.BuildEnvironment(rail.transform, cam, FindSun());
 
         // --- Gameplay ---
         DestroyIfExists("Gameplay");
@@ -106,6 +111,7 @@ public static class GameBaseBuilder
         enemies.transform.SetParent(gameplay.transform);
 
         LevelBuilder.PlaceEnemies(enemies.transform);
+        CheckpointBuilder.Place(gameplay.transform, LevelBuilder.StartPoints);
 
         var boss = (GameObject)PrefabUtility.InstantiatePrefab(bossPrefab, gameplay.transform);
         boss.transform.position = new Vector3(0f, 1f, LevelBuilder.StartPoints[3] + 32f);
@@ -120,6 +126,14 @@ public static class GameBaseBuilder
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
+    }
+
+    // Hay más luces (el faro de la nave, los arcos...): el sol es la única direccional.
+    static Light FindSun()
+    {
+        foreach (var light in Object.FindObjectsByType<Light>())
+            if (light.type == LightType.Directional) return light;
+        return null;
     }
 
     static HUD BuildHud(PlayerHealth player)

@@ -14,6 +14,8 @@ public class PlayerHealth : MonoBehaviour
     [Tooltip("Parte visual de la nave: parpadea al recibir daño")]
     public GameObject model;
 
+    [Tooltip("Chispas en el punto del golpe")]
+    public GameObject hitEffect;
     public GameObject explosionEffect;
 
     public int Shield { get; private set; }
@@ -23,8 +25,13 @@ public class PlayerHealth : MonoBehaviour
 
     float invulnerableUntil;
     float blinkUntil;
+    Collider ownCollider;
 
-    void Awake() => Shield = maxShield;
+    void Awake()
+    {
+        Shield = maxShield;
+        ownCollider = GetComponent<Collider>();
+    }
 
     void Update()
     {
@@ -43,8 +50,21 @@ public class PlayerHealth : MonoBehaviour
         var source = other.GetComponentInParent<ContactDamage>();
         if (source == null || IsInvulnerable || !GameManager.IsPlaying) return;
 
+        if (hitEffect != null)
+            Instantiate(hitEffect, ContactPoint(other), Quaternion.identity);
         source.OnHitPlayer();
         TakeDamage(source.damage);
+    }
+
+    // Los triggers no dicen en qué punto se han tocado. ComputePenetration calcula hacia dónde
+    // habría que mover la nave para separarla del otro: el golpe está justo en el lado contrario.
+    Vector3 ContactPoint(Collider other)
+    {
+        bool touching = Physics.ComputePenetration(
+            ownCollider, transform.position, transform.rotation,
+            other, other.transform.position, other.transform.rotation,
+            out Vector3 separation, out _);
+        return touching ? transform.position - separation * 1.2f : transform.position;
     }
 
     public void TakeDamage(int amount)

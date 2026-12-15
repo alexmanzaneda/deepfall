@@ -17,11 +17,14 @@ public class BiomeController : MonoBehaviour
         public Color ambientColor;
         public Color lightColor;
         public float lightIntensity;
+        [Tooltip("Faro de la nave: apagado cerca de la superficie, fuerte en el abismo")]
+        public float headlightIntensity;
     }
 
     public Transform rail;
     public Camera cam;
     public Light sun;
+    public Light headlight;
     public Biome[] biomes;
 
     [Tooltip("Unidades que dura la transición entre un bioma y el siguiente")]
@@ -78,5 +81,6 @@ public class BiomeController : MonoBehaviour
         RenderSettings.ambientLight = Color.Lerp(from.ambientColor, to.ambientColor, t);
         sun.color = Color.Lerp(from.lightColor, to.lightColor, t);
         sun.intensity = Mathf.Lerp(from.lightIntensity, to.lightIntensity, t);
+        headlight.intensity = Mathf.Lerp(from.headlightIntensity, to.headlightIntensity, t);
     }
 }

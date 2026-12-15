@@ -284,6 +284,7 @@ public static class LevelBuilder
         controller.rail = rail;
         controller.cam = cam;
         controller.sun = sun;
+        controller.headlight = rail.Find("PlayerShip/Headlight").GetComponent<Light>(); // lo crea ShipBuilder, que va antes
         controller.biomes = new[]
         {
             new BiomeController.Biome
@@ -296,13 +297,13 @@ public static class LevelBuilder
             {
                 title = "CEMENTERIO DE GIGANTES", startZ = StartPoints[1], fogDensity = 0.019f,
                 waterColor = new Color(0.04f, 0.20f, 0.23f), ambientColor = new Color(0.18f, 0.32f, 0.34f),
-                lightColor = new Color(0.60f, 0.88f, 0.85f), lightIntensity = 1.2f,
+                lightColor = new Color(0.60f, 0.88f, 0.85f), lightIntensity = 1.2f, headlightIntensity = 1500f,
             },
             new BiomeController.Biome
             {
                 title = "EL ABISMO", startZ = StartPoints[2], fogDensity = 0.021f,
                 waterColor = new Color(0.03f, 0.03f, 0.11f), ambientColor = new Color(0.30f, 0.27f, 0.50f),
-                lightColor = new Color(0.55f, 0.55f, 1f), lightIntensity = 0.9f,
+                lightColor = new Color(0.55f, 0.55f, 1f), lightIntensity = 0.9f, headlightIntensity = 3500f,
             },
         };
     }

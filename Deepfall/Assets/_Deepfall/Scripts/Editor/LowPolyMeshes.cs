@@ -27,6 +27,21 @@ public static class LowPolyMeshes
     // Anillo de diámetro exterior 1, tumbado alrededor del eje Z (se ve de frente)
     public static Mesh Ring() => GetOrCreate("LP_Ring", () => BuildRing(12, 5, 0.4f, 0.1f));
 
+    // Aleta: la raíz, de largo 1 en Z, en el origen; la punta, más corta y echada atrás, en X = 1
+    public static Mesh Fin() => GetOrCreate("LP_Fin", BuildFin);
+
+    // Casco de la nave y la tapa del morro. Van en vertical, con el morro hacia arriba (+Y)
+    public static Mesh ShipHull() => GetOrCreate("LP_ShipHull", () => SceneryMeshes.Lathe("LP_ShipHull",
+        new[] { -1.6f, -1.55f, -1f, -0.2f, 0.6f, 1.1f, 1.4f }, new[] { 0f, 0.26f, 0.52f, 0.66f, 0.6f, 0.4f, 0f }, 8, 0f, new System.Random(1)));
+    public static Mesh ShipNose() => GetOrCreate("LP_ShipNose", () => SceneryMeshes.Lathe("LP_ShipNose",
+        new[] { 0.85f, 0.86f, 1.12f, 1.45f }, new[] { 0f, 0.53f, 0.42f, 0f }, 8, 0f, new System.Random(1)));
+
+    // Arco de checkpoint, de radio 1: la estructura de piedra y el tubo de luz que va por dentro
+    public static Mesh GateFrame() => GetOrCreate("LP_GateFrame", () =>
+        SceneryMeshes.Arch("LP_GateFrame", 1f, 0.07f, 14, 5, 0.12f, new System.Random(7)));
+    public static Mesh GateTube() => GetOrCreate("LP_GateTube", () =>
+        SceneryMeshes.Arch("LP_GateTube", 0.925f, 0.012f, 28, 5, 0f, new System.Random(7)));
+
     static Mesh GetOrCreate(string name, System.Func<Mesh> build)
     {
         string path = Folder + "/" + name + ".asset";
@@ -87,6 +102,29 @@ public static class LowPolyMeshes
             if (top <= 0f) continue;
             builder.Triangle(a, d, c, inside);
             builder.Triangle(c, d, Vector3.up, inside);   // tapa de arriba
+        }
+        return builder.ToMesh();
+    }
+
+    static Mesh BuildFin()
+    {
+        // Contorno visto desde arriba, en orden: raíz delante, punta delante, punta detrás, raíz detrás
+        Vector3[] outline = { new Vector3(0f, 0f, 0.5f), new Vector3(1f, 0f, -0.1f), new Vector3(1f, 0f, -0.5f), new Vector3(0f, 0f, -0.5f) };
+        float[] thickness = { 0.5f, 0.25f, 0.25f, 0.5f }; // más fina en la punta
+        Vector3 inside = new Vector3(0.4f, 0f, -0.1f);
+
+        Vector3 Top(int i) => outline[i % 4] + Vector3.up * thickness[i % 4];
+        Vector3 Bottom(int i) => outline[i % 4] + Vector3.down * thickness[i % 4];
+
+        var builder = new Builder();
+        builder.Triangle(Top(0), Top(1), Top(2), inside);
+        builder.Triangle(Top(0), Top(2), Top(3), inside);
+        builder.Triangle(Bottom(0), Bottom(1), Bottom(2), inside);
+        builder.Triangle(Bottom(0), Bottom(2), Bottom(3), inside);
+        for (int i = 0; i < 4; i++)
+        {
+            builder.Triangle(Top(i), Top(i + 1), Bottom(i + 1), inside);
+            builder.Triangle(Top(i), Bottom(i + 1), Bottom(i), inside);
         }
         return builder.ToMesh();
     }
