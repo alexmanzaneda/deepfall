@@ -12,6 +12,10 @@ Recordatorio: se puede **aprender** de tutoriales, pero **no copiar código** de
 
 ## Unity y programación
 
+"OpenType Specification"
+https://learn.microsoft.com/typography/opentype/spec/
+Especificación del formato de fichero .ttf. Es la referencia de las tablas que escribe `TrueTypeWriter.cs` para generar la tipografía propia del juego.
+
 ## Arte y assets (con su licencia)
 
 ## Sonido y música (con su licencia)

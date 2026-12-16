@@ -1,13 +1,11 @@
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
-using UnityEngine.UI;
+using static UiBuilder;
 
 // Herramienta de EDITOR: menú "Deepfall → Montar base del juego".
-// Crea los prefabs y las escenas de menú y créditos SOLO si no existen, y rehace en Level01
-// los objetos "Gameplay", "HUD" y "Environment". El resto de la escena no se toca.
+// Crea los prefabs SOLO si no existen. Rehace enteras las escenas de menú y créditos (ver MenuBuilder)
+// y, en Level01, los objetos "Gameplay", "HUD" y "Environment". El resto de la escena no se toca.
 // OJO: lo que se ponga a mano dentro de ellos se pierde al volver a ejecutarlo.
 public static class GameBaseBuilder
 {
@@ -16,16 +14,11 @@ public static class GameBaseBuilder
     const string Prefabs = Root + "/Prefabs";
     const string Scenes = Root + "/Scenes";
 
-    internal const string ControlsHelp =
-        "WASD mover   ·   Ratón apuntar   ·   Clic izquierdo láser   ·   Clic derecho bomba   ·   Espacio barrel roll   ·   Esc pausa";
-
-    static readonly Color Water = new Color(0.02f, 0.16f, 0.24f);
     static readonly Color Cyan = new Color(0.45f, 1f, 0.95f);
     static readonly Color Orange = new Color(1f, 0.62f, 0.18f);
     static readonly Color Violet = new Color(0.62f, 0.30f, 0.85f);
     static readonly Color Pink = new Color(1f, 0.45f, 0.80f);
     static readonly Color Red = new Color(0.95f, 0.22f, 0.25f);
-    static readonly Color PanelColor = new Color(0.01f, 0.07f, 0.11f, 0.85f);
 
     // Rehace el juego entero en el orden correcto. Es el único menú que hace falta normalmente.
     [MenuItem("Deepfall/Montar todo", priority = 0)]
@@ -53,8 +46,7 @@ public static class GameBaseBuilder
         if (!TryLoad("Boss", out _)) BossBuilder.Build();
         EnemiesItemsBuilder.Build();
 
-        BuildMenu();
-        BuildCredits();
+        MenuBuilder.Build();
         BuildLevel();
 
         EditorBuildSettings.scenes = new[]
@@ -147,7 +139,7 @@ public static class GameBaseBuilder
         CreateText(root, "ShieldLabel", "ESCUDO", 26, TextAnchor.LowerLeft, Vector2.zero, new Vector2(40, 130), new Vector2(300, 36));
         hud.shieldFill = CreateBar(root, "ShieldBar", Cyan, Vector2.zero, new Vector2(40, 96), new Vector2(420, 28));
         hud.livesText = CreateText(root, "Lives", "VIDAS  3", 30, TextAnchor.LowerLeft, Vector2.zero, new Vector2(40, 44), new Vector2(200, 40));
-        hud.bombsText = CreateText(root, "Bombs", "BOMBAS  3", 30, TextAnchor.LowerLeft, Vector2.zero, new Vector2(250, 44), new Vector2(240, 40));
+        hud.bombsText = CreateText(root, "Bombs", "BOMBAS  3", 30, TextAnchor.LowerLeft, Vector2.zero, new Vector2(262, 44), new Vector2(240, 40));
 
         // Boss: arriba en el centro
         var top = new Vector2(0.5f, 1f);
@@ -168,76 +160,25 @@ public static class GameBaseBuilder
         CreateImage(hud.reticle, "Bottom", Cyan, center, new Vector2(0, -24), new Vector2(4, 18));
 
         // Pausa
-        var pause = CreateOverlay(root, "PausePanel", "PAUSA", Color.white);
+        var pause = CreateOverlay(root, "PausePanel", "PAUSA", Color.white, Cyan);
         hud.pausePanel = pause.gameObject;
         hud.resumeButton = CreateButton(pause, "Resume", "Continuar", new Vector2(0, -20));
-        hud.pauseMenuButton = CreateButton(pause, "Menu", "Menú principal", new Vector2(0, -120));
+        hud.pauseMenuButton = CreateButton(pause, "Menu", "Menú principal", new Vector2(0, -125));
 
         // Derrota
-        var over = CreateOverlay(root, "GameOverPanel", "GAME OVER", Red);
+        var over = CreateOverlay(root, "GameOverPanel", "GAME OVER", Orange, Red);
         hud.gameOverPanel = over.gameObject;
         hud.retryButton = CreateButton(over, "Retry", "Volver a intentarlo", new Vector2(0, -20));
-        hud.gameOverMenuButton = CreateButton(over, "Menu", "Menú principal", new Vector2(0, -120));
+        hud.gameOverMenuButton = CreateButton(over, "Menu", "Menú principal", new Vector2(0, -125));
 
         // Victoria: sin fondo, para que se vea la explosión del boss
         var victory = CreateRect(root, "VictoryPanel", center, Vector2.zero, new Vector2(1400, 300));
-        CreateText(victory, "Title", "¡VICTORIA!", 110, TextAnchor.MiddleCenter, center, new Vector2(0, 40), new Vector2(1400, 140), Cyan);
-        CreateText(victory, "Subtitle", "El abismo vuelve a estar en calma", 36, TextAnchor.MiddleCenter, center, new Vector2(0, -60), new Vector2(1400, 60));
+        CreateTitle(victory, "Title", "¡VICTORIA!", 150, TextAnchor.MiddleCenter, center, new Vector2(0, 50), new Vector2(1600, 180), Cyan, fall: 160f);
+        CreateText(victory, "Subtitle", "El abismo vuelve a estar en calma", 36, TextAnchor.MiddleCenter, center, new Vector2(0, -80), new Vector2(1400, 60));
         hud.victoryPanel = victory.gameObject;
 
         CreateEventSystem();
         return hud;
-    }
-
-    // ==================== menú y créditos ====================
-
-    static void BuildMenu()
-    {
-        if (SceneExists(SceneNames.Menu)) return;
-        var scene = NewUiScene(out var root);
-        var center = new Vector2(0.5f, 0.5f);
-
-        CreateText(root, "Title", "DEEPFALL", 150, TextAnchor.MiddleCenter, center, new Vector2(0, 270), new Vector2(1600, 190), Cyan);
-        CreateText(root, "Subtitle", "Desciende. Dispara. Sobrevive.", 38, TextAnchor.MiddleCenter, center, new Vector2(0, 150), new Vector2(1600, 60));
-
-        var menu = root.gameObject.AddComponent<MainMenu>();
-        menu.playButton = CreateButton(root, "Play", "Jugar", new Vector2(0, 10));
-        menu.creditsButton = CreateButton(root, "Credits", "Créditos", new Vector2(0, -90));
-        menu.quitButton = CreateButton(root, "Quit", "Salir", new Vector2(0, -190));
-
-        CreateText(root, "Help",
-            ControlsHelp,
-            28, TextAnchor.LowerCenter, new Vector2(0.5f, 0f), new Vector2(0, 50), new Vector2(1800, 50));
-
-        EditorSceneManager.SaveScene(scene, ScenePath(SceneNames.Menu));
-    }
-
-    static void BuildCredits()
-    {
-        if (SceneExists(SceneNames.Credits)) return;
-        var scene = NewUiScene(out var root);
-        var center = new Vector2(0.5f, 0.5f);
-
-        CreateText(root, "Title", "CRÉDITOS", 100, TextAnchor.MiddleCenter, center, new Vector2(0, 330), new Vector2(1600, 130), Cyan);
-        CreateText(root, "Body",
-            "Álex Manzaneda\n(nombre de la compañera)\n\n" +
-            "Videojocs · Facultat d'Informàtica de Barcelona · UPC\nCurso 2026/27",
-            38, TextAnchor.MiddleCenter, center, new Vector2(0, 40), new Vector2(1600, 400));
-        root.gameObject.AddComponent<CreditsScreen>().menuButton =
-            CreateButton(root, "Menu", "Menú principal", new Vector2(0, -330));
-
-        EditorSceneManager.SaveScene(scene, ScenePath(SceneNames.Credits));
-    }
-
-    static UnityEngine.SceneManagement.Scene NewUiScene(out Transform canvas)
-    {
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-        var cam = Object.FindAnyObjectByType<Camera>();
-        cam.clearFlags = CameraClearFlags.SolidColor;
-        cam.backgroundColor = Water;
-        canvas = CreateCanvas("Canvas").transform;
-        CreateEventSystem();
-        return scene;
     }
 
     // ==================== prefabs ====================
@@ -402,107 +343,9 @@ public static class GameBaseBuilder
         return mat;
     }
 
-    // ==================== interfaz ====================
-
-    static Canvas CreateCanvas(string name)
-    {
-        var go = new GameObject(name);
-        var canvas = go.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        var scaler = go.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; // se adapta a la resolución
-        scaler.referenceResolution = new Vector2(1920, 1080);
-        scaler.matchWidthOrHeight = 0.5f;
-        go.AddComponent<GraphicRaycaster>();
-        return canvas;
-    }
-
-    static void CreateEventSystem()
-    {
-        var go = new GameObject("EventSystem");
-        go.AddComponent<EventSystem>();
-        go.AddComponent<InputSystemUIInputModule>(); // al arrancar usa sus acciones por defecto
-    }
-
-    // El ancla también es el pivote: las posiciones se miden desde esa esquina de la pantalla.
-    static RectTransform CreateRect(Transform parent, string name, Vector2 anchor, Vector2 pos, Vector2 size)
-    {
-        var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
-        rect.SetParent(parent, false);
-        rect.anchorMin = rect.anchorMax = rect.pivot = anchor;
-        rect.anchoredPosition = pos;
-        rect.sizeDelta = size;
-        return rect;
-    }
-
-    static Image CreateImage(Transform parent, string name, Color color, Vector2 anchor, Vector2 pos, Vector2 size)
-    {
-        var image = CreateRect(parent, name, anchor, pos, size).gameObject.AddComponent<Image>();
-        image.color = color;
-        image.raycastTarget = false;
-        return image;
-    }
-
-    static Text CreateText(Transform parent, string name, string content, int size, TextAnchor align,
-        Vector2 anchor, Vector2 pos, Vector2 area, Color? color = null)
-    {
-        var text = CreateRect(parent, name, anchor, pos, area).gameObject.AddComponent<Text>();
-        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        text.text = content;
-        text.fontSize = size;
-        text.fontStyle = FontStyle.Bold;
-        text.alignment = align;
-        text.color = color ?? Color.white;
-        text.raycastTarget = false;
-        return text;
-    }
-
-    static RectTransform CreateBar(Transform parent, string name, Color color, Vector2 anchor, Vector2 pos, Vector2 size)
-    {
-        var back = CreateImage(parent, name, PanelColor, anchor, pos, size);
-        var fill = CreateImage(back.transform, "Fill", color, Vector2.zero, Vector2.zero, Vector2.zero).rectTransform;
-        Stretch(fill);
-        return fill;
-    }
-
-    static Transform CreateOverlay(Transform parent, string name, string title, Color titleColor)
-    {
-        var panel = CreateImage(parent, name, PanelColor, Vector2.zero, Vector2.zero, Vector2.zero);
-        Stretch(panel.rectTransform);
-        CreateText(panel.transform, "Title", title, 110, TextAnchor.MiddleCenter,
-            new Vector2(0.5f, 0.5f), new Vector2(0, 160), new Vector2(1400, 140), titleColor);
-        return panel.transform;
-    }
-
-    static Button CreateButton(Transform parent, string name, string label, Vector2 pos)
-    {
-        var center = new Vector2(0.5f, 0.5f);
-        var image = CreateImage(parent, name, Color.white, center, pos, new Vector2(460, 80));
-        image.raycastTarget = true;
-
-        var button = image.gameObject.AddComponent<Button>();
-        var colors = button.colors;
-        colors.normalColor = colors.selectedColor = new Color(0.05f, 0.30f, 0.40f);
-        colors.highlightedColor = new Color(0.10f, 0.55f, 0.65f);
-        colors.pressedColor = Cyan;
-        button.colors = colors;
-
-        CreateText(image.transform, "Label", label, 36, TextAnchor.MiddleCenter, center, Vector2.zero, new Vector2(460, 80));
-        return button;
-    }
-
-    static void Stretch(RectTransform rect)
-    {
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = rect.offsetMax = Vector2.zero;
-    }
-
     // ==================== utilidades ====================
 
     internal static string ScenePath(string name) => Scenes + "/" + name + ".unity";
-
-    static bool SceneExists(string name) => AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath(name)) != null;
 
     internal static T GetOrAdd<T>(GameObject go) where T : Component =>
         go.TryGetComponent<T>(out var existing) ? existing : go.AddComponent<T>();

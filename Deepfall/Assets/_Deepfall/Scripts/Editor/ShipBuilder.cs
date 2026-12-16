@@ -18,36 +18,40 @@ public static class ShipBuilder
 
         // Estos dos no van dentro de Model: se apaga y se enciende al parpadear, y las
         // burbujas ya emitidas desaparecerían con él.
-        Replace(ship, "Headlight", go =>
-        {
-            go.transform.localPosition = new Vector3(0f, 0f, 1.6f);
-            go.transform.localRotation = Quaternion.Euler(10f, 0f, 0f); // un poco hacia abajo: alumbra también el fondo
-            var light = go.AddComponent<Light>();
-            light.type = LightType.Spot;
-            light.color = new Color(0.8f, 0.97f, 1f);
-            light.intensity = 0f; // la pone BiomeController: cuanto más abajo, más fuerte
-            light.range = 75f;
-            light.spotAngle = 65f;
-            light.innerSpotAngle = 20f;
-            light.shadows = LightShadows.None;
-        });
+        AddHeadlight(ship.transform).intensity = 0f; // la pone BiomeController: cuanto más abajo, más fuerte
+        AddEngineBubbles(ship.transform);
+    }
 
-        var old = ship.transform.Find("EngineTrail");
-        if (old != null) Object.DestroyImmediate(old.gameObject);
-        var trail = CombatAudioBuilder.Bubbles(ship.transform, "EngineTrail", new Vector3(0f, 0f, -2.1f), 60f, 0.15f, 0.8f);
+    public static Light AddHeadlight(Transform ship)
+    {
+        Remove(ship, "Headlight");
+        var light = new GameObject("Headlight").AddComponent<Light>();
+        light.transform.SetParent(ship, false);
+        light.transform.localPosition = new Vector3(0f, 0f, 1.6f);
+        light.transform.localRotation = Quaternion.Euler(10f, 0f, 0f); // un poco hacia abajo: alumbra también el fondo
+        light.type = LightType.Spot;
+        light.color = new Color(0.8f, 0.97f, 1f);
+        light.range = 75f;
+        light.spotAngle = 65f;
+        light.innerSpotAngle = 20f;
+        light.shadows = LightShadows.None;
+        return light;
+    }
+
+    public static void AddEngineBubbles(Transform ship)
+    {
+        Remove(ship, "EngineTrail");
+        var trail = CombatAudioBuilder.Bubbles(ship, "EngineTrail", new Vector3(0f, 0f, -2.1f), 60f, 0.15f, 0.8f);
         var main = trail.main;
         main.playOnAwake = true;
         var shape = trail.shape;
         shape.radius = 0.5f; // salen de todo el aro de la hélice, no de un punto
     }
 
-    static void Replace(GameObject parent, string name, System.Action<GameObject> setup)
+    static void Remove(Transform parent, string name)
     {
-        var old = parent.transform.Find(name);
+        var old = parent.Find(name);
         if (old != null) Object.DestroyImmediate(old.gameObject);
-        var go = new GameObject(name);
-        go.transform.SetParent(parent.transform, false);
-        setup(go);
     }
 
     public static GameObject ModelPrefab()

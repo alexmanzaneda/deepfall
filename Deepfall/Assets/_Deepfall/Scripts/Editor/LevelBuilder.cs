@@ -278,6 +278,48 @@ public static class LevelBuilder
             Place(column, solid, new Vector3(Side() * Range(2f, 5f), FloorY - 1f, z), 1.3f);
     }
 
+    // Trozo de fondo marino para el menú (arrecife) y los créditos (abismo), con las piezas del nivel.
+    public static void BuildBackdrop(Transform view, Camera cam, Light sun, bool abyss)
+    {
+        rng = new System.Random(abyss ? 11 : 5);
+        var root = new GameObject("Environment").transform;
+
+        var floor = new GameObject("Floor", typeof(MeshFilter), typeof(MeshRenderer));
+        floor.transform.SetParent(root);
+        floor.transform.position = new Vector3(0f, FloorY, -40f);
+        floor.GetComponent<MeshFilter>().sharedMesh = SaveMesh(SceneryMeshes.Seabed("Seabed", 200f, 200f, 5f));
+        floor.GetComponent<MeshRenderer>().sharedMaterial = abyss
+            ? Mat("Floor_Abyss", new Color(0.15f, 0.13f, 0.26f)) : Mat("Floor_Coral", new Color(0.72f, 0.64f, 0.46f));
+
+        GameObject Piece(string name) => LoadPrefab("Scenery/" + name);
+        GameObject[] small = abyss
+            ? new[] { Piece("Crystal_Cyan"), Piece("Crystal_Magenta"), Piece("Crystal_Green") }
+            : new[] { Piece("Coral_Pink"), Piece("Coral_Orange"), Piece("Coral_Purple") };
+        // En el abismo se empieza más lejos: los cristales brillan mucho y taparían el texto
+        for (float z = abyss ? 26f : 14f; z < 130f; z += 7f)
+        {
+            Scatter(Pick(small), root, z, abyss ? 4f : 2f, 24f, 0.9f, abyss ? 1.6f : 2.3f);
+            Scatter(Pick(small), root, z, 8f, 30f, 1f, 2.6f);
+            Scatter(Piece(abyss ? "Rock_Abyss" : "Rock_Coral"), root, z, 11f, 42f, 2f, 5.5f);
+            if (abyss) Scatter(Piece("Column_Abyss"), root, z, 17f, 45f, 1.4f, 3f);
+            else if (z > 20f) Scatter(Piece("Kelp"), root, z, 8f, 34f, 0.9f, 1.7f);
+        }
+
+        var biome = Biomes()[abyss ? 2 : 0];
+        RenderSettings.skybox = null;
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+        RenderSettings.ambientLight = biome.ambientColor;
+        RenderSettings.fog = true;
+        RenderSettings.fogMode = FogMode.ExponentialSquared;
+        RenderSettings.fogColor = cam.backgroundColor = biome.waterColor;
+        RenderSettings.fogDensity = biome.fogDensity;
+        sun.color = biome.lightColor;
+        sun.intensity = biome.lightIntensity;
+        sun.transform.rotation = Quaternion.Euler(50f, 25f, 0f);
+        cam.farClipPlane = 220f;
+        SetupBubbles(view);
+    }
+
     static void SetupBiomes(Transform root, Transform rail, Camera cam, Light sun)
     {
         var controller = root.gameObject.AddComponent<BiomeController>();
@@ -285,28 +327,30 @@ public static class LevelBuilder
         controller.cam = cam;
         controller.sun = sun;
         controller.headlight = rail.Find("PlayerShip/Headlight").GetComponent<Light>(); // lo crea ShipBuilder, que va antes
-        controller.biomes = new[]
-        {
-            new BiomeController.Biome
-            {
-                title = "LLANURA DE CORAL", startZ = StartPoints[0], fogDensity = 0.016f,
-                waterColor = new Color(0.04f, 0.36f, 0.48f), ambientColor = new Color(0.26f, 0.46f, 0.54f),
-                lightColor = new Color(0.80f, 0.97f, 1f), lightIntensity = 1.5f,
-            },
-            new BiomeController.Biome
-            {
-                title = "CEMENTERIO DE GIGANTES", startZ = StartPoints[1], fogDensity = 0.019f,
-                waterColor = new Color(0.04f, 0.20f, 0.23f), ambientColor = new Color(0.18f, 0.32f, 0.34f),
-                lightColor = new Color(0.60f, 0.88f, 0.85f), lightIntensity = 1.2f, headlightIntensity = 1500f,
-            },
-            new BiomeController.Biome
-            {
-                title = "EL ABISMO", startZ = StartPoints[2], fogDensity = 0.021f,
-                waterColor = new Color(0.03f, 0.03f, 0.11f), ambientColor = new Color(0.30f, 0.27f, 0.50f),
-                lightColor = new Color(0.55f, 0.55f, 1f), lightIntensity = 0.9f, headlightIntensity = 3500f,
-            },
-        };
+        controller.biomes = Biomes();
     }
+
+    static BiomeController.Biome[] Biomes() => new[]
+    {
+        new BiomeController.Biome
+        {
+            title = "LLANURA DE CORAL", startZ = StartPoints[0], fogDensity = 0.016f,
+            waterColor = new Color(0.04f, 0.36f, 0.48f), ambientColor = new Color(0.26f, 0.46f, 0.54f),
+            lightColor = new Color(0.80f, 0.97f, 1f), lightIntensity = 1.5f,
+        },
+        new BiomeController.Biome
+        {
+            title = "CEMENTERIO DE GIGANTES", startZ = StartPoints[1], fogDensity = 0.019f,
+            waterColor = new Color(0.04f, 0.20f, 0.23f), ambientColor = new Color(0.18f, 0.32f, 0.34f),
+            lightColor = new Color(0.60f, 0.88f, 0.85f), lightIntensity = 1.2f, headlightIntensity = 1500f,
+        },
+        new BiomeController.Biome
+        {
+            title = "EL ABISMO", startZ = StartPoints[2], fogDensity = 0.021f,
+            waterColor = new Color(0.03f, 0.03f, 0.11f), ambientColor = new Color(0.30f, 0.27f, 0.50f),
+            lightColor = new Color(0.55f, 0.55f, 1f), lightIntensity = 0.9f, headlightIntensity = 3500f,
+        },
+    };
 
     // Burbujas que cuelgan del raíl: al avanzar, pasan por los lados y dan sensación de velocidad.
     static void SetupBubbles(Transform rail)

@@ -248,18 +248,10 @@ public static class CombatAudioBuilder
         foreach (var button in Object.FindObjectsByType<Button>(FindObjectsInactive.Include))
             GameBaseBuilder.GetOrAdd<ButtonSound>(button.gameObject);
 
-        if (name == SceneNames.Menu) UpdateControlsHelp();
         if (name == SceneNames.Level) EquipShip();
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
-    }
-
-    // GameBaseBuilder no rehace el menú si ya existe, así que el texto se actualiza aquí.
-    static void UpdateControlsHelp()
-    {
-        var help = GameObject.Find("Help");
-        if (help != null) help.GetComponent<Text>().text = GameBaseBuilder.ControlsHelp;
     }
 
     static void EquipShip()
