@@ -101,7 +101,7 @@ public class GameManager : MonoBehaviour
         boss.healthMultiplier = bossHealthByLaser[Mathf.Min(GameSession.LaserLevel, bossHealthByLaser.Length) - 1];
         boss.Activate(player.transform);
         hud.ShowBoss(boss.Health);
-        hud.ShowMessage("¡PELIGRO!");
+        hud.ShowMessage("WARNING!");
         Sfx.Play(Sfx.Bank.bossWarning, 1f, 0f);
         Music.Play(Sfx.Bank.musicBoss);
     }

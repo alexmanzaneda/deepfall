@@ -121,19 +121,19 @@ public class ItemPickup : MonoBehaviour
         {
             case ItemType.SupplyRing:
                 player.Heal(shieldAmount);
-                hud.ShowMessage("ESCUDO RECUPERADO", 1f);
+                hud.ShowMessage("SHIELD RESTORED", 1f);
                 break;
 
             case ItemType.LaserUpgrade:
                 bool isMax = GameSession.LaserLevel >= GameSession.MaxLaserLevel;
                 if (!isMax) GameSession.LaserLevel++;
-                hud.ShowMessage(isMax ? "LÁSER AL MÁXIMO" : "LÁSER NIVEL " + GameSession.LaserLevel, 1f);
+                hud.ShowMessage(isMax ? "LASER MAXED OUT" : "LASER LEVEL " + GameSession.LaserLevel, 1f);
                 break;
 
             case ItemType.ExtraBomb:
                 GameSession.Bombs++;
                 hud.Refresh();
-                hud.ShowMessage("+1 BOMBA", 1f);
+                hud.ShowMessage("+1 BOMB", 1f);
                 break;
         }
     }

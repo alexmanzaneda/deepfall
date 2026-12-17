@@ -24,15 +24,15 @@ public static class MenuBuilder
         var scene = NewUnderwaterScene(false, new Vector3(4.3f, -3.3f, 10f), new Vector3(-6f, 232f, 8f), 1.5f, out var root);
 
         CreateTitle(root, "Title", "DEEPFALL", 225, TextAnchor.MiddleLeft, Left, new Vector2(110, 270), new Vector2(1300, 260), Foam, fall: 260f);
-        CreateText(root, "Subtitle", "Desciende  ·  Dispara  ·  Sobrevive", 40, TextAnchor.MiddleLeft, Left, new Vector2(124, 115), new Vector2(1200, 60), Sand);
+        CreateText(root, "Subtitle", "Descend  ·  Shoot  ·  Survive", 40, TextAnchor.MiddleLeft, Left, new Vector2(124, 115), new Vector2(1200, 60), Sand);
 
         var menu = root.gameObject.AddComponent<MainMenu>();
-        menu.playButton = CreateButton(root, "Play", "Jugar", new Vector2(120, -20), Left);
-        menu.creditsButton = CreateButton(root, "Credits", "Créditos", new Vector2(120, -125), Left);
-        menu.quitButton = CreateButton(root, "Quit", "Salir", new Vector2(120, -230), Left);
+        menu.playButton = CreateButton(root, "Play", "Play", new Vector2(120, -20), Left);
+        menu.creditsButton = CreateButton(root, "Credits", "Credits", new Vector2(120, -125), Left);
+        menu.quitButton = CreateButton(root, "Quit", "Quit", new Vector2(120, -230), Left);
 
         CreateText(root, "Help",
-            "WASD mover  ·  Ratón apuntar  ·  Clic izquierdo láser  ·  Clic derecho bomba  ·  Espacio barrel roll  ·  Esc pausa",
+            "WASD move  ·  Mouse aim  ·  Left click laser  ·  Right click bomb  ·  Space barrel roll  ·  Esc pause",
             25, TextAnchor.LowerCenter, new Vector2(0.5f, 0f), new Vector2(0, 40), new Vector2(1800, 40));
 
         EditorSceneManager.SaveScene(scene, GameBaseBuilder.ScenePath(SceneNames.Menu));
@@ -42,16 +42,16 @@ public static class MenuBuilder
     {
         var scene = NewUnderwaterScene(true, new Vector3(5.6f, -2.8f, 13f), new Vector3(4f, 38f, -10f), 1.4f, out var root);
 
-        CreateTitle(root, "Title", "CRÉDITOS", 150, TextAnchor.MiddleLeft, Left, new Vector2(110, 375), new Vector2(1300, 200), Foam, fall: 200f);
+        CreateTitle(root, "Title", "CREDITS", 150, TextAnchor.MiddleLeft, Left, new Vector2(110, 375), new Vector2(1300, 200), Foam, fall: 200f);
 
         float y = 250f;
-        Entry(root, ref y, "Un juego de", "Álex Manzaneda", "Sara Vidal");
-        Entry(root, ref y, "Modelos, sonido, música y tipografía", "Propios, generados por código");
-        Entry(root, ref y, "Inspirado en", "Star Fox 64 (Nintendo, 1997)");
-        Entry(root, ref y, "Videojocs, curso 2026/27", "Facultat d'Informàtica de Barcelona · UPC");
+        Entry(root, ref y, "A game by", "Álex Manzaneda", "Sara Vidal");
+        Entry(root, ref y, "Models, sound, music and typeface", "Our own, generated with code");
+        Entry(root, ref y, "Inspired by", "Star Fox 64 (Nintendo, 1997)");
+        Entry(root, ref y, "Videojocs course, 2026/27", "Facultat d'Informàtica de Barcelona · UPC");
 
         root.gameObject.AddComponent<CreditsScreen>().menuButton =
-            CreateButton(root, "Menu", "Menú principal", new Vector2(120, -425), Left);
+            CreateButton(root, "Menu", "Main menu", new Vector2(120, -425), Left);
 
         EditorSceneManager.SaveScene(scene, GameBaseBuilder.ScenePath(SceneNames.Credits));
     }

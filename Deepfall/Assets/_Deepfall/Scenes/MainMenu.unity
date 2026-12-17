@@ -1060,7 +1060,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Desciende  \xB7  Dispara  \xB7  Sobrevive"
+  m_Text: "Descend  \xB7  Shoot  \xB7  Survive"
 --- !u!222 &102593428
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2478,7 +2478,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Salir
+  m_Text: Quit
 --- !u!114 &331725731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3017,7 +3017,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Cr\xE9ditos"
+  m_Text: Credits
 --- !u!114 &441329630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6647,7 +6647,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Jugar
+  m_Text: Play
 --- !u!114 &1041656415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14887,7 +14887,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "WASD mover  \xB7  Rat\xF3n apuntar  \xB7  Clic izquierdo l\xE1ser  \xB7  Clic derecho bomba  \xB7  Espacio barrel roll  \xB7  Esc pausa"
+  m_Text: "WASD move  \xB7  Mouse aim  \xB7  Left click laser  \xB7  Right click bomb  \xB7  Space barrel roll  \xB7  Esc pause"
 --- !u!222 &1829161263
 CanvasRenderer:
   m_ObjectHideFlags: 0

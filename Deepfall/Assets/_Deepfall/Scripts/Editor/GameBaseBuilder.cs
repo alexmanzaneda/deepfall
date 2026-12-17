@@ -136,10 +136,10 @@ public static class GameBaseBuilder
         var root = canvas.transform;
 
         // Escudo, vidas y bombas: abajo a la izquierda
-        CreateText(root, "ShieldLabel", "ESCUDO", 26, TextAnchor.LowerLeft, Vector2.zero, new Vector2(40, 130), new Vector2(300, 36));
+        CreateText(root, "ShieldLabel", "SHIELD", 26, TextAnchor.LowerLeft, Vector2.zero, new Vector2(40, 130), new Vector2(300, 36));
         hud.shieldFill = CreateBar(root, "ShieldBar", Cyan, Vector2.zero, new Vector2(40, 96), new Vector2(420, 28));
-        hud.livesText = CreateText(root, "Lives", "VIDAS  3", 30, TextAnchor.LowerLeft, Vector2.zero, new Vector2(40, 44), new Vector2(200, 40));
-        hud.bombsText = CreateText(root, "Bombs", "BOMBAS  3", 30, TextAnchor.LowerLeft, Vector2.zero, new Vector2(262, 44), new Vector2(240, 40));
+        hud.livesText = CreateText(root, "Lives", "LIVES  3", 30, TextAnchor.LowerLeft, Vector2.zero, new Vector2(40, 44), new Vector2(200, 40));
+        hud.bombsText = CreateText(root, "Bombs", "BOMBS  3", 30, TextAnchor.LowerLeft, Vector2.zero, new Vector2(262, 44), new Vector2(240, 40));
 
         // Boss: arriba en el centro
         var top = new Vector2(0.5f, 1f);
@@ -160,21 +160,21 @@ public static class GameBaseBuilder
         CreateImage(hud.reticle, "Bottom", Cyan, center, new Vector2(0, -24), new Vector2(4, 18));
 
         // Pausa
-        var pause = CreateOverlay(root, "PausePanel", "PAUSA", Color.white, Cyan);
+        var pause = CreateOverlay(root, "PausePanel", "PAUSED", Color.white, Cyan);
         hud.pausePanel = pause.gameObject;
-        hud.resumeButton = CreateButton(pause, "Resume", "Continuar", new Vector2(0, -20));
-        hud.pauseMenuButton = CreateButton(pause, "Menu", "Menú principal", new Vector2(0, -125));
+        hud.resumeButton = CreateButton(pause, "Resume", "Resume", new Vector2(0, -20));
+        hud.pauseMenuButton = CreateButton(pause, "Menu", "Main menu", new Vector2(0, -125));
 
         // Derrota
         var over = CreateOverlay(root, "GameOverPanel", "GAME OVER", Orange, Red);
         hud.gameOverPanel = over.gameObject;
-        hud.retryButton = CreateButton(over, "Retry", "Volver a intentarlo", new Vector2(0, -20));
-        hud.gameOverMenuButton = CreateButton(over, "Menu", "Menú principal", new Vector2(0, -125));
+        hud.retryButton = CreateButton(over, "Retry", "Try again", new Vector2(0, -20));
+        hud.gameOverMenuButton = CreateButton(over, "Menu", "Main menu", new Vector2(0, -125));
 
         // Victoria: sin fondo, para que se vea la explosión del boss
         var victory = CreateRect(root, "VictoryPanel", center, Vector2.zero, new Vector2(1400, 300));
-        CreateTitle(victory, "Title", "¡VICTORIA!", 150, TextAnchor.MiddleCenter, center, new Vector2(0, 50), new Vector2(1600, 180), Cyan, fall: 160f);
-        CreateText(victory, "Subtitle", "El abismo vuelve a estar en calma", 36, TextAnchor.MiddleCenter, center, new Vector2(0, -80), new Vector2(1400, 60));
+        CreateTitle(victory, "Title", "VICTORY!", 150, TextAnchor.MiddleCenter, center, new Vector2(0, 50), new Vector2(1600, 180), Cyan, fall: 160f);
+        CreateText(victory, "Subtitle", "The abyss is calm once more", 36, TextAnchor.MiddleCenter, center, new Vector2(0, -80), new Vector2(1400, 60));
         hud.victoryPanel = victory.gameObject;
 
         CreateEventSystem();

@@ -3965,7 +3965,7 @@ MonoBehaviour:
   sun: {fileID: 1404282304}
   headlight: {fileID: 643387164}
   biomes:
-  - title: LLANURA DE CORAL
+  - title: CORAL PLAINS
     startZ: 0
     waterColor: {r: 0.04, g: 0.36, b: 0.48, a: 1}
     fogDensity: 0.016
@@ -3973,7 +3973,7 @@ MonoBehaviour:
     lightColor: {r: 0.8, g: 0.97, b: 1, a: 1}
     lightIntensity: 1.5
     headlightIntensity: 0
-  - title: CEMENTERIO DE GIGANTES
+  - title: GIANTS' GRAVEYARD
     startZ: 850
     waterColor: {r: 0.04, g: 0.2, b: 0.23, a: 1}
     fogDensity: 0.019
@@ -3981,7 +3981,7 @@ MonoBehaviour:
     lightColor: {r: 0.6, g: 0.88, b: 0.85, a: 1}
     lightIntensity: 1.2
     headlightIntensity: 1500
-  - title: EL ABISMO
+  - title: THE ABYSS
     startZ: 1750
     waterColor: {r: 0.03, g: 0.03, b: 0.11, a: 1}
     fogDensity: 0.021
@@ -10971,7 +10971,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Continuar
+  m_Text: Resume
 --- !u!222 &194140566
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -17524,7 +17524,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: BOMBAS  3
+  m_Text: BOMBS  3
 --- !u!114 &282769311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61298,7 +61298,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Volver a intentarlo
+  m_Text: Try again
 --- !u!222 &924499459
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -74065,7 +74065,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: ESCUDO
+  m_Text: SHIELD
 --- !u!222 &1071007704
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -77230,7 +77230,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: VIDAS  3
+  m_Text: LIVES  3
 --- !u!114 &1111525088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93917,7 +93917,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: El abismo vuelve a estar en calma
+  m_Text: The abyss is calm once more
 --- !u!222 &1352815819
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -98595,7 +98595,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Men\xFA principal"
+  m_Text: Main menu
 --- !u!114 &1408203206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99559,7 +99559,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: PAUSA
+  m_Text: PAUSED
 --- !u!222 &1414653209
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -143117,7 +143117,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Men\xFA principal"
+  m_Text: Main menu
 --- !u!114 &1969015809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150741,7 +150741,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\xA1VICTORIA!"
+  m_Text: VICTORY!
 --- !u!222 &2070998301
 CanvasRenderer:
   m_ObjectHideFlags: 0

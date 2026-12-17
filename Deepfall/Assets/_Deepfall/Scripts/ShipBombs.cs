@@ -35,7 +35,7 @@ public class ShipBombs : MonoBehaviour
         HUD hud = GameManager.Instance.hud;
         if (GameSession.Bombs <= 0)
         {
-            hud.ShowMessage("SIN BOMBAS", 0.8f);
+            hud.ShowMessage("OUT OF BOMBS", 0.8f);
             Sfx.Play(Sfx.Bank.bombEmpty);
             return;
         }

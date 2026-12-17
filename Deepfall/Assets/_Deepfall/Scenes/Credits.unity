@@ -3518,7 +3518,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Videojocs, curso 2026/27
+  m_Text: Videojocs course, 2026/27
 --- !u!222 &173119720
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8727,7 +8727,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Propios, generados por c\xF3digo"
+  m_Text: Our own, generated with code
 --- !u!222 &1093345514
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9010,7 +9010,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Men\xFA principal"
+  m_Text: Main menu
 --- !u!114 &1185448897
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9287,7 +9287,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Modelos, sonido, m\xFAsica y tipograf\xEDa"
+  m_Text: Models, sound, music and typeface
 --- !u!222 &1203443363
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13317,7 +13317,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Un juego de
+  m_Text: A game by
 --- !u!222 &1662266152
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13560,7 +13560,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Inspirado en
+  m_Text: Inspired by
 --- !u!222 &1694013002
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -15640,7 +15640,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "CR\xC9DITOS"
+  m_Text: CREDITS
 --- !u!222 &2080691772
 CanvasRenderer:
   m_ObjectHideFlags: 0

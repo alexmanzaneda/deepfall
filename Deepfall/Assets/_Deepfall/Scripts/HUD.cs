@@ -85,8 +85,8 @@ public class HUD : MonoBehaviour
     // Hay que llamarlo cuando cambian las vidas o las bombas.
     public void Refresh()
     {
-        livesText.text = "VIDAS  " + GameSession.Lives;
-        bombsText.text = "BOMBAS  " + GameSession.Bombs;
+        livesText.text = "LIVES  " + GameSession.Lives;
+        bombsText.text = "BOMBS  " + GameSession.Bombs;
     }
 
     public void ShowMessage(string text, float seconds = 2f)

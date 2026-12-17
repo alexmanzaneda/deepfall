@@ -334,19 +334,19 @@ public static class LevelBuilder
     {
         new BiomeController.Biome
         {
-            title = "LLANURA DE CORAL", startZ = StartPoints[0], fogDensity = 0.016f,
+            title = "CORAL PLAINS", startZ = StartPoints[0], fogDensity = 0.016f,
             waterColor = new Color(0.04f, 0.36f, 0.48f), ambientColor = new Color(0.26f, 0.46f, 0.54f),
             lightColor = new Color(0.80f, 0.97f, 1f), lightIntensity = 1.5f,
         },
         new BiomeController.Biome
         {
-            title = "CEMENTERIO DE GIGANTES", startZ = StartPoints[1], fogDensity = 0.019f,
+            title = "GIANTS' GRAVEYARD", startZ = StartPoints[1], fogDensity = 0.019f,
             waterColor = new Color(0.04f, 0.20f, 0.23f), ambientColor = new Color(0.18f, 0.32f, 0.34f),
             lightColor = new Color(0.60f, 0.88f, 0.85f), lightIntensity = 1.2f, headlightIntensity = 1500f,
         },
         new BiomeController.Biome
         {
-            title = "EL ABISMO", startZ = StartPoints[2], fogDensity = 0.021f,
+            title = "THE ABYSS", startZ = StartPoints[2], fogDensity = 0.021f,
             waterColor = new Color(0.03f, 0.03f, 0.11f), ambientColor = new Color(0.30f, 0.27f, 0.50f),
             lightColor = new Color(0.55f, 0.55f, 1f), lightIntensity = 0.9f, headlightIntensity = 3500f,
         },
