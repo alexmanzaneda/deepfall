@@ -45,7 +45,7 @@ public static class MenuBuilder
         CreateTitle(root, "Title", "CRÉDITOS", 150, TextAnchor.MiddleLeft, Left, new Vector2(110, 375), new Vector2(1300, 200), Foam, fall: 200f);
 
         float y = 250f;
-        Entry(root, ref y, "Un juego de", "Álex Manzaneda", "(nombre de la compañera)");
+        Entry(root, ref y, "Un juego de", "Álex Manzaneda", "Sara Vidal");
         Entry(root, ref y, "Modelos, sonido, música y tipografía", "Propios, generados por código");
         Entry(root, ref y, "Inspirado en", "Star Fox 64 (Nintendo, 1997)");
         Entry(root, ref y, "Videojocs, curso 2026/27", "Facultat d'Informàtica de Barcelona · UPC");
