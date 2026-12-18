@@ -47,6 +47,15 @@ public class Health : MonoBehaviour, IDamageable
             Instantiate(deathEffect, transform.position, Quaternion.identity);
         Sfx.Play(deathSound != null ? deathSound : Sfx.Bank.enemyDeath);
 
+        // Solo los enemigos (y el núcleo del boss) llevan Health: la nave usa PlayerHealth.
+        // Si la nave ya ha muerto no cuenta: LoseLife ya ha devuelto los hits al checkpoint, y una
+        // bomba que aún vuela los volvería a subir.
+        if (GameManager.IsPlaying)
+        {
+            GameSession.Hits++;
+            GameManager.Instance.hud.Refresh();
+        }
+
         Died?.Invoke();
         Destroy(gameObject);
     }

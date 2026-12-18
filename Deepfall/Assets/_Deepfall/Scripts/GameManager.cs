@@ -85,6 +85,7 @@ public class GameManager : MonoBehaviour
         if (next < BossPoint && z >= startPoints[next])
         {
             GameSession.StartPoint = next;
+            GameSession.SaveHits();
             hud.ShowMessage("CHECKPOINT");
             Sfx.Play(Sfx.Bank.checkpoint, 1f, 0f);
         }

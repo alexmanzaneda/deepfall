@@ -18,6 +18,11 @@ public static class GameSession
     // Desde dónde empieza el raíl: 0 = inicio, 1 y 2 = checkpoints, 3 = boss
     public static int StartPoint { get; set; }
 
+    // Enemigos abatidos. Al morir vuelve al valor del último checkpoint: los enemigos reaparecen
+    // al recargar el nivel y, si no, se podrían contar dos veces.
+    public static int Hits { get; set; }
+    static int hitsAtCheckpoint;
+
     // Este proyecto no reinicia lo estático al dar a Play (es más rápido), así que lo hacemos
     // nosotros. Si no, la segunda vez que diéramos a Play seguiríamos con las vidas de antes.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -27,7 +32,12 @@ public static class GameSession
         Bombs = StartBombs;
         LaserLevel = 1;
         StartPoint = 0;
+        Hits = 0;
+        hitsAtCheckpoint = 0;
     }
+
+    // Se llama al pasar un checkpoint: los hits de hasta aquí ya no se pierden.
+    public static void SaveHits() => hitsAtCheckpoint = Hits;
 
     // Se pierde una vida y también la mejora del láser. Las bombas se rellenan hasta las iniciales:
     // quien las ha gastado no reaparece sin ninguna, y quien lleva de más las conserva.
@@ -36,5 +46,6 @@ public static class GameSession
         Lives--;
         LaserLevel = 1;
         Bombs = Mathf.Max(Bombs, StartBombs);
+        Hits = hitsAtCheckpoint;
     }
 }
