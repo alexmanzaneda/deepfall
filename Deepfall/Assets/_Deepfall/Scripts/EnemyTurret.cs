@@ -9,7 +9,7 @@ public class EnemyTurret : MonoBehaviour
 
     [Header("Ataque")]
     [Tooltip("Distancia en Z a la que empieza a disparar")]
-    public float range = 45f;
+    public float range = 55f;
 
     [Tooltip("Más cerca de esto deja de disparar: el tiro sería imposible de esquivar")]
     public float minRange = 9f;
@@ -17,8 +17,14 @@ public class EnemyTurret : MonoBehaviour
     [Tooltip("Segundos entre disparos")]
     public float shotInterval = 1.3f;
 
-    [Tooltip("Segundos de aviso antes de cada disparo (dentro del intervalo)")]
+    [Tooltip("Segundos de aviso antes de cada ráfaga (dentro del intervalo)")]
     public float warningTime = 0.6f;
+
+    [Tooltip("Tiros de cada ráfaga")]
+    public int burstCount = 3;
+
+    [Tooltip("Segundos entre los tiros de una misma ráfaga")]
+    public float burstGap = 0.15f;
 
     [Header("Visual")]
     [Tooltip("Cuerpo con las púas: gira despacio")]
@@ -34,13 +40,25 @@ public class EnemyTurret : MonoBehaviour
     public AudioClip shotSound;
 
     Vector3 eyeScale;
+    Vector3 bodyScale;
+    float recoil;       // 1 justo al disparar, baja a 0: el cuerpo se hincha y vuelve
     float timer;
+    int shotsLeft;      // tiros que quedan de la ráfaga en curso
+    float burstTimer;   // segundos desde el último tiro de la ráfaga
 
-    void Awake() => eyeScale = eye.transform.localScale;
+    void Awake()
+    {
+        eyeScale = eye.transform.localScale;
+        bodyScale = body.localScale;
+    }
 
     void Update()
     {
         body.Rotate(0f, 25f * Time.deltaTime, 0f, Space.Self);
+
+        // Retroceso: en cada tiro el cuerpo crece un 15 % y vuelve a su tamaño en ~0,15 s.
+        recoil = Mathf.MoveTowards(recoil, 0f, 7f * Time.deltaTime);
+        body.localScale = bodyScale * (1f + 0.15f * recoil);
 
         if (!GameManager.IsPlaying || !PlayerTracker.TryGet(out Transform ship))
         {
@@ -54,7 +72,24 @@ public class EnemyTurret : MonoBehaviour
         if (ahead > range || ahead < minRange)
         {
             timer = 0f;
+            shotsLeft = 0;
             ShowCharge(0f);
+            return;
+        }
+
+        // En plena ráfaga: el ojo sigue cargado y suelta el resto de tiros seguidos. Cada uno
+        // apunta a donde está la nave en ese momento, así que forman una línea que la persigue.
+        // El intervalo no corre mientras tanto: empieza a contar cuando acaba la ráfaga.
+        if (shotsLeft > 0)
+        {
+            ShowCharge(1f);
+            burstTimer += Time.deltaTime;
+            if (burstTimer >= burstGap)
+            {
+                burstTimer = 0f;
+                shotsLeft--;
+                Shoot(ship.position);
+            }
             return;
         }
 
@@ -65,6 +100,8 @@ public class EnemyTurret : MonoBehaviour
         if (timer >= shotInterval)
         {
             timer = 0f;
+            burstTimer = 0f;
+            shotsLeft = burstCount - 1; // el primero sale ahora
             Shoot(ship.position);
         }
     }
@@ -83,6 +120,7 @@ public class EnemyTurret : MonoBehaviour
         Vector3 target = PredictPosition(muzzle, shipPosition);
         Instantiate(bulletPrefab, muzzle, Quaternion.LookRotation(target - muzzle));
 
+        recoil = 1f;
         if (shotEffect != null) Instantiate(shotEffect, muzzle, Quaternion.identity);
         Sfx.Play(shotSound);
     }

@@ -40,7 +40,9 @@ public static class EnemiesItemsBuilder
             return;
         }
 
+        BuildTurretSpike();
         BuildTurret();
+        UseSpikesInTurret();
         BuildCharger();
         AddItemDropToDrifter();
         BuildItems();
@@ -84,10 +86,10 @@ public static class EnemiesItemsBuilder
         Part(go.transform, LowPolyMeshes.Cylinder(), "Stalk", new Vector3(0f, -15f, 0f), Vector3.zero, new Vector3(0.28f, 14f, 0.28f), shell);
 
         go.AddComponent<SphereCollider>().radius = 1.5f;
-        AddEnemyParts(go, 4, 25, Burst("FX_TurretDeath", Spine, 45, 12f, 0.5f, 0.8f));
+        AddEnemyParts(go, 6, 25, Burst("FX_TurretDeath", Spine, 45, 12f, 0.5f, 0.8f));
 
         var turret = go.AddComponent<EnemyTurret>();
-        TryLoad("EnemyBullet", out var bullet);
+        TryLoad("TurretSpike", out var bullet);
         turret.bulletPrefab = bullet.GetComponent<EnemyBullet>();
         turret.body = body;
         turret.aimPivot = pivot;
@@ -96,6 +98,60 @@ public static class EnemiesItemsBuilder
         turret.warningMaterial = Unlit("Danger", Danger);
         turret.shotEffect = Burst("FX_TurretShot", Danger, 10, 5f, 0.25f, 0.35f);
         Save(go);
+    }
+
+    // El proyectil del erizo: una de sus púas, lanzada. Copia daño, velocidad y efecto de impacto
+    // de EnemyBullet para que solo cambie el aspecto, no la dificultad.
+    static void BuildTurretSpike()
+    {
+        if (TryLoad("TurretSpike", out _)) return;
+        TryLoad("EnemyBullet", out var original);
+        var originalDamage = original.GetComponent<ContactDamage>();
+        var originalBullet = original.GetComponent<EnemyBullet>();
+        // Rojo de peligro y no naranja de púa: todo lo que hace daño es rojo, y además brilla
+        // con el bloom y se ve mejor entre la niebla.
+        var red = Unlit("EnemyBullet", Danger);
+
+        var go = new GameObject("TurretSpike");
+
+        // La púa gira sobre su eje mientras vuela. Gira solo el modelo, un hijo: la raíz es la
+        // que mueve EnemyBullet y así el giro, que es puro adorno, no la afecta.
+        var spin = Empty(go.transform, "Spin", Vector3.zero);
+        spin.gameObject.AddComponent<Propeller>().speed = 720f;
+        // El cono tiene la punta en +Y y la base en Y = 0: girado 90° en X apunta a +Z, y
+        // retrasado media longitud queda centrado en la raíz.
+        const float Length = 1.5f;
+        Part(spin, LowPolyMeshes.Cone(), "Visual", new Vector3(0f, 0f, -Length * 0.5f), new Vector3(90f, 0f, 0f),
+            new Vector3(0.34f, Length, 0.34f), red);
+
+        var col = go.AddComponent<CapsuleCollider>();
+        col.isTrigger = true;
+        col.direction = 2; // eje Z, a lo largo de la púa
+        col.radius = 0.3f;
+        col.height = Length;
+        Kinematic(go);
+
+        var damage = go.AddComponent<ContactDamage>();
+        damage.damage = originalDamage.damage;
+        damage.destroyOnHit = true;
+        damage.hitEffect = originalDamage.hitEffect;
+
+        var bullet = go.AddComponent<EnemyBullet>();
+        bullet.speed = originalBullet.speed;
+        bullet.lifetime = originalBullet.lifetime;
+        Save(go);
+    }
+
+    // Si el erizo ya existía, BuildTurret no lo toca: aquí solo se le cambia el proyectil.
+    static void UseSpikesInTurret()
+    {
+        if (!TryLoad("EnemyTurret", out var prefab) || !TryLoad("TurretSpike", out var spike)) return;
+        var turret = prefab.GetComponent<EnemyTurret>();
+        var spikeBullet = spike.GetComponent<EnemyBullet>();
+        if (turret.bulletPrefab == spikeBullet) return;
+
+        turret.bulletPrefab = spikeBullet;
+        PrefabUtility.SavePrefabAsset(prefab);
     }
 
     static void AddSpine(Transform body, Vector3 dir, Material mat)
