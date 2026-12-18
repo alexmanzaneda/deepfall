@@ -21,20 +21,20 @@
   \node[panell] (victoria) at (9.2,-2.5) {Victòria};
 
   % menú i crèdits
-  \draw[fletxa] (menu) -- node[etiq, above]{Jugar} (joc);
-  \draw[fletxa] (menu.290) -- node[etiq, right, pos=0.3]{Créditos} (credits.70);
-  \draw[fletxa] (credits.110) -- node[etiq, left]{Menú principal / Esc} (menu.250);
-  \draw[fletxa] (menu) -- node[etiq, above]{Salir} (sortir);
+  \draw[fletxa] (menu) -- node[etiq, above]{Play} (joc);
+  \draw[fletxa] (menu.290) -- node[etiq, right, pos=0.3]{Credits} (credits.70);
+  \draw[fletxa] (credits.110) -- node[etiq, left]{Main menu / Esc} (menu.250);
+  \draw[fletxa] (menu) -- node[etiq, above]{Quit} (sortir);
 
   % pausa
   \draw[fletxa] (joc.75) -- node[etiq, right]{Esc} (pausa.285);
-  \draw[fletxa] (pausa.255) -- node[etiq, left]{Continuar / Esc} (joc.105);
-  \draw[fletxa] (pausa.west) -| node[etiq, above, pos=0.25]{Menú principal} (menu.north);
+  \draw[fletxa] (pausa.255) -- node[etiq, left]{Resume / Esc} (joc.105);
+  \draw[fletxa] (pausa.west) -| node[etiq, above, pos=0.25]{Main menu} (menu.north);
 
   % final de partida
   \draw[fletxa] (joc.235) -- node[etiq, right, pos=0.6]{sense vides} (gameover.60);
-  \draw[fletxa] (gameover.115) -- node[etiq, left, pos=0.35]{Volver a\\intentarlo} (joc.200);
-  \draw[fletxa] (gameover.west) -| node[etiq, below, pos=0.25]{Menú principal} (menu.330);
+  \draw[fletxa] (gameover.115) -- node[etiq, left, pos=0.35]{Try again} (joc.200);
+  \draw[fletxa] (gameover.west) -| node[etiq, below, pos=0.25]{Main menu} (menu.330);
   \draw[fletxa] (joc.310) -- node[etiq, right, pos=0.5]{boss derrotat} (victoria.north);
   \draw[fletxa] (victoria.south) |- node[etiq, below, pos=0.75]{al cap de 4 s} (credits.east);
 

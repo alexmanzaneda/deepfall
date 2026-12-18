@@ -13,20 +13,20 @@
     fletxa/.style={-{Stealth[length=2.2mm]}, thick},
     etiq/.style={font=\scriptsize, fill=white, inner sep=1pt}
 ]
-  \node[extrem] (inici) {Jugar (menú)\\3 vides, 3 bombes, làser 1};
+  \node[extrem] (inici) {Play (menú)\\3 vides, 3 bombes, làser 1};
   \node[pas, below=of inici] (carrega) {Es carrega el nivell al punt guardat\\(inici, checkpoint 1 o 2)};
   \node[pas, below=of carrega] (avanca) {El raïl avança: moure's, apuntar, disparar, esquivar, recollir ítems};
   \node[pregunta, below=of avanca] (escut) {Escut a 0?};
   \node[pregunta, below=of escut] (boss) {Arriba al\\boss?};
   \node[pas, below=of boss] (combat) {Combat contra el boss\\(el raïl s'atura)};
   \node[pregunta, below=of combat] (guanya) {Boss\\derrotat?};
-  \node[extrem, below=of guanya] (victoria) {Victòria\\$\rightarrow$ crèdits $\rightarrow$ menú};
+  \node[extrem, below=of guanya] (victoria) {Victòria i enemics abatuts\\$\rightarrow$ crèdits $\rightarrow$ menú};
 
-  \node[pas, right=1.6cm of escut, text width=3.3cm] (mort) {Explosió; es perd una vida i la millora del làser};
+  \node[pas, right=1.6cm of escut, text width=3.3cm] (mort) {Explosió; es perd una vida i la millora del làser, i els HITS tornen al checkpoint};
   \node[pregunta, below=0.7cm of mort] (vides) {Queden\\vides?};
   \node[extrem, below=0.7cm of vides] (gameover) {Game over\\$\rightarrow$ tornar-ho a provar o menú};
 
-  \node[pas, left=1.3cm of avanca, text width=2.6cm] (check) {Passa per un arc: es guarda el checkpoint};
+  \node[pas, left=1.3cm of avanca, text width=2.6cm] (check) {Passa per un arc: es guarden el checkpoint i els HITS};
 
   \draw[fletxa] (inici) -- (carrega);
   \draw[fletxa] (carrega) -- (avanca);
