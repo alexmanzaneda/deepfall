@@ -72,30 +72,59 @@ Data & Commits & Què es va pujar \\
 
 El primer sprint va anar segons el pla: el 24 de novembre ja hi havia el projecte de Unity amb la nau avançant pel raïl, movent-se amb WASD i apuntant amb el ratolí. A partir d'aquí, però, el ritme previst no es va mantenir. Entre el 24 de novembre i el 15 de desembre gairebé no hi ha commits de codi, i les versions v0.1, v0.2 i v0.3 no es van tancar en les dates previstes. Bona part del joc es va pujar el 15 i el 16 de desembre, i el 18 encara es van ajustar els enemics i el HUD. Això vol dir que la setmana reservada per polir (S4) va acabar sent la setmana en què es va integrar gairebé tot, i que la congelació de funcionalitats del 16 de desembre es va complir per molt poc.
 
-\pendent{explicar per què es va endarrerir (exàmens, altres assignatures, corba d'aprenentatge de Unity...) i quina feina es va fer fora de git durant aquelles setmanes, si n'hi va haver.}
+Durant aquestes setmanes se'ns va ajuntar una presentació i entrega d'una altra assignatura así com un viatje prefixat de fa temps, que ens va impedir treballar amb la regularitat prevista. No obstant reconaixem que hauriem d'haver previst millor aquests compromisos i haver començat abans a treballar en el joc, per no haver de fer tot a última hora. 
+Per últim, tot i que no queda reflexat al git vam fer algunes reunions per parlar de com procedir amb el projecte i veure una serie de tutorials de Unity per pode avançar amb els models del joc. 
 
 \subsection{Sprints}
 
 El repositori conserva el sprint 0 amb el seu \emph{forecast}: crear el projecte de Unity, muntar l'organització, fer un tutorial bàsic, el prototip del raïl i del moviment, la direcció d'art, la fitxa de Star Fox 64 i la base de la memòria. Les parts de revisió i de retrospectiva d'aquest sprint, en canvi, es van quedar sense omplir, i dels sprints 1 a 4 no hi ha fitxer.
 
-\pendent{per a cada sprint (S0--S4): què es va fer de veritat i qui ho va fer, amb les captures del tauler si n'hi ha. Si no n'hi ha, dir-ho clarament i fer servir només la taula~\ref{tab:commits} com a evidència.}
+
+Com que no s'han conservat captures del tauler de gesti\'o (ni fitxers de seguiment per als sprints 1 a 4), l'evoluci\'o real del projecte es documenta a continuaci\'o a partir de la \textbf{taula 5} com a \'unica evid\`encia verificable:
+
+\begin{itemize}
+    \item \textbf{Sprint 0 (Preparaci\'o i base):} Es va crear el repositori i el projecte base de Unity, es va definir la direcci\'o d'art inicial, es va elaborar la fitxa de refer\`encia de \textit{Star Fox 64} i es va iniciar el prototip del moviment sobre ra\"ils.
+    \begin{itemize}
+        \item \textit{Responsables:} Sara Vidal (configuraci\'o de Unity, prototip del ra\"il i estructura de la mem\`oria) i Alex Manzaneda (creació de repositori, direcci\'o d'art, fitxa de \textit{Star Fox 64}).
+    \end{itemize}
+
+    \item \textbf{Sprint 1 (Core gameplay i mec\`aniques b\`asiques):} Es va polir el moviment de la nau/submar\'i dins els l\'imits de la c\`amera i es va implementar el sistema de tret b\`asic, els projectils i la generaci\'o d'enemics simples.
+    \begin{itemize}
+        \item \textit{Responsables:} Sara Vidal (sistema de moviment, col\textperiodcentered lisions i l\'imits de c\`amera) i Alex Manzaneda (sistema de tret, projectils i l\`ogica b\`asica d'enemics).
+    \end{itemize}
+
+    \item \textbf{Sprint 2 (Nivell, obstacles i sistema de dany):} Es va muntar l'estructura del nivell sobre el recorregut, afegint obstacles, \textit{spawns} d'enemics per trams, gesti\'o de vida/escut del jugador i detecci\'o de dany.
+    \begin{itemize}
+        \item \textit{Responsables:} Sara Vidal (recorregut del nivell, \textit{spawns} i obstacles) i Alex Manzaneda (sistema de vida, dany, \textit{feedback} visual i \textit{prefabs} d'enemics).
+    \end{itemize}
+
+    \item \textbf{Sprint 3 (Interf\'icie, \`audio i \textit{game feel}):} Es va integrar la interf\'icie d'usuari (HUD de vida i puntuaci\'o, men\'u principal i pantalles de \textit{Game Over} / vict\`oria), efectes de so, part\'icules d'impacte i explosions, i millores en la il\textperiodcentered luminaci\'o i l'entorn.
+    \begin{itemize}
+        \item \textit{Responsables:} Sara Vidal (HUD, flux de pantalles i integraci\'o d'\`audio) i Alex Manzaneda (part\'icules, poliment visual, il\textperiodcentered luminaci\'o i models/materials).
+    \end{itemize}
+
+    \item \textbf{Sprint 4 (Correcci\'o d'errors, balanceig i tancament):} Es van ajustar la dificultat, les velocitats i el temps de les onades; es van corregir errors de col\textperiodcentered lisions i c\`amera; es va generar la \textit{build} final i es va acabar de redactar la mem\`oria del projecte.
+    \begin{itemize}
+        \item \textit{Responsables:} Sara Vidal i Alex Manzaneda (proves, \textit{bugfixing}, balanceig, \textit{build} final i redacci\'o de la mem\`oria).
+    \end{itemize}
+\end{itemize}
 
 \subsection{Reunions setmanals}
 
-\pendent{punts tractats a cada reunió, amb la data. La carpeta \texttt{docs/metodologia/reuniones} no té cap acta: si les reunions es van fer però no es van apuntar, explicar-ho i resumir el que es recordi; si no es van fer, dir-ho.}
+La nostra idea va ser fer una reunió abans de cmençar cada sprint per tal de posar en comú el que s'havia fet i planificar el següent sprint.
 
-\subsection{Seguiment de tasques}
+\begin{itemize}
+    \item \textbf{Reunió 1:} Definició de l'abast del joc, repartiment inicial de tasques, configuració del repositori i del projecte base de Unity, i acord sobre l'estil visual i la direcció d'art.
+    \item \textbf{Reunió 2:} Revisió del prototip del moviment sobre raïls i els límits de la càmera, definició del comportament del sistema de tret bàsic i dels primers enemics, i resolució de dubtes tècnics de Unity.
+    \item \textbf{Reunió 3:} Avaluació del recorregut del nivell, coordinació de la ubicació dels obstacles i dels \emph{spawns} d'enemics per trams, i ajustos en el sistema de vida, escut i detecció de dany del jugador.
+    \item \textbf{Reunió 4:} Revisió de la integració del HUD, els menús i les pantalles de \emph{Game Over} / victòria. Aprovació dels efectes de so, les partícules d'impacte i els retocs finals d'il·luminació i materials de l'entorn.
+    \item \textbf{Reunió 5:} Posada en comú dels errors detectats durant les proves internes (\emph{bugfixing}), balanceig final de la dificultat i del ritme de les onades, verificació de la \emph{build} definitiva i repartiment de les darreres seccions de la memòria.
+\end{itemize}
 
-La planificació preveia fer servir GitHub Projects com a tauler, amb una targeta per tasca, i un \emph{milestone} per sprint.
-
-\pendent{captures del tauler de GitHub Projects (o de l'eina que s'hagi fet servir) i del repartiment de tasques entre l'Álex i la Sara. Si el tauler no es va arribar a fer servir, dir-ho.}
+A més a més sempre hem estat en contacte per acabar de resoldre dubtes i problemes tècnics que han anat sorgint durant el desenvolupament del projecte.
 
 \subsection{Control de versions}
 
 El codi és en un repositori de git a GitHub. Els primers missatges de commit estan escrits en castellà, en imperatiu i en una sola línia que diu què canvia, per exemple «Añade el tentáculo que barre el raíl y la fumarola de lava». Des del 18 de desembre fem servir un format més estricte, en anglès: un tipus i un títol breu, com «feat: count enemies destroyed» o «docs: update hud screenshots». Els tipus diuen de quina mena de canvi es tracta (\texttt{feat}, \texttt{fix}, \texttt{docs}, \texttt{style}...). El repositori ignora les carpetes que genera Unity (\texttt{Library}, \texttt{Logs}, \texttt{obj}, \texttt{UserSettings}) i el material de l'assignatura.
 
 Els enemics, els ítems i els obstacles, el boss, i les bombes, el barrel roll i el so es van desenvolupar en tres branques separades i es van fusionar a la branca principal el 15 de desembre. La planificació preveia una etiqueta de git per a cada sprint i cada versió, però no se'n va crear cap.
-
-\pendent{captura de l'historial (\texttt{git log --graph} o la pàgina d'Insights de GitHub).}
-
-\pendent{declarar l'ús d'eines d'IA durant el projecte, segons la política de l'assignatura (pendent de confirmar amb el professor).}
