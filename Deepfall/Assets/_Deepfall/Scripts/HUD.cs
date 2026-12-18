@@ -26,8 +26,8 @@ public class HUD : MonoBehaviour
     public Color shieldColor = new Color(0.45f, 1f, 0.95f);
     public Color shieldLowColor = new Color(1f, 0.62f, 0.18f);
     public Color shieldCriticalColor = new Color(0.95f, 0.22f, 0.25f);
-    public Color lightOnColor = new Color(1f, 0.78f, 0.35f);
-    public Color lightOffColor = new Color(0.25f, 0.16f, 0.05f);
+    public Color lightOnColor = new Color(1f, 0.62f, 0.18f);
+    public Color lightOffColor = new Color(1f, 0.62f, 0.18f, 0.06f);
 
     [Header("Otros")]
     public RectTransform reticle;

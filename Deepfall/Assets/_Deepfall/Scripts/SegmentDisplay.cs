@@ -22,10 +22,8 @@ public class SegmentDisplay : MaskableGraphic
     [Tooltip("Inclinación de los dígitos, como en los displays de verdad. 0 = rectos")]
     public float slant = 0.08f;
 
-    [Tooltip("Color de la placa que hay detrás. Los segmentos apagados mezclan este color con el suyo")]
-    public Color backColor = new Color(0.02f, 0.08f, 0.11f);
-    [Tooltip("Cuánto se ven los segmentos apagados: 0 = nada, 1 = como los encendidos")]
-    [Range(0f, 1f)] public float offMix = 0.1f;
+    [Tooltip("Opacidad de los segmentos apagados respecto a los encendidos: 0 = no se ven")]
+    [Range(0f, 1f)] public float offAlpha = 0.025f;
 
     [SerializeField] int current;
 
@@ -55,10 +53,10 @@ public class SegmentDisplay : MaskableGraphic
         float cellWidth = (rect.width - lean - gap * (digits - 1)) / digits;
         float thickness = Mathf.Min(cellWidth * 0.24f, rect.height * 0.14f);
 
-        // Los apagados son opacos: con transparencia, la mezcla de colores lineal de URP los aclara
-        // demasiado. Al salir del color actual, siguen al display cuando cambia de color.
-        Color off = Color.Lerp(backColor, color, offMix);
-        off.a = color.a;
+        // Los apagados son el mismo color casi transparente: así se funden con lo que haya detrás
+        // de la placa (que es translúcida) y siguen al display cuando cambia de color.
+        Color off = color;
+        off.a *= offAlpha;
 
         int max = (int)Mathf.Pow(10, digits) - 1;
         int number = Mathf.Clamp(current, 0, max);

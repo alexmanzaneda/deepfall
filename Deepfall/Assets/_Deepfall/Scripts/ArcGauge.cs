@@ -14,10 +14,8 @@ public class ArcGauge : MaskableGraphic
     public float thickness = 14f;
     [Tooltip("Tramos rectos del arco entero. Pocos = más facetado")]
     public int steps = 20;
-    [Tooltip("Color de la placa que hay detrás. La parte vacía mezcla este color con el del arco")]
-    public Color backColor = new Color(0.02f, 0.08f, 0.11f);
-    [Tooltip("Cuánto color del arco lleva la parte vacía: 0 = invisible, 1 = como la llena")]
-    [Range(0f, 1f)] public float trackMix = 0.22f;
+    [Tooltip("Opacidad de la parte vacía respecto a la llena: 0 = no se ve")]
+    [Range(0f, 1f)] public float trackAlpha = 0.12f;
 
     [SerializeField, Range(0f, 1f)] float fill = 1f;
 
@@ -47,10 +45,10 @@ public class ArcGauge : MaskableGraphic
 
         // Primero el fondo entero y encima la parte llena, que tapa lo que le toca
         float step = sweep / steps;
-        // La parte vacía es opaca: con transparencia, la mezcla de colores lineal de URP la aclara demasiado.
-        // Al salir del color actual, cambia sola cuando el escudo pasa a ámbar o a rojo.
-        Color track = Color.Lerp(backColor, color, trackMix);
-        track.a = color.a;
+        // La parte vacía es el mismo color casi transparente: se funde con lo que haya detrás y
+        // cambia sola cuando el escudo pasa a ámbar o a rojo.
+        Color track = color;
+        track.a *= trackAlpha;
         DrawArc(mesh, rect.center, inner, outer, start, step, sweep, track);
         if (fill > 0f)
             DrawArc(mesh, rect.center, inner, outer, start, step, sweep * fill, color);

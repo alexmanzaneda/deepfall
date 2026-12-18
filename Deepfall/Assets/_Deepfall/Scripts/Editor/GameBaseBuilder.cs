@@ -182,15 +182,17 @@ public static class GameBaseBuilder
     // ==================== instrumentos del HUD ====================
     // Todo se mide desde la esquina inferior izquierda de cada placa (ancla (0, 0)), en píxeles
     // de una pantalla de 1920×1080. Las medidas salen de Pad, el margen interior: así ningún
-    // instrumento toca el marco, y entre dos instrumentos hay Pad, una línea de latón y otra vez Pad.
+    // instrumento toca el marco, y entre dos instrumentos hay Pad, una línea fina y otra vez Pad.
 
     const float Pad = 22f;
     const int LabelSize = 22;
     const float LabelHeight = 28f;
-    static readonly Color Brass = new Color(0.86f, 0.64f, 0.30f);
-    static readonly Color PlateColor = new Color(0.01f, 0.06f, 0.09f, 0.93f);
-    static readonly Color PlateBase = new Color(0.02f, 0.08f, 0.11f); // la placa vista sobre el agua, opaca
-    static readonly Color LabelColor = new Color(1f, 0.88f, 0.62f);
+    // Estilo de visor de cabina: placas de cristal oscuro que dejan ver el agua, con el mismo borde
+    // cian fino que la barra del boss y los menús. Dos colores con significado: cian para el estado
+    // de la nave (escudo, profundidad) y ámbar para los contadores (vidas, bombas, hits).
+    static readonly Color PlateColor = new Color(0.01f, 0.07f, 0.11f, 0.6f);
+    static readonly Color PlateEdge = new Color(Cyan.r, Cyan.g, Cyan.b, 0.5f);
+    static readonly Color LabelColor = new Color(0.80f, 0.93f, 0.94f);
 
     // Abajo a la izquierda: escudo en arco con su porcentaje, pilotos de vida y bombas.
     static void BuildControlPanel(Transform root, HUD hud)
@@ -218,7 +220,6 @@ public static class GameBaseBuilder
         gauge.thickness = 15f;
         gauge.steps = 24;
         gauge.color = Cyan;
-        gauge.backColor = PlateBase;
         gauge.raycastTarget = false;
         hud.shieldGauge = gauge;
         hud.shieldDigits = CreateDigits(panel, "ShieldDigits", 3, Cyan, new Vector2(cx - 36, cy - 20), new Vector2(72, 40), false);
@@ -266,39 +267,29 @@ public static class GameBaseBuilder
         hud.hitsDisplay = CreateDigits(plate, "HitsDigits", 3, Orange, new Vector2(hitsX, Pad), new Vector2(hitsWidth, digitsHeight), false);
     }
 
-    // Placa de fondo con borde de latón y cuatro remaches en las esquinas. El corte de las esquinas
-    // es pequeño para que los remaches no queden pegados a la diagonal.
+    // Placa de cristal con borde cian fino y las esquinas cortadas, como el resto de la interfaz.
     static BevelPanel CreatePlate(Transform root, string name, Vector2 anchor, Vector2 pos, Vector2 size)
     {
-        var plate = CreatePanel(root, name, PlateColor, 14f, 3f, anchor, pos, size);
-        plate.borderColor = Brass;
-        const float inset = 11f, rivet = 6f;
-        Vector2[] corners =
-        {
-            new Vector2(inset, inset), new Vector2(size.x - inset - rivet, inset),
-            new Vector2(inset, size.y - inset - rivet), new Vector2(size.x - inset - rivet, size.y - inset - rivet),
-        };
-        for (int i = 0; i < corners.Length; i++)
-            CreatePanel(plate.transform, "Rivet" + (i + 1), Brass, 3f, 0f, Vector2.zero, corners[i], new Vector2(rivet, rivet));
+        var plate = CreatePanel(root, name, PlateColor, 14f, 2f, anchor, pos, size);
+        plate.borderColor = PlateEdge;
         return plate;
     }
 
-    // Línea vertical de latón que separa dos instrumentos de una placa.
+    // Línea vertical tenue que separa dos instrumentos de una placa.
     static void Divider(Transform plate, float x, float height) =>
-        CreateImage(plate, "Divider", new Color(Brass.r, Brass.g, Brass.b, 0.45f), Vector2.zero,
+        CreateImage(plate, "Divider", new Color(Cyan.r, Cyan.g, Cyan.b, 0.22f), Vector2.zero,
             new Vector2(x, Pad), new Vector2(2f, height - 2f * Pad));
 
     static void CreateLabel(Transform parent, string name, string text, Vector2 pos, Vector2 size, TextAnchor align) =>
         CreateText(parent, name, text, LabelSize, align, Vector2.zero, pos, size, LabelColor);
 
-    // Display de siete segmentos. Los segmentos apagados son del mismo color, muy oscurecido.
+    // Display de siete segmentos. Los segmentos apagados son del mismo color, casi transparentes.
     static SegmentDisplay CreateDigits(Transform parent, string name, int digits, Color color, Vector2 pos, Vector2 size, bool leadingZeros)
     {
         var display = CreateRect(parent, name, Vector2.zero, pos, size).gameObject.AddComponent<SegmentDisplay>();
         display.digits = digits;
         display.leadingZeros = leadingZeros;
         display.color = color;
-        display.backColor = PlateBase;
         display.raycastTarget = false;
         return display;
     }
