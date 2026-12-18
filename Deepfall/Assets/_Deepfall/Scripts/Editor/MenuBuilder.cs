@@ -46,7 +46,6 @@ public static class MenuBuilder
 
         float y = 250f;
         Entry(root, ref y, "A game by", "Álex Manzaneda", "Sara Vidal");
-        Entry(root, ref y, "Models, sound, music and typeface", "Our own, made from scratch");
         Entry(root, ref y, "Inspired by", "Star Fox 64 (Nintendo, 1997)");
         Entry(root, ref y, "Videojocs course, 2026/27", "Facultat d'Informàtica de Barcelona · UPC");
 
