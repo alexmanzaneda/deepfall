@@ -59,7 +59,7 @@ La figura~\ref{fig:flowchart} mostra el desenvolupament d'una partida. Quan la n
 
 \subsection{Funcionalitats implementades}
 
-En aquest apartat es descriu cada entitat del joc: què és, com es comporta, com interactua amb el jugador i quina resposta visual i sonora té. Les captures són de la versió final del joc. La majoria s'han fet durant una partida; les dels enemics, la del HUD i les dels panells s'han preparat amb un script d'editor que col·loca la càmera i les criatures en un moment concret, perquè es vegin bé. Hem procurat que cap entitat desaparegui sense més: tot cop, mort o recollida té partícules i so propis. La taula~\ref{tab:dany} resumeix el dany que fa cada cosa a l'escut de la nau.
+En aquest apartat es descriu cada entitat del joc: què és, com es comporta, com interactua amb el jugador i quina resposta visual i sonora té. Hem procurat que cap entitat desaparegui sense més: tot cop, mort o recollida té partícules i so propis. La taula~\ref{tab:dany} resumeix el dany que fa cada cosa a l'escut de la nau.
 
 \begin{table}[H]
 \centering
@@ -299,18 +299,7 @@ La música també està composta amb codi, com una llista de notes. Hi ha tres t
 
 \subsubsection{Game feel}
 
-A més de les respostes ja descrites per a cada entitat, hem fet servir aquests recursos per donar sensació de pes i de velocitat:
-
-\begin{itemize}
-    \item Sacsejades de càmera de diferent força: un cop rebut, una bomba, la mort de la nau i la del boss.
-    \item Parpelleig en blanc dels enemics quan reben un tret, i de la nau quan és invulnerable.
-    \item Partícules en forma de cubets, que encaixen amb l'estil \emph{low-poly}, en impactes, morts, ítems i checkpoints.
-    \item Bombolles que passen pels costats de la càmera i donen sensació d'avanç, i un moviment de la nau amb inèrcia.
-    \item Postprocessat amb \emph{bloom}, perquè els materials bioluminescents brillin a la foscor de l'abisme.
-    \item Fosos a negre en tots els canvis d'escena i en reaparèixer: el nivell mai no es reinicia de cop.
-    \item Avisos amb el mateix color vermell abans dels atacs dels enemics: l'ull de l'eriçó-mina i la franja del depredador.
-    \item Un HUD que reacciona: l'arc de l'escut baixa a poc a poc, canvia de color i parpelleja quan queda poc escut.
-\end{itemize}
+A més de les respostes ja descrites per a cada entitat (sacsejades de càmera, parpellejos, avisos en vermell i fosos a negre), hi ha tres recursos generals. Les partícules són cubets, que encaixen amb l'estil \emph{low-poly}. Unes bombolles passen pels costats de la càmera i, juntament amb la inèrcia de la nau, donen sensació d'avanç. I el postprocessat amb \emph{bloom} fa que els materials bioluminescents brillin a la foscor de l'abisme.
 
 \subsection{Decisions preses i desestimades}
 
@@ -326,5 +315,4 @@ Aquestes són les decisions principals que hem pres, amb el motiu:
     \item \textbf{Trets enemics esquivables.} L'eriçó-mina preveu l'avanç del raïl però no el moviment del jugador, perquè moure's sempre serveixi per esquivar.
     \item \textbf{Monstres inventats en lloc de fauna real.} Vam descartar els peixos i taurons recolorejats de paquets d'assets: disparar a animals reals donava un to que no volíem. Les criatures es van dissenyar a partir de formes que es poden construir amb codi: radials (la medusa i l'eriçó-mina) i segmentades (el tentacle i la serp).
     \item \textbf{Un boss sense \emph{rig}.} En lloc d'un model esquelètic amb animacions importades, la serp és una cadena de segments que segueix el rastre del cap. És més fàcil d'ajustar per codi i permet trencar-la per parts (les plaques de la segona fase i l'explosió en cadena).
-    \item \textbf{El comptador HITS va lligat als checkpoints.} Com que en morir els enemics del tram tornen a aparèixer, un comptador que només pugés permetria inflar-lo morint expressament. Per això torna al valor de l'últim checkpoint.
 \end{itemize}
