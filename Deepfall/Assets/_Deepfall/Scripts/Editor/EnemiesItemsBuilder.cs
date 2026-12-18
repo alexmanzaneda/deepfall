@@ -228,7 +228,7 @@ public static class EnemiesItemsBuilder
         col.radius = 1.15f;
         col.height = 4.6f;
         col.center = new Vector3(0f, 0f, 0.3f);
-        AddEnemyParts(go, 6, 35, Burst("FX_ChargerDeath", Lure, 45, 12f, 0.45f, 0.8f));
+        AddEnemyParts(go, 9, 35, Burst("FX_ChargerDeath", Lure, 45, 12f, 0.45f, 0.8f));
 
         var charger = go.AddComponent<EnemyCharger>();
         charger.upperJaw = upper;
@@ -237,6 +237,7 @@ public static class EnemiesItemsBuilder
         charger.glowParts = glowParts.ToArray();
         charger.warningMaterial = Unlit("Danger", Danger);
         charger.lane = lane;
+        if (TryLoad("FX_ShipHit", out var sparks)) charger.crashEffect = sparks; // chispas al estrellarse
         Save(go);
     }
 
