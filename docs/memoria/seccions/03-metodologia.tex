@@ -3,15 +3,25 @@
 %  L'enunciat demana justificar-la amb captures reals: diagrama de Gantt,
 %  punts tractats a les reunions setmanals, sprints amb backlog
 %  (forecast, to do, in progress, done), seguiment de tasques i git.
-%  Font: docs/metodologia/ (README, planificacio.md, sprints/, reunions/, capturas/).
+%  Font: docs/metodologia/ i l'historial de git. No s'ha d'inventar res:
+%  el que no tingui evidència es deixa com a \pendent.
 % =====================================================================
 \section{Metodologia}
 
 \subsection{Metodologia seguida}
 
-% Vegeu docs/metodologia/README.md: Scrum lleuger, sprints d'una setmana,
-% tauler amb quatre columnes, reunió setmanal i definició de fet.
-\pendent{quina metodologia s'ha seguit i per què.}
+Vam planificar el projecte amb un Scrum lleuger, adaptat a un equip de dues persones:
+
+\begin{itemize}
+    \item Sprints d'una setmana, cadascun amb una versió que es pogués jugar o, com a mínim, que compilés.
+    \item Un \emph{product backlog} tret directament dels requisits de l'enunciat, i un \emph{sprint backlog} amb les tasques de cada setmana.
+    \item Un tauler amb les quatre columnes que demana l'enunciat: \emph{forecast}, \emph{to do}, \emph{in progress} i \emph{done}.
+    \item Una reunió setmanal que fes alhora de revisió del sprint anterior, de retrospectiva i de planificació del següent.
+\end{itemize}
+
+Vam triar aquesta manera de treballar per tres motius. Primer, amb cinc setmanes i dues persones, un sprint setmanal dona un punt de control freqüent sense gaire paperassa. Segon, un dels dos membres començava amb Unity des de zero, i les tasques petites i comprovables redueixen el risc de quedar-se encallat. Tercer, l'enunciat posa un zero si el joc no té regles o no es pot tornar a començar, així que la prioritat era tenir cada setmana alguna cosa jugable de principi a fi abans de polir.
+
+També vam definir quan una tasca es considera acabada: ha de funcionar en Unity sense errors a la consola, ha d'estar al repositori i, si és una entitat visible, ha de tenir una captura per a la memòria. Tot això està documentat a la carpeta \texttt{docs/metodologia} del repositori.
 
 \subsection{Planificació i diagrama de Gantt}
 
@@ -19,22 +29,74 @@ El projecte va començar el 17 de novembre de 2026 i es lliura el 18 de desembre
 
 \input{seccions/gantt-previst}
 
-\pendent{diagrama de Gantt real i comparació amb el previst: què es va endarrerir i per què.}
+La planificació es va fer el 22 de novembre. Aquell mateix dia vam passar de vuit sprints a cinc, quan vam confirmar que la data de lliurament era el 18 de desembre i no a mitjan gener. La taula~\ref{tab:fites} recull les versions previstes i el que havia d'incloure cadascuna.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Versió & Data prevista & Contingut \\
+\midrule
+v0.1 Prototip & 29/11 & La nau avança, es mou, apunta, dispara i fa el barrel roll; hi ha un enemic \\
+v0.2 Jugable & 06/12 & Joc complet en brut: menú, joc, game over o victòria i tornada al menú \\
+v0.3 Complet & 13/12 & Totes les funcionalitats: nivell de 5 minuts, checkpoints, tecles 0--3, boss, so \\
+v1.0 Lliurament & 18/12 & Poliment, executable, vídeo, memòria i zip \\
+\bottomrule
+\end{tabularx}
+\caption{Versions previstes a la planificació.}
+\label{tab:fites}
+\end{table}
+
+\paragraph{Com ha anat en realitat.} La figura~\ref{fig:gantt-real} mostra el Gantt real, construït a partir de les dates dels commits de la branca principal. La taula~\ref{tab:commits} en dona el detall. Cal llegir-lo amb una precaució: git només registra quan es puja la feina, no quan es fa. Tot i així, la diferència amb el pla és clara.
+
+\input{seccions/gantt-real}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{l c X}
+\toprule
+Data & Commits & Què es va pujar \\
+\midrule
+22/11 & 2 & Notes del projecte i documentació de la metodologia \\
+24/11 & 2 & Projecte de Unity (URP i Input System), raïl, moviment amb WASD i apuntat amb el ratolí \\
+08/12 & 1 & Esquelet de la memòria en \LaTeX{}, amb la portada i el Gantt previst \\
+15/12 & 17 & Base jugable (làser, escut, vides, HUD, pantalles), enemics 2 i 3, ítems, obstacles, bombes, barrel roll, so i música, boss, nivell de cinc minuts amb tres biomes i nau definitiva \\
+16/12 & 1 & Menú, crèdits i HUD refets amb la tipografia pròpia \\
+17/12 & 1 & Correcció dels crèdits \\
+\bottomrule
+\end{tabularx}
+\caption{Commits a la branca principal per dia.}
+\label{tab:commits}
+\end{table}
+
+El primer sprint va anar segons el pla: el 24 de novembre ja hi havia el projecte de Unity amb la nau avançant pel raïl, movent-se amb WASD i apuntant amb el ratolí. A partir d'aquí, però, el ritme previst no es va mantenir. Entre el 24 de novembre i el 15 de desembre gairebé no hi ha commits de codi, i les versions v0.1, v0.2 i v0.3 no es van tancar en les dates previstes. Bona part del joc es va pujar el 15 i el 16 de desembre. Això vol dir que la setmana reservada per polir (S4) va acabar sent la setmana en què es va integrar gairebé tot, i que la congelació de funcionalitats del 16 de desembre es va complir per molt poc.
+
+\pendent{explicar per què es va endarrerir (exàmens, altres assignatures, corba d'aprenentatge de Unity...) i quina feina es va fer fora de git durant aquelles setmanes, si n'hi va haver.}
+
+La lliçó que en traiem és que el pla era raonable, però no el vam seguir setmana a setmana. Ens hauria anat millor pujar la feina més sovint, encara que fos incompleta, i fer servir de veritat les versions intermèdies com a punts de control.
 
 \subsection{Sprints}
 
-% Un subapartat per sprint amb el tauler a l'inici i al final
-% (docs/metodologia/sprints/ i capturas/).
-\pendent{per a cada sprint (S0--S4): objectiu, forecast, resultat i retrospectiva, amb les captures del tauler.}
+El repositori conserva el sprint 0 amb el seu \emph{forecast}: crear el projecte de Unity, muntar l'organització, fer un tutorial bàsic, el prototip del raïl i del moviment, la direcció d'art, la fitxa de Star Fox 64 i la base de la memòria. Les parts de revisió i de retrospectiva d'aquest sprint, en canvi, es van quedar sense omplir, i dels sprints 1 a 4 no hi ha fitxer.
+
+\pendent{per a cada sprint (S0--S4): què es va fer de veritat i qui ho va fer, amb les captures del tauler si n'hi ha. Si no n'hi ha, dir-ho clarament i fer servir només la taula~\ref{tab:commits} com a evidència.}
 
 \subsection{Reunions setmanals}
 
-\pendent{punts tractats a cada reunió (docs/metodologia/reuniones/).}
+\pendent{punts tractats a cada reunió, amb la data. La carpeta \texttt{docs/metodologia/reuniones} no té cap acta: si les reunions es van fer però no es van apuntar, explicar-ho i resumir el que es recordi; si no es van fer, dir-ho.}
 
 \subsection{Seguiment de tasques}
 
-\pendent{tauler de GitHub Projects, issues i milestones, amb captures.}
+La planificació preveia fer servir GitHub Projects com a tauler, amb una targeta per tasca, i un \emph{milestone} per sprint.
+
+\pendent{captures del tauler de GitHub Projects (o de l'eina que s'hagi fet servir) i del repartiment de tasques entre l'Álex i la Sara. Si el tauler no es va arribar a fer servir, dir-ho.}
 
 \subsection{Control de versions}
 
-\pendent{ús de git: convencions de commits, tags per sprint, versions i captures de l'historial.}
+El codi és en un repositori de git a GitHub. Els missatges de commit estan escrits en castellà, en imperatiu i en una sola línia que diu què canvia, per exemple «Añade el tentáculo que barre el raíl y la fumarola de lava». El repositori ignora les carpetes que genera Unity (\texttt{Library}, \texttt{Logs}, \texttt{obj}, \texttt{UserSettings}) i el material de l'assignatura.
+
+Els enemics, els ítems i els obstacles, el boss, i les bombes, el barrel roll i el so es van desenvolupar en tres branques separades i es van fusionar a la branca principal el 15 de desembre. La planificació preveia una etiqueta de git per a cada sprint i cada versió, però no se'n va crear cap.
+
+\pendent{captura de l'historial (\texttt{git log --graph} o la pàgina d'Insights de GitHub).}
+
+\pendent{declarar l'ús d'eines d'IA durant el projecte, segons la política de l'assignatura (pendent de confirmar amb el professor).}

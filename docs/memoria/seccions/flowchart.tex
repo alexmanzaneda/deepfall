@@ -1,0 +1,48 @@
+% =====================================================================
+%  Flowchart d'una partida. Es dibuixa amb TikZ.
+%  Font: GameManager.cs, GameSession.cs i PlayerHealth.cs.
+% =====================================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    node distance=0.55cm and 0.9cm,
+    pas/.style={draw, thick, rounded corners=2pt, fill=blue!6, text width=3.9cm, align=center, minimum height=0.8cm},
+    extrem/.style={draw, thick, rounded corners=9pt, fill=green!12, text width=3.1cm, align=center, minimum height=0.8cm},
+    pregunta/.style={draw, thick, diamond, aspect=2.4, fill=orange!12, align=center, inner sep=1pt, font=\scriptsize},
+    fletxa/.style={-{Stealth[length=2.2mm]}, thick},
+    etiq/.style={font=\scriptsize, fill=white, inner sep=1pt}
+]
+  \node[extrem] (inici) {Jugar (menú)\\3 vides, 3 bombes, làser 1};
+  \node[pas, below=of inici] (carrega) {Es carrega el nivell al punt guardat\\(inici, checkpoint 1 o 2)};
+  \node[pas, below=of carrega] (avanca) {El raïl avança: moure's, apuntar, disparar, esquivar, recollir ítems};
+  \node[pregunta, below=of avanca] (escut) {Escut a 0?};
+  \node[pregunta, below=of escut] (boss) {Arriba al\\boss?};
+  \node[pas, below=of boss] (combat) {Combat contra el boss\\(el raïl s'atura)};
+  \node[pregunta, below=of combat] (guanya) {Boss\\derrotat?};
+  \node[extrem, below=of guanya] (victoria) {Victòria\\$\rightarrow$ crèdits $\rightarrow$ menú};
+
+  \node[pas, right=1.6cm of escut, text width=3.3cm] (mort) {Explosió; es perd una vida i la millora del làser};
+  \node[pregunta, below=0.7cm of mort] (vides) {Queden\\vides?};
+  \node[extrem, below=0.7cm of vides] (gameover) {Game over\\$\rightarrow$ tornar-ho a provar o menú};
+
+  \node[pas, left=1.3cm of avanca, text width=2.6cm] (check) {Passa per un arc: es guarda el checkpoint};
+
+  \draw[fletxa] (inici) -- (carrega);
+  \draw[fletxa] (carrega) -- (avanca);
+  \draw[fletxa] (avanca) -- (escut);
+  \draw[fletxa] (escut) -- node[etiq, right]{no} (boss);
+  \draw[fletxa] (boss) -- node[etiq, right]{sí} (combat);
+  \draw[fletxa] (combat) -- (guanya);
+  \draw[fletxa] (guanya) -- node[etiq, right]{sí} (victoria);
+  \draw[fletxa] (escut) -- node[etiq, above]{sí} (mort);
+  \draw[fletxa] (mort) -- (vides);
+  \draw[fletxa] (vides) -- node[etiq, right]{no} (gameover);
+  \draw[fletxa] (vides.east) -- ++(0.5,0) |- node[etiq, right, pos=0.25]{sí} (carrega.east);
+  \draw[fletxa] (boss.west) -| node[etiq, above, pos=0.2]{no} (check.south);
+  \draw[fletxa] (check.east) -- (avanca.west);
+  \draw[fletxa] (guanya.west) -- ++(-0.9,0) |- node[etiq, left, pos=0.25]{no} (combat.west);
+\end{tikzpicture}
+\caption{Flowchart d'una partida, des que es prem Jugar fins a la victòria o el game over. Durant el combat contra el boss la comprovació de l'escut és la mateixa que al nivell; no s'ha repetit per simplificar el diagrama.}
+\label{fig:flowchart}
+\end{figure}

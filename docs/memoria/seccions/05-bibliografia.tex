@@ -2,11 +2,8 @@
 %  6. Bibliografia
 %  Totes les fonts consultades (es van apuntant a docs/bibliografia.md).
 %  Format que demana l'enunciat: títol, enllaç i una línia del que aporta.
-%
-%  Exemple:
-%    \item «Títol de la font»\\
-%          \url{https://...}\\
-%          Una línia: què és i què ens ha aportat.
+%  Es fa servir thebibliography per poder citar amb \cite{clau}; el
+%  títol automàtic («Referències») s'amaga perquè ja hi ha el \section.
 % =====================================================================
 \section{Bibliografia}
 
@@ -15,6 +12,44 @@
 \def\UrlBreaks{\do\.\do\@\do\\\do\/\do\!\do\_\do\|\do\%\do\;\do\>\do\]\do\)\do\,\do\?\do\'\do+\do\=\do\#\do\-}
 \emergencystretch=3em
 
-\begin{enumerate}[leftmargin=*,itemsep=6pt]
-    \item \pendent{fonts de docs/bibliografia.md.}
-\end{enumerate}
+Aquesta és la llista de fonts que hem consultat. Les de l'apartat sobre Star Fox 64 són les que es citen al text.
+
+\begingroup
+\renewcommand{\section}[2]{}% amaga el títol que posa thebibliography
+\begin{thebibliography}{9}
+\setlength{\itemsep}{6pt}
+
+\bibitem{wiki-sf64}
+«Star Fox 64» (Wikipedia, en anglès)\\
+\url{https://en.wikipedia.org/wiki/Star_Fox_64}\\
+Article sobre el joc: dates, equip, desenvolupament, vendes i acollida. Consultat el 17/12/2026.
+
+\bibitem{wiki-sf643d}
+«Star Fox 64 3D» (Wikipedia, en anglès)\\
+\url{https://en.wikipedia.org/wiki/Star_Fox_64_3D}\\
+Article sobre el remake per a Nintendo 3DS i enllaç a la seva web oficial arxivada. Consultat el 17/12/2026.
+
+\bibitem{video-sf64}
+«Star Fox 64 -- Full Game 100\% Walkthrough» (YouTube)\\
+\url{https://www.youtube.com/watch?v=GhQp8le67Xo}\\
+Vídeo del joc complet, enllaçat a l'enunciat. Serveix per veure com es juga cada nivell.
+
+\bibitem{guia-sf64}
+«Starfox 64 Nintendo Power Official Strategy Guide» (Internet Archive)\\
+\url{https://archive.org/details/Starfox64NintendoPowerOfficialStrategyGuide}\\
+Guia oficial del 1997 escanejada, enllaçada a l'enunciat. Descriu els nivells, els enemics i els ítems del joc original.
+
+\bibitem{starship}
+«Starship: SF64 PC Port» (GitHub, HarbourMasters)\\
+\url{https://github.com/HarbourMasters/Starship}\\
+Port no oficial de Star Fox 64 per a PC, enllaçat a l'enunciat. Necessita la ROM original.
+
+\bibitem{opentype}
+«OpenType Specification» (Microsoft Learn)\\
+\url{https://learn.microsoft.com/typography/opentype/spec/}\\
+Especificació del format de fitxer \texttt{.ttf}. És la referència de les taules que escriu el nostre generador de la tipografia «Deepfall».
+
+\end{thebibliography}
+\endgroup
+
+\pendent{tutorials, documentació de Unity i altres fonts que hàgiu consultat per aprendre (l'enunciat obliga a citar-les totes).}

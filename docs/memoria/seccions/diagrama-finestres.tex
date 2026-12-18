@@ -1,0 +1,46 @@
+% =====================================================================
+%  Diagrama de finestres (pantalles) del joc. Es dibuixa amb TikZ.
+%  Font: MainMenu.cs, CreditsScreen.cs, GameManager.cs i HUD.cs.
+% =====================================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    pantalla/.style={draw, thick, rounded corners=2pt, fill=blue!8, minimum width=3.2cm, minimum height=1.1cm, align=center},
+    panell/.style={draw, dashed, rounded corners=2pt, fill=gray!8, minimum width=2.4cm, minimum height=0.9cm, align=center},
+    fletxa/.style={-{Stealth[length=2.2mm]}, thick},
+    etiq/.style={font=\scriptsize, align=center, fill=white, inner sep=1.5pt}
+]
+  \node[pantalla] (menu) at (0,0) {\textbf{Menú principal}\\\scriptsize escena MainMenu};
+  \node[pantalla] (joc) at (6.6,0) {\textbf{Joc}\\\scriptsize escena Level01};
+  \node[pantalla] (credits) at (0,-4.6) {\textbf{Crèdits}\\\scriptsize escena Credits};
+  \node[draw, circle, thick, fill=black!70, text=white, inner sep=2pt, font=\scriptsize] (sortir) at (-3.3,0) {Sortir};
+
+  \node[panell] (pausa) at (6.6,2.5) {Pausa};
+  \node[panell] (gameover) at (4.0,-2.5) {Game over};
+  \node[panell] (victoria) at (9.2,-2.5) {Victòria};
+
+  % menú i crèdits
+  \draw[fletxa] (menu) -- node[etiq, above]{Jugar} (joc);
+  \draw[fletxa] (menu.290) -- node[etiq, right, pos=0.3]{Créditos} (credits.70);
+  \draw[fletxa] (credits.110) -- node[etiq, left]{Menú principal / Esc} (menu.250);
+  \draw[fletxa] (menu) -- node[etiq, above]{Salir} (sortir);
+
+  % pausa
+  \draw[fletxa] (joc.75) -- node[etiq, right]{Esc} (pausa.285);
+  \draw[fletxa] (pausa.255) -- node[etiq, left]{Continuar / Esc} (joc.105);
+  \draw[fletxa] (pausa.west) -| node[etiq, above, pos=0.25]{Menú principal} (menu.north);
+
+  % final de partida
+  \draw[fletxa] (joc.235) -- node[etiq, right, pos=0.6]{sense vides} (gameover.60);
+  \draw[fletxa] (gameover.115) -- node[etiq, left, pos=0.35]{Volver a\\intentarlo} (joc.200);
+  \draw[fletxa] (gameover.west) -| node[etiq, below, pos=0.25]{Menú principal} (menu.330);
+  \draw[fletxa] (joc.310) -- node[etiq, right, pos=0.5]{boss derrotat} (victoria.north);
+  \draw[fletxa] (victoria.south) |- node[etiq, below, pos=0.75]{al cap de 4 s} (credits.east);
+
+  % es recarrega la mateixa escena
+  \draw[fletxa] (joc.18) .. controls +(2.2,0.5) and +(2.2,-0.5) .. node[etiq, right]{mort amb vides\\o tecles 0--3} (joc.342);
+\end{tikzpicture}
+\caption{Diagrama de finestres. Els rectangles són les tres escenes de Unity i els requadres discontinus, panells que s'obren a sobre de l'escena de joc. Les etiquetes de les fletxes són els botons, amb el text que tenen al joc, o les tecles que fan el canvi.}
+\label{fig:finestres}
+\end{figure}

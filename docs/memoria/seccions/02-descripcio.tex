@@ -3,36 +3,44 @@
 %  L'enunciat demana que la memòria sigui autocontinguda: s'ha de poder
 %  entendre com es juga i què fa el joc només llegint aquest apartat.
 %  Cada entitat del joc ha d'anar acompanyada d'una imatge.
-%  Res de llistes sense explicació: cada llista necessita text al voltant.
+%  Les xifres surten del codi (Deepfall/Assets/_Deepfall/Scripts).
 % =====================================================================
 \section{Descripció del projecte}
 
 \subsection{Descripció breu}
 
-% Objectius del joc i principals trets característics.
-% Idees de partida: rail shooter submarí, descens per biomes fins a l'abisme,
-% criatures abissals inventades, estil low-poly de colors plans.
-\pendent{objectiu del joc, ambientació i trets que el caracteritzen.}
+\emph{Deepfall} és un \emph{rail shooter} en 3D ambientat sota el mar. El jugador pilota una petita nau submarina que baixa cap a l'abisme. Pel camí ha de travessar tres zones cada cop més fondes i fosques, enfrontar-se a criatures abissals inventades i, al final, derrotar una serp abissal gegant. Hem triat el fons del mar perquè permet un descens progressiu, amb llum que es va apagant i bioluminescència a mesura que s'avança. Les criatures són monstres inventats i agressius, no fauna real.
+
+Els trets principals del joc són aquests:
+
+\begin{itemize}
+    \item Un nivell fix d'uns cinc minuts, dividit en tres biomes: la plana de corall, el cementiri de gegants i l'abisme.
+    \item Tres enemics amb comportaments diferents, tres ítems, dos obstacles i un boss amb dues fases.
+    \item Un estil \emph{low-poly} de colors plans, que es manté igual al menú, al joc i als crèdits.
+    \item Tots els models, sons, músiques i la tipografia són propis i es generen amb codi. El projecte no fa servir cap asset extern.
+\end{itemize}
+
+Tots els textos del joc estan en castellà.
 
 \subsection{Instruccions de joc}
 
-\pendent{com es juga: objectiu, què fa perdre una vida, com es guanya.}
+La nau avança sola i el jugador la mou dins d'un rectangle al voltant del raïl. Té un escut de 100 punts que baixa quan rep un tret, xoca amb una roca o toca una criatura. Després de cada cop, la nau parpelleja i és invulnerable durant 1,2 segons. Quan l'escut arriba a zero, la nau explota i es perd una vida. Es comença amb tres vides. Si encara en queden, la partida continua des de l'últim checkpoint; si no, s'acaba amb un \emph{game over}. Per guanyar cal arribar al final del nivell i derrotar el boss.
 
-La taula~\ref{tab:controls} resumeix els controls.
+La taula~\ref{tab:controls} resumeix els controls. Al menú principal també apareixen en una línia, a la part de baix de la pantalla.
 
 \begin{table}[H]
 \centering
-\begin{tabularx}{0.8\textwidth}{>{\bfseries}l X}
+\begin{tabularx}{0.85\textwidth}{>{\bfseries}l X}
 \toprule
 Control & Acció \\
 \midrule
 W A S D & Moure la nau dins de l'espai limitat al voltant del raïl \\
-Ratolí & Apuntar \\
-Clic esquerre & Disparar el làser \\
+Ratolí & Apuntar: la nau gira cap a la retícula \\
+Clic esquerre & Disparar el làser (mantenir-lo premut per disparar en ràfega) \\
 Clic dret & Llançar una bomba \\
-\pendent{tecla} & Barrel roll \\
-Esc & \pendent{pausa o tornar al menú principal} \\
-0 / 1 / 2 / 3 & Anar a l'inici, al checkpoint 1, al checkpoint 2 o al boss \\
+Espai & Barrel roll \\
+Esc & Pausa; des de la pausa es pot tornar al menú principal \\
+0 / 1 / 2 / 3 & Començar de nou des de l'inici, el checkpoint 1, el checkpoint 2 o el boss \\
 \bottomrule
 \end{tabularx}
 \caption{Controls del joc.}
@@ -41,111 +49,269 @@ Esc & \pendent{pausa o tornar al menú principal} \\
 
 \subsection{Diagrama de finestres i flowchart}
 
-\figura{diagrama-finestres.png}{Diagrama de finestres: menú, joc i crèdits.}{fig:finestres}
+El joc té tres escenes de Unity: el menú principal, el nivell i els crèdits. La figura~\ref{fig:finestres} mostra com es passa d'una a l'altra. La pausa, el \emph{game over} i la victòria no són escenes noves, sinó panells que s'obren a sobre del nivell. Tots els canvis d'escena es fan amb un fos a negre de mig segon, per evitar que el joc salti de cop d'una pantalla a una altra.
 
-\pendent{comentar la figura~\ref{fig:finestres}: com es passa d'una pantalla a una altra.}
+\input{seccions/diagrama-finestres}
 
-\figura{flowchart.png}{Flowchart d'una partida.}{fig:flowchart}
+La figura~\ref{fig:flowchart} mostra el desenvolupament d'una partida. Quan la nau mor i encara queden vides, es torna a carregar l'escena del nivell des de l'últim checkpoint. Així els enemics i els obstacles tornen al seu lloc. Les vides, les bombes, el nivell del làser i el checkpoint guardat es conserven perquè es desen fora de l'escena.
 
-\pendent{comentar la figura~\ref{fig:flowchart}: vides, checkpoints, game over i victòria.}
+\input{seccions/flowchart}
 
 \subsection{Funcionalitats implementades}
 
-\pendent{introducció breu a l'apartat.}
+En aquest apartat es descriu cada entitat del joc: què és, com es comporta, com interactua amb el jugador i quina resposta visual i sonora té. Hem procurat que cap entitat desaparegui sense més: tot cop, mort o recollida té partícules i so propis. La taula~\ref{tab:dany} resumeix el dany que fa cada cosa a l'escut de la nau.
 
-% Per a cada entitat: què és, com es comporta, com interactua amb el jugador
-% i quin feedback visual i sonor té (l'enunciat penalitza que una entitat
-% simplement desaparegui).
+\begin{table}[H]
+\centering
+\begin{tabular}{l r}
+\toprule
+Font de dany & Punts d'escut \\
+\midrule
+Tret d'un eriçó-mina & 15 \\
+Medusa abissal (contacte) & 20 \\
+Roca, columna, costella o arc del decorat & 25 \\
+Eriçó-mina (contacte) & 25 \\
+Tentacle o fumarola de lava & 30 \\
+Cos de la serp abissal & 30 \\
+Depredador (contacte o envestida) & 35 \\
+Tret de la serp abissal & 10 \\
+\bottomrule
+\end{tabular}
+\caption{Dany que fa cada element a l'escut de la nau, que en té 100.}
+\label{tab:dany}
+\end{table}
 
 \subsubsection{Nau del jugador}
 
-\figura[0.5\textwidth]{nau.png}{Nau del jugador.}{fig:nau}
+La figura~\ref{fig:nau} mostra la nau, un petit submarí groc amb una hèlix al darrere i un far a la part de davant. Es mou amb WASD dins d'un rectangle de $\pm 8$ unitats en horitzontal i $\pm 4,5$ en vertical al voltant del raïl. La velocitat no canvia de cop, sinó que s'hi acosta a poc a poc. Això dona una sensació d'inèrcia, com d'un vehicle sota l'aigua. Quan es mou de costat, la nau s'inclina fins a 30 graus i, quan puja o baixa, cabeceja.
 
-\pendent{moviment al voltant del raïl, apuntat, làser, bombes, barrel roll, escut i vides (figura~\ref{fig:nau}).}
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{images/nau.jpg}
+  \caption{Vista de davant.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{images/nau-darrere.jpg}
+  \caption{Vista de darrere, amb l'hèlix.}
+\end{subfigure}
+\caption{La nau del jugador, modelada amb codi a partir de formes \emph{low-poly}.}
+\label{fig:nau}
+\end{figure}
 
-\subsubsection{Enemic 1: \pendent{nom}}
+\paragraph{Apuntat i làser.} El ratolí mou una retícula per la pantalla i la nau gira cap a ella. Amb el clic esquerre es dispara el làser, i mantenint el botó premut es dispara una ràfega de fins a sis trets per segon. Els trets van cap al punt que hi ha sota la retícula, de manera que encerten el que el jugador veu apuntat. El làser té tres nivells: amb el primer dispara un sol raig, amb el segon en dispara dos de paral·lels i amb el tercer els dos rajos són més grossos i fan el doble de mal. Cada impacte fa sortir unes espurnes i té un so propi.
 
-\figura[0.5\textwidth]{enemic-1.png}{\pendent{nom de l'enemic 1}.}{fig:enemic1}
+\paragraph{Bombes.} Amb el clic dret es llança una bomba, que avança recta i explota quan toca alguna cosa o al cap d'1,4 segons. L'explosió fa 10 punts de dany a tots els enemics que hi ha en un radi de 9 unitats i també destrueix els trets enemics que hi hagi a dins. Una ona expansiva semitransparent mostra fins on arriba l'explosió, i la càmera tremola. Es comença amb tres bombes. Si no en queden, apareix el missatge «SIN BOMBAS» i se sent un so buit.
 
-\pendent{comportament, atacs, vida, ítems que deixa i feedback en morir.}
+\paragraph{Barrel roll.} Amb la tecla espai la nau fa una volta completa sobre ella mateixa en 0,6 segons, amb un petit impuls cap al costat on es movia. Durant la volta és invulnerable, i les puntes de les aletes deixen una espiral de bombolles. Entre un barrel roll i el següent cal esperar 1,2 segons.
 
-\subsubsection{Enemic 2: \pendent{nom}}
+\paragraph{Escut i vides.} Quan la nau rep un cop, surten espurnes al punt de contacte, la càmera tremola i la nau parpelleja durant el temps d'invulnerabilitat. En morir, la nau explota amb una sacsejada forta de càmera. Al cap d'1,6 segons es reapareix a l'últim checkpoint, amb un fos a negre. Quan es perd una vida, també es perd la millora del làser, i les bombes es tornen a omplir fins a tres si se n'havien gastat.
 
-\figura[0.5\textwidth]{enemic-2.png}{\pendent{nom de l'enemic 2}.}{fig:enemic2}
+\subsubsection{Enemic 1: la medusa abissal}
 
-\pendent{comportament, atacs, vida, ítems que deixa i feedback en morir.}
+La medusa abissal (figura~\ref{fig:enemic1}) és l'enemic més senzill i el primer que apareix. No dispara: es balanceja amunt i avall i de costat seguint dues ones sinusoïdals de ritmes diferents. Fa mal si la nau la toca. Té 3 punts de vida, així que cauen amb tres trets de làser normal. Apareix en grups amb formacions diferents (fila, columna, fletxa o onada). Així el jugador aprèn a apuntar i a moure's abans de trobar enemics que ataquen.
 
-\subsubsection{Enemic 3: \pendent{nom}}
+\figura[0.6\textwidth]{enemic-1.jpg}{Medusa abissal (a l'esquerra, de color lila) rebent els trets de la nau.}{fig:enemic1}
 
-\figura[0.5\textwidth]{enemic-3.png}{\pendent{nom de l'enemic 3}.}{fig:enemic3}
+\subsubsection{Enemic 2: l'eriçó-mina}
 
-\pendent{comportament, atacs, vida, ítems que deixa i feedback en morir.}
+L'eriçó-mina (figura~\ref{fig:enemic2}) és una torreta: està ancorat al fons amb una tija i no es mou. El cos amb pues gira a poc a poc i un ull al centre segueix la nau. Quan la nau és a menys de 55 unitats, dispara ràfegues de tres pues separades 0,15 segons, amb 1,3 segons de pausa entre ràfegues. Abans de cada ràfega avisa durant 0,6 segons: l'ull es fa gros i es posa vermell. Cada tret és una de les seves pues, vermella com tot el que fa mal, que gira sobre si mateixa mentre vola. A cada tret el cos s'infla un moment, com si l'expulsés. Cada tret apunta on serà la nau quan hi arribi, però només té en compte l'avanç del raïl. Com que cada tret de la ràfega torna a apuntar, formen una línia que persegueix la nau: no n'hi ha prou amb un sol moviment, cal seguir movent-se. Té 4 punts de vida.
 
-\subsubsection{Boss: \pendent{nom}}
+\figura[0.6\textwidth]{enemic-2.jpg}{Dos eriçons-mina a l'abisme, amb l'ull groc encara en calma.}{fig:enemic2}
 
-\figura[0.6\textwidth]{boss.png}{\pendent{nom del boss}.}{fig:boss}
+\subsubsection{Enemic 3: el depredador}
 
-\pendent{fases, patrons d'atac, barra de vida i què passa en derrotar-lo.}
+El depredador (figura~\ref{fig:enemic3}) és una criatura de color blau fosc, amb mandíbules, una cua articulada i un esquer luminós verd. El seu comportament és una màquina d'estats pensada perquè sembli un depredador a l'aguait: sempre està en moviment i només es queda quiet just abans d'atacar. Mentre espera, neda dibuixant un vuit al seu lloc. Quan la nau s'acosta, va a buscar-la i es col·loca davant seu. Allà li dona voltes durant un temps variable: s'acosta i s'allunya i no deixa de mirar-la, encara que la nau estigui quieta. Després es congela i avisa durant 1,1 segons: obre les mandíbules, les parts luminoses es tornen vermelles i una franja vermella marca per on passarà. Durant l'avís continua apuntant a la nau i només fixa el blanc en els últims 0,4 segons, de manera que no n'hi ha prou d'apartar-se quan apareix la franja: cal fer-ho en el moment just. Finalment envesteix en línia recta, sovint en diagonal perquè surt del punt de la volta on era. Si falla, avança la nau per un costat i torna a atacar, fins a dues envestides. Si rep tres impactes durant l'avís, queda atordit i l'envestida s'anul·la. Mentre neda esquiva les roques i columnes que té al davant. En canvi, quan envesteix no pot girar: si hi ha decorat sòlid entremig, la franja vermella s'atura en l'obstacle i la criatura s'hi estavella, perd vida i queda atordida. Així, amagar-se darrere d'una columna és una tàctica vàlida. Quan n'hi ha diversos alhora, s'aparten els uns dels altres i ataquen d'un en un. Té 9 punts de vida.
+
+\figura[0.6\textwidth]{enemic-3.png}{El depredador durant l'avís, amb la franja vermella que marca l'envestida.}{fig:enemic3}
+
+Els tres enemics comparteixen la resposta als cops: quan reben un tret parpellegen en blanc i se sent un so. Quan moren, esclaten en una pluja de cubets del seu color, amb un so d'explosió, i alguns deixen anar un ítem.
+
+\subsubsection{Boss: la serp abissal}
+
+El boss (figura~\ref{fig:boss}) és una serp abissal de vint segments, animada només amb codi, sense \emph{rig} ni animacions importades. El cap va deixant un rastre, i cada segment es col·loca sobre aquest rastre a una distància fixa del cap. A sobre s'hi suma una ondulació que creix cap a la cua. Quan el raïl arriba a la zona del boss, s'atura, surt el missatge «¡PELIGRO!» i canvia la música. La serp passa per sobre de la nau des de darrere, es perd entre la boira, dona la volta i rugeix mentre s'encenen les seves llums. Durant el combat neda dibuixant un vuit davant de la nau, i a dalt de la pantalla apareix una barra amb la seva vida.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{images/boss-fase1.jpg}
+  \caption{Primera fase, amb les llums blaves.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{images/boss-fase2.jpg}
+  \caption{Segona fase, amb les llums vermelles.}
+\end{subfigure}
+\caption{La serp abissal. El punt feble és l'esfera taronja del front.}
+\label{fig:boss}
+\end{figure}
+
+Només se la pot ferir al nucli, l'esfera taronja del front. Els trets que toquen la cuirassa reboten, amb un so propi. Té quatre atacs, i abans de cadascun s'atura gairebé del tot i avisa obrint la boca o el collaret del coll:
+
+\begin{itemize}
+    \item \textbf{Ràfega:} uns quants trets seguits cap a la nau. S'esquiva sense parar de moure's.
+    \item \textbf{Ventall:} una línia de trets que gira a cada onada. S'esquiva sortint de la línia o passant per un forat.
+    \item \textbf{Anell:} un cercle de trets al voltant de la nau. S'esquiva quedant-se quiet al centre.
+    \item \textbf{Envestida:} es posa al costat contrari de la nau, marca amb un tub translúcid el camí que farà i el travessa en línia recta.
+\end{itemize}
+
+Els atacs segueixen sempre el mateix ordre, perquè el jugador els pugui aprendre. Quan la serp perd la meitat de la vida, comença la segona fase: perd les plaques de la cuirassa del llom una a una, les llums passen de blau a vermell i neda més de pressa. A més, cada atac té més trets i menys temps d'avís. Té 230 punts de vida. Si la nau arriba amb el làser millorat, aquesta xifra es multiplica per 1,4 o per 2,2, perquè el combat no s'acabi en pocs segons. Tot i així, el làser millorat continua sent un avantatge. Quan mor, la serp es retorça i li fallen les llums, i després els segments esclaten en cadena de la cua al cap. Llavors apareix el missatge de victòria i, al cap de quatre segons, els crèdits.
 
 \subsubsection{Ítems}
 
-\figura[0.5\textwidth]{item-supply-ring.png}{Supply Ring.}{fig:supply-ring}
+Els tres ítems van dins d'una bombolla translúcida perquè es distingeixin a primer cop d'ull de les coses que fan mal. Cada grup d'enemics que dona premi el deixa anar a l'enemic del centre, sempre el mateix ítem i al mateix lloc. No hi ha atzar, perquè el nivell és fix i el jugador se'l pot aprendre. L'ítem apareix inflant-se com una bombolla i s'acosta a la nau més a poc a poc que el raïl, per donar temps a agafar-lo. Si la nau hi passa a prop, l'ítem s'hi atrau. Quan es recull, la nau l'absorbeix: l'ítem gira de pressa i s'encongeix, surten partícules, se sent un so i el HUD mostra un missatge.
 
-\pendent{Supply Ring: quanta part de l'escut restaura i com es mostra en recollir-lo.}
+\figura[0.6\textwidth]{item-supply-ring.jpg}{Supply Ring: l'anell verd dins de la bombolla, a l'esquerra. La nau està fent un barrel roll.}{fig:supply-ring}
 
-\figura[0.5\textwidth]{item-laser-upgrade.png}{Laser upgrade.}{fig:laser-upgrade}
+El \textbf{Supply Ring} (figura~\ref{fig:supply-ring}) recupera 35 punts d'escut, amb el missatge «ESCUDO RECUPERADO».
 
-\pendent{Laser upgrade: com millora el làser i com es perd en morir.}
+\figura[0.6\textwidth]{item-laser-upgrade.jpg}{Moment de recollir un Laser upgrade, amb les espurnes daurades i el missatge del HUD.}{fig:laser-upgrade}
 
-\figura[0.5\textwidth]{item-3.png}{\pendent{nom del tercer ítem}.}{fig:item3}
+El \textbf{Laser upgrade} (figura~\ref{fig:laser-upgrade}) és un cristall daurat que puja un nivell el làser, fins al tercer. Si ja és al màxim, surt el missatge «LÁSER AL MÁXIMO». La millora es perd quan la nau és destruïda.
 
-\pendent{tercer ítem: què fa.}
+\figura[0.6\textwidth]{item-bomba-extra.jpg}{Bomba extra: l'esfera amb una franja taronja dins de la bombolla, al costat de la nau.}{fig:item3}
+
+El tercer ítem és la \textbf{bomba extra} (figura~\ref{fig:item3}), que suma una bomba al comptador del HUD.
 
 \subsubsection{Obstacles}
 
-\figura[0.5\textwidth]{obstacles.png}{Obstacles que cal esquivar.}{fig:obstacles}
+Hi ha dos obstacles que no es poden destruir i que cal esquivar (figura~\ref{fig:obstacles}). El \textbf{tentacle} gegant surt del fons quan la nau s'acosta i escombra el raïl d'un costat a l'altre, amb una amplitud de 42 graus i un cicle de 4 segons. És una cadena d'articulacions, cadascuna filla de l'anterior. La punta arriba més tard que la base, com un fuet. Cada tentacle del nivell comença el moviment en un punt diferent, de manera que en uns el pas lliure és al centre i en altres, a un costat. La \textbf{fumarola de lava} repeteix un cicle fix: un segon de calma, un segon d'avís, en què la boca s'il·lumina, creix i fa bombolles, i un segon i mig de raig de lava amb guspires. El raig només fa mal mentre es veu. Quan n'hi ha dues de costat, s'alternen perquè sempre quedi un camí lliure.
 
-\pendent{els dos obstacles, com s'esquiven i quin mal fan.}
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\textwidth]{images/obstacle-tentacle.jpg}
+  \caption{Tentacle escombrant.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\textwidth]{images/obstacle-fumarola-avis.jpg}
+  \caption{Fumarola avisant.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\textwidth]{images/obstacle-fumarola.jpg}
+  \caption{Raig de lava.}
+\end{subfigure}
+\caption{Els dos obstacles del nivell.}
+\label{fig:obstacles}
+\end{figure}
 
 \subsubsection{Elements decoratius}
 
-\figura{decorat.png}{Elements decoratius del nivell.}{fig:decorat}
+El decorat es divideix en dos grups. Les roques, les columnes, les costelles d'esquelets gegants i els arcs són sòlids i treuen 25 punts d'escut quan la nau hi xoca, amb una pluja d'espurnes (figura~\ref{fig:decorat}). Alguns són dins del recorregut i obliguen a maniobrar: els arcs baixos obliguen a baixar, i les fileres de costelles s'han de travessar per dins. En canvi, els coralls, les algues i els cristalls lluminosos es poden travessar i només són decoració. Tot el decorat es col·loca amb una llavor aleatòria fixa, de manera que el nivell és sempre igual.
 
-\pendent{quins elements hi ha, amb quins es pot col·lidir i quin mal fan.}
+\figura[0.6\textwidth]{decorat-xoc.jpg}{Espurnes de la nau en fregar una columna de l'abisme.}{fig:decorat}
 
 \subsubsection{Nivell i checkpoints}
 
-\figura{nivell.png}{Vista del nivell.}{fig:nivell}
+El raïl avança a 10 unitats per segon, en línia recta. El recorregut fins al boss dura 260 segons i, comptant el combat, una partida dura uns cinc minuts. El nivell té tres biomes (figura~\ref{fig:nivell}). En entrar a cadascun, el seu nom apareix a la pantalla. El color de l'aigua, la densitat de la boira i la llum canvien de manera gradual, de manera que sembla que la nau baixi encara que el raïl sigui recte. Com més avall, més fosc, i el far de la nau s'encén cada cop més.
 
-\pendent{estructura del nivell de 5 minuts, biomes, on són els checkpoints i què fan les tecles 0--3.}
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\textwidth]{images/bioma-coral.jpg}
+  \caption{Plana de corall.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\textwidth]{images/bioma-cementiri.jpg}
+  \caption{Cementiri de gegants.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\textwidth]{images/bioma-abisme.jpg}
+  \caption{L'abisme.}
+\end{subfigure}
+\caption{Els tres biomes del nivell, de menys a més profunditat.}
+\label{fig:nivell}
+\end{figure}
+
+Cada bioma presenta primer els elements nous per separat i després els combina. A la \textbf{plana de corall} apareixen les meduses, els primers eriçons-mina i el tentacle. Al \textbf{cementiri de gegants} hi ha esquelets i arcs de pedra, hi apareix el depredador i també les fumaroles de lava. A l'\textbf{abisme} es barreja tot i els grups surten més seguits, fins a arribar a la zona del boss.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{images/checkpoint-espera.jpg}
+  \caption{Arc en espera, en blau.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{images/checkpoint-creuat.jpg}
+  \caption{Arc creuat, en verd, i el missatge «CHECKPOINT».}
+\end{subfigure}
+\caption{Un arc de checkpoint abans i després de creuar-lo.}
+\label{fig:checkpoint}
+\end{figure}
+
+Els dos checkpoints són a l'inici del segon i del tercer bioma, als 85 i als 175 segons de recorregut. Cadascun es marca amb un arc (figura~\ref{fig:checkpoint}). Mentre espera, l'arc batega en blau. Quan la nau el creua, els fars s'encenen en verd de les bases cap a dalt, cadascun amb un esclat de partícules, i surten un so i el missatge «CHECKPOINT». El boss no és un checkpoint: si la nau mor contra ell, torna al segon checkpoint. Les tecles 0, 1, 2 i 3 comencen una partida nova des de l'inici, el primer checkpoint, el segon o la zona del boss.
 
 \subsubsection{Interfície (HUD)}
 
-\figura{hud.png}{Interfície durant la partida.}{fig:hud}
+La figura~\ref{fig:hud} mostra la interfície durant la partida. A baix a l'esquerra hi ha la barra de l'escut i, a sota, el nombre de vides i de bombes. Quan l'escut baixa, la barra no salta de cop, sinó que s'escurça a poc a poc, i així es veu quant ha tret el cop. Al centre surten els missatges curts (biomes, checkpoints, ítems, «¡PELIGRO!»). Durant el combat final, a dalt hi ha la barra de vida del boss. El cursor del sistema s'amaga i es veu una retícula pròpia.
 
-\pendent{com es mostren l'escut, les vides i les bombes.}
+\figura[0.75\textwidth]{hud.jpg}{HUD a l'inici del combat contra el boss: escut, vides i bombes a baix, i barra del boss a dalt.}{fig:hud}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\textwidth]{images/pausa.jpg}
+  \caption{Pausa.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\textwidth]{images/game-over.jpg}
+  \caption{Game over.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\textwidth]{images/victoria.jpg}
+  \caption{Victòria.}
+\end{subfigure}
+\caption{Panells que s'obren a sobre del nivell.}
+\label{fig:panells}
+\end{figure}
+
+Els panells de pausa, \emph{game over} i victòria (figura~\ref{fig:panells}) s'obren a sobre de la partida. A la pausa el joc es congela i hi ha dos botons: «Continuar» i «Menú principal». El \emph{game over} permet tornar-ho a provar des de l'inici o anar al menú.
+
+\pendent{a les captures de game over i de victòria, el nom del bioma («LLANURA DE CORAL») surt a sobre del panell. Comprovar al joc si passa de veritat i, si cal, refer les captures.}
 
 \subsubsection{Pantalles}
 
-\figura{menu.png}{Menú principal.}{fig:menu}
+El menú principal (figura~\ref{fig:menu}) és a l'arrecif, a prop de la superfície, amb la nau en 3D surant a la dreta. Té el títol del joc, els botons «Jugar», «Créditos» i «Salir» i, a baix, una línia amb els controls. Els crèdits (figura~\ref{fig:credits}) són a l'abisme, amb la mateixa nau, i s'hi pot tornar al menú amb un botó o amb Esc. Així, les dues pantalles fan el mateix descens que la partida, de la superfície al fons. Els botons fan una petita animació quan s'hi passa el ratolí (es desplacen, creixen i s'il·luminen) i s'enfonsen quan es premen, amb so en tots dos casos.
 
-\figura{credits.png}{Pantalla de crèdits.}{fig:credits}
+\figura[0.75\textwidth]{menu.jpg}{Menú principal, a l'arrecif.}{fig:menu}
 
-\pendent{menú, joc i crèdits; com es torna al menú des del joc.}
+\figura[0.75\textwidth]{credits.png}{Pantalla de crèdits, a l'abisme.}{fig:credits}
+
+\paragraph{Tipografia.} Els textos del joc fan servir una tipografia pròpia, «Deepfall» (figura~\ref{fig:tipografia}). S'inspira en les lletres pintades al casc d'un submarí. Té cantonades bisellades com les formes \emph{low-poly}, travessers en forma d'ona a la A, la E, la F i la H, talls d'estergit a la O i a la D, i un ull de bou dins del zero. Cada lletra es defineix com uns quants traços sobre una quadrícula. Un script d'editor els dona gruix i desa el resultat com un fitxer \texttt{.ttf} normal~\cite{opentype}, que Unity fa servir com qualsevol altra font.
+
+\figura[0.7\textwidth]{tipografia.png}{La tipografia «Deepfall», generada amb codi.}{fig:tipografia}
 
 \subsubsection{So i música}
 
-\pendent{música de cada pantalla, efectes de so per a cada interacció i d'on surten (llicències).}
+Tots els sons del joc estan sintetitzats amb codi. Un script d'editor genera els fitxers \texttt{.wav} sumant ones i soroll mostra a mostra, sempre amb la mateixa llavor, de manera que en tornar-los a generar surten idèntics. Hi ha 29 efectes de so: el làser, els impactes, les bombes, el barrel roll, els cops i l'explosió de la nau, els cops, trets, avisos i morts dels enemics, els obstacles, cada ítem, els rugits i atacs del boss, el checkpoint, el \emph{game over}, la victòria i els botons. Cada vegada que sona un efecte el to varia una mica, perquè els sons que es repeteixen molt no cansin.
+
+La música també està composta amb codi, com una llista de notes. Hi ha tres temes: un de tranquil per al menú i els crèdits, un altre per al nivell i un de més tens per al boss. Comparteixen els mateixos timbres (un coixí de fons, una campana com de sonar i un baix), perquè sonin al mateix món. En canviar de tema, un s'apaga mentre l'altre puja durant 1,5 segons. Quan la nau mor i reapareix, la música del nivell continua per on anava.
 
 \subsubsection{Game feel}
 
-\pendent{partícules, animacions, sacsejades de càmera, transicions i altres recursos de feedback.}
+A més de les respostes ja descrites per a cada entitat, hem fet servir aquests recursos per donar sensació de pes i de velocitat:
+
+\begin{itemize}
+    \item Sacsejades de càmera de diferent força: un cop rebut, una bomba, la mort de la nau i la del boss.
+    \item Parpelleig en blanc dels enemics quan reben un tret, i de la nau quan és invulnerable.
+    \item Partícules en forma de cubets, que encaixen amb l'estil \emph{low-poly}, en impactes, morts, ítems i checkpoints.
+    \item Bombolles que passen pels costats de la càmera i donen sensació d'avanç, i un moviment de la nau amb inèrcia.
+    \item Postprocessat amb \emph{bloom}, perquè els materials bioluminescents brillin a la foscor de l'abisme.
+    \item Fosos a negre en tots els canvis d'escena i en reaparèixer: el nivell mai no es reinicia de cop.
+    \item Avisos amb el mateix color vermell abans dels atacs dels enemics: l'ull de l'eriçó-mina i la franja del depredador.
+\end{itemize}
 
 \subsection{Decisions preses i desestimades}
 
-% Decisions ja preses (vegeu CLAUDE.md), a explicar amb el seu perquè:
-%  - temàtica submarina sense física d'aigua (només visual)
-%  - nivell fix en lloc de procedural, perquè checkpoints i tecles 0-3 siguin deterministes
-%  - la càmera penja del raïl i no de la nau
-%  - estil low-poly de colors plans i assets només CC0 o propis
-\pendent{decisions de disseny i tècniques, i alternatives descartades amb el motiu.}
+Aquestes són les decisions principals que hem pres, amb el motiu:
+
+\begin{itemize}
+    \item \textbf{Temàtica submarina, sense física d'aigua.} L'aigua és només visual: boira, color, bombolles i un moviment més flotant. Simular l'aigua hauria complicat molt els controls sense fer el joc més divertit.
+    \item \textbf{Nivell fix en lloc de procedural.} L'enunciat permetia les dues opcions. Un nivell fix fa que els checkpoints i les tecles 0--3 portin sempre al mateix lloc, i permet dissenyar cada tram (presentar un enemic sol i després combinar-lo). Per la mateixa raó, els ítems que deixa cada enemic tampoc no són aleatoris.
+    \item \textbf{La càmera penja del raïl, no de la nau.} Així la càmera no copia els girs de la nau ni el barrel roll, i la nau es mou dins del pla de la pantalla.
+    \item \textbf{Tot l'art i el so generats amb codi.} Al principi pensàvem fer servir paquets CC0, però vam acabar fent els models, els sons, la música i la tipografia amb scripts d'editor de Unity. Així no depenem de cap llicència i l'estil és coherent a tot el joc. A canvi, ajustar l'aspecte d'un model costa més que en un programa de modelatge.
+    \item \textbf{En morir es torna a carregar l'escena.} És la manera més segura que tots els enemics, obstacles i ítems tornin a l'estat inicial. Les dades que han de sobreviure (vides, bombes, làser i checkpoint) es guarden en una classe estàtica.
+    \item \textbf{Un sol punt feble al boss.} Si la serp es pogués ferir per tot el cos, una bomba li faria mal a cada segment alhora. Concentrar la vida al nucli fa el combat més just i obliga a apuntar.
+    \item \textbf{Trets enemics esquivables.} L'eriçó-mina preveu l'avanç del raïl però no el moviment del jugador, perquè moure's sempre serveixi per esquivar.
+\end{itemize}
+
+\pendent{altres decisions desestimades que recordeu (per exemple, idees de criatures o mecàniques que no van entrar).}

@@ -1,0 +1,53 @@
+% =====================================================================
+%  Diagrama de Gantt real, a partir de les dates dels commits de git
+%  (git log --date=short). Mateix eix que gantt-previst.tex:
+%  dies des del dimarts 17/11/2026 (dia 0) fins al 18/12 (dia 31).
+%  Una barra d'un dia = hi ha commits d'aquella feina aquell dia.
+%    22/11 = 5 · 24/11 = 7 · 08/12 = 21 · 15/12 = 28 · 16/12 = 29 · 17/12 = 30
+% =====================================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  \def\dw{0.32}   % amplada d'un dia (cm)
+  \def\rh{0.42}   % alçada d'una fila (cm)
+  \def\lw{5.3}    % amplada de la columna d'etiquetes (cm)
+  \def\nd{32}     % dies totals
+  \def\nr{12}     % files totals
+
+  \newcommand{\gbar}[5]{%
+    \node[anchor=west] at (-\lw,-#1*\rh) {#5};
+    \fill[#4] (#2*\dw,-#1*\rh-0.14) rectangle (#3*\dw,-#1*\rh+0.14);}
+  \newcommand{\gpunt}[3]{% fila, dia, color: un dia amb commits, sense etiqueta
+    \fill[#3] (#2*\dw,-#1*\rh-0.14) rectangle (#2*\dw+\dw,-#1*\rh+0.14);}
+  \newcommand{\ggrup}[2]{%
+    \node[anchor=west,font=\footnotesize\bfseries] at (-\lw,-#1*\rh) {#2};}
+
+  % Quadrícula: inici de cada sprint previst
+  \foreach \x/\lab in {0/17-11, 6/23-11, 13/30-11, 20/07-12, 27/14-12, 31/18-12} {
+    \draw[gray!40] (\x*\dw,0) -- (\x*\dw,-\nr*\rh-0.3);
+    \node[anchor=south,font=\scriptsize] at (\x*\dw,0) {\lab};
+  }
+  \draw[gray!40] (\nd*\dw,0) -- (\nd*\dw,-\nr*\rh-0.3);
+  % Congelació de funcionalitats prevista (dimecres 16/12)
+  \draw[red!70,dashed] (29*\dw,0) -- (29*\dw,-\nr*\rh-0.3);
+
+  \ggrup{1}{Organització}
+  \gbar{2}{5}{6}{gray!60}{Notes del projecte i metodologia}
+
+  \ggrup{3}{Jugador (A)}
+  \gbar{4}{7}{8}{blue!55}{Projecte Unity, raïl, WASD, apuntat}
+  \gbar{5}{28}{29}{blue!55}{Làser, escut, vides, HUD, pantalles}
+  \gbar{6}{28}{29}{blue!55}{Bombes, barrel roll}
+
+  \ggrup{7}{Món (B)}
+  \gbar{8}{28}{29}{teal!60}{Enemics, ítems, obstacles, nivell, boss}
+
+  \ggrup{9}{Compartit (A+B)}
+  \gbar{10}{28}{31}{orange!70}{So, música, nau, efectes, menú, crèdits}
+
+  \ggrup{11}{Memòria (A+B)}
+  \gbar{12}{21}{22}{violet!55}{Esquelet i portada}
+\end{tikzpicture}
+\caption{Diagrama de Gantt real, fet a partir de les dates dels commits de \texttt{main}. Cada barra marca els dies en què hi ha commits d'aquella feina. Les columnes i la línia vermella són les mateixes que al Gantt previst (figura~\ref{fig:gantt-previst}).}
+\label{fig:gantt-real}
+\end{figure}
