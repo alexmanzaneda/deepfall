@@ -135,11 +135,8 @@ public static class GameBaseBuilder
         hud.player = player;
         var root = canvas.transform;
 
-        // Escudo, vidas y bombas: abajo a la izquierda
-        CreateText(root, "ShieldLabel", "SHIELD", 26, TextAnchor.LowerLeft, Vector2.zero, new Vector2(40, 130), new Vector2(300, 36));
-        hud.shieldFill = CreateBar(root, "ShieldBar", Cyan, Vector2.zero, new Vector2(40, 96), new Vector2(420, 28));
-        hud.livesText = CreateText(root, "Lives", "LIVES  3", 30, TextAnchor.LowerLeft, Vector2.zero, new Vector2(40, 44), new Vector2(200, 40));
-        hud.bombsText = CreateText(root, "Bombs", "BOMBS  3", 30, TextAnchor.LowerLeft, Vector2.zero, new Vector2(262, 44), new Vector2(240, 40));
+        BuildControlPanel(root, hud);
+        BuildDepthPlate(root, hud);
 
         // Boss: arriba en el centro
         var top = new Vector2(0.5f, 1f);
@@ -175,10 +172,135 @@ public static class GameBaseBuilder
         var victory = CreateRect(root, "VictoryPanel", center, Vector2.zero, new Vector2(1400, 300));
         CreateTitle(victory, "Title", "VICTORY!", 150, TextAnchor.MiddleCenter, center, new Vector2(0, 50), new Vector2(1600, 180), Cyan, fall: 160f);
         CreateText(victory, "Subtitle", "The abyss is calm once more", 36, TextAnchor.MiddleCenter, center, new Vector2(0, -80), new Vector2(1400, 60));
+        hud.victoryHitsText = CreateText(victory, "Hits", "", 36, TextAnchor.MiddleCenter, center, new Vector2(0, -140), new Vector2(1400, 60), Orange);
         hud.victoryPanel = victory.gameObject;
 
         CreateEventSystem();
         return hud;
+    }
+
+    // ==================== instrumentos del HUD ====================
+    // Todo se mide desde la esquina inferior izquierda de cada placa (ancla (0, 0)), en píxeles
+    // de una pantalla de 1920×1080. Las medidas salen de Pad, el margen interior: así ningún
+    // instrumento toca el marco, y entre dos instrumentos hay Pad, una línea de latón y otra vez Pad.
+
+    const float Pad = 22f;
+    const int LabelSize = 22;
+    const float LabelHeight = 28f;
+    static readonly Color Brass = new Color(0.86f, 0.64f, 0.30f);
+    static readonly Color PlateColor = new Color(0.01f, 0.06f, 0.09f, 0.93f);
+    static readonly Color PlateBase = new Color(0.02f, 0.08f, 0.11f); // la placa vista sobre el agua, opaca
+    static readonly Color LabelColor = new Color(1f, 0.88f, 0.62f);
+
+    // Abajo a la izquierda: escudo en arco con su porcentaje, pilotos de vida y bombas.
+    static void BuildControlPanel(Transform root, HUD hud)
+    {
+        // Escudo. El arco está abierto por abajo (sus puntas quedan a media altura del radio por
+        // debajo del centro) y en ese hueco va la etiqueta, con 4 px de aire.
+        const float gaugeSize = 150f, radius = gaugeSize * 0.5f;
+        float cx = Pad + radius;
+        float cy = Pad + LabelHeight + 4f + radius * 0.5f;
+        float top = cy + radius;                               // parte más alta del arco
+        float gaugeRight = Pad + gaugeSize;
+
+        // La columna de la derecha empieza tras el separador; sus valores, en una segunda columna
+        float divider = gaugeRight + Pad;
+        float column = divider + Pad;
+        float values = column + 114f;
+        const float light = 26f, lightGap = 8f, bombsWidth = 72f;
+        float right = Mathf.Max(values + 3 * light + 2 * lightGap, values + bombsWidth);
+        var size = new Vector2(right + Pad, top + Pad);
+
+        var panel = CreatePlate(root, "ControlPanel", Vector2.zero, new Vector2(32, 32), size).transform;
+
+        var gauge = CreateRect(panel, "ShieldGauge", Vector2.zero, new Vector2(cx - radius, cy - radius), new Vector2(gaugeSize, gaugeSize))
+            .gameObject.AddComponent<ArcGauge>();
+        gauge.thickness = 15f;
+        gauge.steps = 24;
+        gauge.color = Cyan;
+        gauge.backColor = PlateBase;
+        gauge.raycastTarget = false;
+        hud.shieldGauge = gauge;
+        hud.shieldDigits = CreateDigits(panel, "ShieldDigits", 3, Cyan, new Vector2(cx - 36, cy - 20), new Vector2(72, 40), false);
+        CreateLabel(panel, "ShieldLabel", "SHIELD", new Vector2(cx - 60, Pad), new Vector2(120, LabelHeight), TextAnchor.MiddleCenter);
+
+        Divider(panel, divider, size.y);
+
+        // Dos filas repartidas en la altura útil: vidas arriba, bombas abajo
+        float usable = size.y - 2 * Pad;
+        float livesY = Pad + usable * 0.75f, bombsY = Pad + usable * 0.25f;
+
+        // Vidas: tres pilotos con forma de rombo (un panel con el corte de esquina al máximo)
+        CreateLabel(panel, "LivesLabel", "LIVES", new Vector2(column, livesY - LabelHeight * 0.5f), new Vector2(110, LabelHeight), TextAnchor.MiddleLeft);
+        hud.lifeLights = new UnityEngine.UI.Graphic[GameSession.StartLives];
+        for (int i = 0; i < hud.lifeLights.Length; i++)
+        {
+            var pos = new Vector2(values + i * (light + lightGap), livesY - light * 0.5f);
+            hud.lifeLights[i] = CreatePanel(panel, "Life" + (i + 1), Orange, light * 0.5f, 0f, Vector2.zero, pos, new Vector2(light, light));
+        }
+
+        // Bombas: número de dos dígitos, porque recogiendo ítems pueden pasar de las iniciales
+        const float bombsHeight = 56f;
+        CreateLabel(panel, "BombsLabel", "BOMBS", new Vector2(column, bombsY - LabelHeight * 0.5f), new Vector2(110, LabelHeight), TextAnchor.MiddleLeft);
+        hud.bombsDisplay = CreateDigits(panel, "BombsDigits", 2, Orange, new Vector2(values, bombsY - bombsHeight * 0.5f), new Vector2(bombsWidth, bombsHeight), true);
+    }
+
+    // Arriba a la izquierda: profundidad y enemigos abatidos. Cada uno, etiqueta encima y número debajo.
+    static void BuildDepthPlate(Transform root, HUD hud)
+    {
+        const float digitsHeight = 44f, depthWidth = 124f, hitsWidth = 94f, unitWidth = 26f;
+        float labelY = Pad + digitsHeight + 6f;
+        float divider = Pad + depthWidth + 6f + unitWidth + Pad;
+        float hitsX = divider + Pad;
+        var size = new Vector2(hitsX + hitsWidth + Pad, labelY + LabelHeight + Pad - 6f);
+
+        var plate = CreatePlate(root, "DepthPlate", new Vector2(0f, 1f), new Vector2(32, -32), size).transform;
+
+        CreateLabel(plate, "DepthLabel", "DEPTH", new Vector2(Pad, labelY), new Vector2(110, LabelHeight), TextAnchor.MiddleLeft);
+        hud.depthDisplay = CreateDigits(plate, "DepthDigits", 4, Cyan, new Vector2(Pad, Pad), new Vector2(depthWidth, digitsHeight), false);
+        CreateText(plate, "DepthUnit", "m", 26, TextAnchor.LowerLeft, Vector2.zero, new Vector2(Pad + depthWidth + 6f, Pad - 4f), new Vector2(unitWidth, 34), Cyan);
+
+        Divider(plate, divider, size.y);
+
+        CreateLabel(plate, "HitsLabel", "HITS", new Vector2(hitsX, labelY), new Vector2(110, LabelHeight), TextAnchor.MiddleLeft);
+        hud.hitsDisplay = CreateDigits(plate, "HitsDigits", 3, Orange, new Vector2(hitsX, Pad), new Vector2(hitsWidth, digitsHeight), false);
+    }
+
+    // Placa de fondo con borde de latón y cuatro remaches en las esquinas. El corte de las esquinas
+    // es pequeño para que los remaches no queden pegados a la diagonal.
+    static BevelPanel CreatePlate(Transform root, string name, Vector2 anchor, Vector2 pos, Vector2 size)
+    {
+        var plate = CreatePanel(root, name, PlateColor, 14f, 3f, anchor, pos, size);
+        plate.borderColor = Brass;
+        const float inset = 11f, rivet = 6f;
+        Vector2[] corners =
+        {
+            new Vector2(inset, inset), new Vector2(size.x - inset - rivet, inset),
+            new Vector2(inset, size.y - inset - rivet), new Vector2(size.x - inset - rivet, size.y - inset - rivet),
+        };
+        for (int i = 0; i < corners.Length; i++)
+            CreatePanel(plate.transform, "Rivet" + (i + 1), Brass, 3f, 0f, Vector2.zero, corners[i], new Vector2(rivet, rivet));
+        return plate;
+    }
+
+    // Línea vertical de latón que separa dos instrumentos de una placa.
+    static void Divider(Transform plate, float x, float height) =>
+        CreateImage(plate, "Divider", new Color(Brass.r, Brass.g, Brass.b, 0.45f), Vector2.zero,
+            new Vector2(x, Pad), new Vector2(2f, height - 2f * Pad));
+
+    static void CreateLabel(Transform parent, string name, string text, Vector2 pos, Vector2 size, TextAnchor align) =>
+        CreateText(parent, name, text, LabelSize, align, Vector2.zero, pos, size, LabelColor);
+
+    // Display de siete segmentos. Los segmentos apagados son del mismo color, muy oscurecido.
+    static SegmentDisplay CreateDigits(Transform parent, string name, int digits, Color color, Vector2 pos, Vector2 size, bool leadingZeros)
+    {
+        var display = CreateRect(parent, name, Vector2.zero, pos, size).gameObject.AddComponent<SegmentDisplay>();
+        display.digits = digits;
+        display.leadingZeros = leadingZeros;
+        display.color = color;
+        display.backColor = PlateBase;
+        display.raycastTarget = false;
+        return display;
     }
 
     // ==================== prefabs ====================
