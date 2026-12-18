@@ -196,6 +196,9 @@ public static class LevelBuilder
             tile.transform.position = new Vector3(0f, FloorY, z);
             tile.GetComponent<MeshFilter>().sharedMesh = mesh;
             tile.GetComponent<MeshRenderer>().sharedMaterial = mats[BiomeAt(z + length * 0.5f)];
+            // Collider para que láser y bombas choquen con el suelo en lugar de atravesarlo.
+            // No cuelga de "Solid", así que no lleva ContactDamage: la nave no llega a tocarlo.
+            tile.AddComponent<MeshCollider>();
             tile.isStatic = true;
         }
     }
