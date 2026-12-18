@@ -227,6 +227,8 @@ public static class GameBaseBuilder
 
         var go = new GameObject("EnemyDrifter");
         Part(go, PrimitiveType.Sphere, "Bell", new Vector3(0, 0.3f, 0), Vector3.zero, new Vector3(2.4f, 1.6f, 2.4f), body);
+        // La esfera de Unity es lisa; la nuestra es facetada, como el resto del juego
+        go.transform.Find("Bell").GetComponent<MeshFilter>().sharedMesh = LowPolyMeshes.Sphere();
         Part(go, PrimitiveType.Sphere, "Core", new Vector3(0, -0.2f, 0), Vector3.zero, Vector3.one * 1.1f, glow);
         for (int i = 0; i < 6; i++)
         {
@@ -238,7 +240,7 @@ public static class GameBaseBuilder
         Kinematic(go);
 
         var health = go.AddComponent<Health>();
-        health.maxHealth = 3;
+        health.maxHealth = 4;
         health.deathEffect = death;
         go.AddComponent<HitFlash>();
         go.AddComponent<ContactDamage>().damage = 20;
