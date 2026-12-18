@@ -62,14 +62,15 @@ Data & Commits & Què es va pujar \\
 08/12 & 1 & Esquelet de la memòria en \LaTeX{}, amb la portada i el Gantt previst \\
 15/12 & 17 & Base jugable (làser, escut, vides, HUD, pantalles), enemics 2 i 3, ítems, obstacles, bombes, barrel roll, so i música, boss, nivell de cinc minuts amb tres biomes i nau definitiva \\
 16/12 & 1 & Menú, crèdits i HUD refets amb la tipografia pròpia \\
-17/12 & 1 & Correcció dels crèdits \\
+17/12 & 2 & Crèdits amb tots dos autors i traducció dels textos del joc a l'anglès \\
+18/12 & 10 & Comportament final dels enemics (pues en ràfega, medusa facetada, depredador a l'aguait), comptador d'enemics abatuts, HUD d'instruments, crèdits definitius i redacció de la memòria \\
 \bottomrule
 \end{tabularx}
-\caption{Commits a la branca principal per dia.}
+\caption{Commits a la branca principal per dia, fins al moment de tancar aquesta memòria.}
 \label{tab:commits}
 \end{table}
 
-El primer sprint va anar segons el pla: el 24 de novembre ja hi havia el projecte de Unity amb la nau avançant pel raïl, movent-se amb WASD i apuntant amb el ratolí. A partir d'aquí, però, el ritme previst no es va mantenir. Entre el 24 de novembre i el 15 de desembre gairebé no hi ha commits de codi, i les versions v0.1, v0.2 i v0.3 no es van tancar en les dates previstes. Bona part del joc es va pujar el 15 i el 16 de desembre. Això vol dir que la setmana reservada per polir (S4) va acabar sent la setmana en què es va integrar gairebé tot, i que la congelació de funcionalitats del 16 de desembre es va complir per molt poc.
+El primer sprint va anar segons el pla: el 24 de novembre ja hi havia el projecte de Unity amb la nau avançant pel raïl, movent-se amb WASD i apuntant amb el ratolí. A partir d'aquí, però, el ritme previst no es va mantenir. Entre el 24 de novembre i el 15 de desembre gairebé no hi ha commits de codi, i les versions v0.1, v0.2 i v0.3 no es van tancar en les dates previstes. Bona part del joc es va pujar el 15 i el 16 de desembre, i el 18 encara es van ajustar els enemics i el HUD. Això vol dir que la setmana reservada per polir (S4) va acabar sent la setmana en què es va integrar gairebé tot, i que la congelació de funcionalitats del 16 de desembre es va complir per molt poc.
 
 \pendent{explicar per què es va endarrerir (exàmens, altres assignatures, corba d'aprenentatge de Unity...) i quina feina es va fer fora de git durant aquelles setmanes, si n'hi va haver.}
 
@@ -93,7 +94,7 @@ La planificació preveia fer servir GitHub Projects com a tauler, amb una target
 
 \subsection{Control de versions}
 
-El codi és en un repositori de git a GitHub. Els missatges de commit estan escrits en castellà, en imperatiu i en una sola línia que diu què canvia, per exemple «Añade el tentáculo que barre el raíl y la fumarola de lava». El repositori ignora les carpetes que genera Unity (\texttt{Library}, \texttt{Logs}, \texttt{obj}, \texttt{UserSettings}) i el material de l'assignatura.
+El codi és en un repositori de git a GitHub. Els primers missatges de commit estan escrits en castellà, en imperatiu i en una sola línia que diu què canvia, per exemple «Añade el tentáculo que barre el raíl y la fumarola de lava». Des del 18 de desembre fem servir un format més estricte, en anglès: un tipus i un títol breu, com «feat: count enemies destroyed» o «docs: update hud screenshots». Els tipus diuen de quina mena de canvi es tracta (\texttt{feat}, \texttt{fix}, \texttt{docs}, \texttt{style}...). El repositori ignora les carpetes que genera Unity (\texttt{Library}, \texttt{Logs}, \texttt{obj}, \texttt{UserSettings}) i el material de l'assignatura.
 
 Els enemics, els ítems i els obstacles, el boss, i les bombes, el barrel roll i el so es van desenvolupar en tres branques separades i es van fusionar a la branca principal el 15 de desembre. La planificació preveia una etiqueta de git per a cada sprint i cada versió, però no se'n va crear cap.
 

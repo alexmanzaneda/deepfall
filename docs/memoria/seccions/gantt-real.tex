@@ -3,7 +3,7 @@
 %  (git log --date=short). Mateix eix que gantt-previst.tex:
 %  dies des del dimarts 17/11/2026 (dia 0) fins al 18/12 (dia 31).
 %  Una barra d'un dia = hi ha commits d'aquella feina aquell dia.
-%    22/11 = 5 · 24/11 = 7 · 08/12 = 21 · 15/12 = 28 · 16/12 = 29 · 17/12 = 30
+%    22/11 = 5 · 24/11 = 7 · 08/12 = 21 · 15/12 = 28 · 16/12 = 29 · 17/12 = 30 · 18/12 = 31
 % =====================================================================
 \begin{figure}[H]
 \centering
@@ -37,16 +37,19 @@
   \ggrup{3}{Jugador (A)}
   \gbar{4}{7}{8}{blue!55}{Projecte Unity, raïl, WASD, apuntat}
   \gbar{5}{28}{29}{blue!55}{Làser, escut, vides, HUD, pantalles}
+  \gpunt{5}{31}{blue!55}
   \gbar{6}{28}{29}{blue!55}{Bombes, barrel roll}
 
   \ggrup{7}{Món (B)}
   \gbar{8}{28}{29}{teal!60}{Enemics, ítems, obstacles, nivell, boss}
+  \gpunt{8}{31}{teal!60}
 
   \ggrup{9}{Compartit (A+B)}
   \gbar{10}{28}{31}{orange!70}{So, música, nau, efectes, menú, crèdits}
 
   \ggrup{11}{Memòria (A+B)}
-  \gbar{12}{21}{22}{violet!55}{Esquelet i portada}
+  \gbar{12}{21}{22}{violet!55}{Esquelet, portada i redacció}
+  \gpunt{12}{31}{violet!55}
 \end{tikzpicture}
 \caption{Diagrama de Gantt real, fet a partir de les dates dels commits de \texttt{main}. Cada barra marca els dies en què hi ha commits d'aquella feina. Les columnes i la línia vermella són les mateixes que al Gantt previst (figura~\ref{fig:gantt-previst}).}
 \label{fig:gantt-real}
