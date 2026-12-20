@@ -14,6 +14,11 @@ public class MainMenu : MonoBehaviour
         playButton.onClick.AddListener(Play);
         creditsButton.onClick.AddListener(() => ScreenFader.Load(SceneNames.Credits));
         quitButton.onClick.AddListener(Application.Quit); // en el editor no hace nada
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // En el navegador no se puede cerrar la pestaña desde el juego: el botón sobra
+        quitButton.gameObject.SetActive(false);
+#endif
     }
 
     void Play()
