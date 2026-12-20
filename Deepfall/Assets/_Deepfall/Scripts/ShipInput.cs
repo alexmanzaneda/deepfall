@@ -39,15 +39,30 @@ public static class ShipInput
 
     // ---------- creación de las acciones ----------
 
-    // RuntimeInitializeOnLoadMethod hace que Unity llame a este método solo al arrancar, sin que
-    // nadie lo invoque. SubsystemRegistration es el momento más temprano: el proyecto tiene
-    // desactivada la recarga del dominio al dar a Play, así que lo de la partida anterior
-    // seguiría vivo si no lo rehiciéramos aquí.
+    // RuntimeInitializeOnLoadMethod hace que Unity llame a estos métodos solos al arrancar.
+    //
+    // Reset va en SubsystemRegistration, el momento más temprano: el proyecto tiene desactivada
+    // la recarga del dominio al dar a Play, así que en el editor lo de la partida anterior
+    // seguiría vivo si no lo borráramos.
+    //
+    // Init va después, en BeforeSceneLoad. En una build, el Input System se pone en marcha en
+    // SubsystemRegistration: si creáramos ahí las acciones, podrían quedar enganchadas a un
+    // Input System que aún no está listo y no reaccionarían a nada. En el editor no se nota,
+    // porque allí el Input System ya está funcionando antes de dar a Play.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void Reset()
+    {
+        // En una build no hay partida anterior (move es null) y no hay que tocar el Input System aún
+        if (move == null) return;
+        InputSystem.onAfterUpdate -= WatchMouse;
+        DisposeAll();
+        move = aimStick = fire = bomb = roll = menu = null;
+        AimingWithStick = false;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Init()
     {
-        DisposeAll();
-
         // Cada acción puede tener varios "bindings": los controles que la activan.
         // <Gamepad>/... vale para cualquier mando (Xbox, PlayStation...) y para los táctiles.
         move = new InputAction("Move", InputActionType.Value);
@@ -83,8 +98,6 @@ public static class ShipInput
 
         // Cambio de modo de apuntado: gana el último que se haya tocado.
         aimStick.performed += _ => AimingWithStick = true;
-        AimingWithStick = false;
-        InputSystem.onAfterUpdate -= WatchMouse;
         InputSystem.onAfterUpdate += WatchMouse;
     }
 
