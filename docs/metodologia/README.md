@@ -7,7 +7,7 @@ Esta carpeta guarda **todas las evidencias de cómo nos hemos organizado**. La s
 Usamos un **Scrum ligero adaptado a un equipo de dos personas**:
 
 - **Sprints de 1 semana** (de lunes a domingo). Cada sprint termina con una versión jugable o, al menos, que compila.
-- **Product backlog**: la lista de todo lo que hay que hacer en el proyecto. Sale del checklist del enunciado (ver `CLAUDE.md`).
+- **Product backlog**: la lista de todo lo que hay que hacer en el proyecto. Sale del checklist de requisitos del enunciado.
 - **Sprint backlog**: las tareas que nos comprometemos a hacer esa semana.
 - **Tablero kanban** con 4 columnas, las que pide el enunciado:
 
