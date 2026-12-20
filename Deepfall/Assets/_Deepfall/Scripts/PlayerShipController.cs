@@ -1,7 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-// Mueve la nave con WASD dentro de un rectángulo alrededor del raíl.
+// Mueve la nave (WASD, stick izquierdo o joystick táctil) dentro de un rectángulo alrededor del raíl.
 // Trabaja con localPosition (posición relativa al padre, el Rail), así que
 // la nave nunca se queda atrás aunque el raíl avance.
 public class PlayerShipController : MonoBehaviour
@@ -27,7 +26,6 @@ public class PlayerShipController : MonoBehaviour
     // Manda la tecla pulsada; si no hay ninguna, el último movimiento.
     public float Side => Mathf.Sign(input.x != 0f ? input.x : velocity.x);
 
-    InputAction moveAction;
     Vector2 input;
     Vector2 velocity;
     BarrelRoll roll;
@@ -35,26 +33,11 @@ public class PlayerShipController : MonoBehaviour
     void Awake()
     {
         roll = GetComponent<BarrelRoll>(); // null si la nave no lo lleva
-
-        // Acción del Input System nuevo, creada por código.
-        // Un "2DVector composite" combina cuatro teclas en un Vector2:
-        // W = (0, 1), S = (0, -1), A = (-1, 0), D = (1, 0).
-        moveAction = new InputAction("Move", InputActionType.Value);
-        moveAction.AddCompositeBinding("2DVector")
-            .With("Up", "<Keyboard>/w")
-            .With("Down", "<Keyboard>/s")
-            .With("Left", "<Keyboard>/a")
-            .With("Right", "<Keyboard>/d");
     }
-
-    // Las acciones solo leen el teclado mientras están activadas.
-    void OnEnable() => moveAction.Enable();
-    void OnDisable() => moveAction.Disable();
-    void OnDestroy() => moveAction.Dispose();
 
     void Update()
     {
-        input = moveAction.ReadValue<Vector2>();
+        input = ShipInput.Move; // ShipInput decide de dónde sale: teclado, mando o pantalla
 
         // En vez de saltar de golpe a la velocidad deseada, nos acercamos poco a poco.
         // Esto da la sensación de inercia de un vehículo bajo el agua.

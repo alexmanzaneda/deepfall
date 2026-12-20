@@ -1,7 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-// Dispara el láser con el clic izquierdo, hacia donde apunta el ratón.
+// Dispara el láser (clic izquierdo, gatillo o stick derecho empujado) hacia la retícula.
 // Mejora con GameSession.LaserLevel: 1 = un rayo, 2 = dos rayos, 3 = dos rayos más potentes.
 [RequireComponent(typeof(ShipAim))]
 public class ShipLaser : MonoBehaviour
@@ -35,11 +34,11 @@ public class ShipLaser : MonoBehaviour
 
     void Update()
     {
-        if (!GameManager.IsPlaying || Mouse.current == null) return;
+        if (!GameManager.IsPlaying) return;
 
-        // isPressed (y no wasPressedThisFrame) permite mantener el botón para disparar en ráfaga.
+        // FireHeld sigue activo mientras se mantiene: permite disparar en ráfaga.
         // El cooldown limita la cadencia: hasta 'nextShotTime' no se puede volver a disparar.
-        if (Mouse.current.leftButton.isPressed && Time.time >= nextShotTime)
+        if (ShipInput.FireHeld && Time.time >= nextShotTime)
         {
             nextShotTime = Time.time + cooldown;
             Fire();

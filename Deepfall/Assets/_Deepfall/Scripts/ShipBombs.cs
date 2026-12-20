@@ -1,7 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-// Lanza bombas con el clic derecho, hacia donde apunta el ratón. Cada una gasta GameSession.Bombs.
+// Lanza bombas (clic derecho o botón del mando) hacia la retícula. Cada una gasta GameSession.Bombs.
 [RequireComponent(typeof(ShipAim))]
 public class ShipBombs : MonoBehaviour
 {
@@ -20,10 +19,10 @@ public class ShipBombs : MonoBehaviour
 
     void Update()
     {
-        if (!GameManager.IsPlaying || Mouse.current == null) return;
+        if (!GameManager.IsPlaying) return;
 
-        // wasPressedThisFrame: una bomba por clic. Son pocas y no deben gastarse en ráfaga.
-        if (Mouse.current.rightButton.wasPressedThisFrame && Time.time >= nextBombTime)
+        // BombPressed solo vale en el frame de la pulsación: una bomba por clic. Son pocas y no deben gastarse en ráfaga.
+        if (ShipInput.BombPressed && Time.time >= nextBombTime)
         {
             nextBombTime = Time.time + cooldown;
             TryLaunch();

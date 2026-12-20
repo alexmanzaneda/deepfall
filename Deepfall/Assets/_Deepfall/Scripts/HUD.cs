@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 // Interfaz de la partida. Solo muestra datos: las reglas están en GameManager y PlayerHealth.
@@ -52,6 +51,7 @@ public class HUD : MonoBehaviour
     const float BarSpeed = 6f;
 
     Health boss;
+    ShipAim aim;
     float shieldShown = 1f;
     float bossShown = 1f;
     float messageUntil;
@@ -67,6 +67,7 @@ public class HUD : MonoBehaviour
 
     void Start()
     {
+        aim = player.GetComponent<ShipAim>();
         resumeButton.onClick.AddListener(GameManager.Instance.Resume);
         pauseMenuButton.onClick.AddListener(GameManager.Instance.GoToMenu);
         retryButton.onClick.AddListener(GameManager.Instance.Retry);
@@ -92,8 +93,9 @@ public class HUD : MonoBehaviour
             messageText.gameObject.SetActive(false);
 
         reticle.gameObject.SetActive(GameManager.IsPlaying);
-        if (Mouse.current != null)
-            reticle.position = Mouse.current.position.ReadValue();
+        // La posición la decide ShipAim: el cursor del ratón o el punto que marca el stick
+        if (aim != null)
+            reticle.position = aim.ScreenPoint;
     }
 
     static float Approach(float current, float target) =>

@@ -1,7 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-// Barrel roll con Espacio: una vuelta completa con impulso lateral e invulnerabilidad breve.
+// Barrel roll (Espacio o botón del mando): una vuelta completa con impulso lateral e invulnerabilidad breve.
 //
 // Este script no mueve ni gira la nave: solo calcula cuánto (Angle y SideVelocity).
 // Quien lo aplica es PlayerShipController, que ya escribe la posición y la inclinación en cada
@@ -42,9 +41,7 @@ public class BarrelRoll : MonoBehaviour
 
     void Update()
     {
-        var keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame
-            && GameManager.IsPlaying && Time.time >= startTime + cooldown)
+        if (ShipInput.RollPressed && GameManager.IsPlaying && Time.time >= startTime + cooldown)
             StartRoll();
 
         if (IsRolling) UpdateRoll();

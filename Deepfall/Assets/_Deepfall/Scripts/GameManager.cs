@@ -59,14 +59,15 @@ public class GameManager : MonoBehaviour
 
     void ReadKeys()
     {
-        var keyboard = Keyboard.current;
-        if (keyboard == null) return;
-
-        if (keyboard.escapeKey.wasPressedThisFrame)
+        // Esc o Start del mando
+        if (ShipInput.MenuPressed)
         {
             if (state == State.Playing) Pause();
             else if (state == State.Paused) Resume();
         }
+
+        var keyboard = Keyboard.current;
+        if (keyboard == null) return;
 
         // Teclas que pide el enunciado: 0 = inicio, 1 y 2 = checkpoints, 3 = boss
         if (keyboard.digit0Key.wasPressedThisFrame || keyboard.numpad0Key.wasPressedThisFrame) JumpTo(0);
@@ -133,7 +134,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         Cursor.visible = false;
         hud.ShowPause(false);
-        Sfx.Play(Sfx.Bank.uiClick); // también se sale con Esc, sin pasar por el botón
+        Sfx.Play(Sfx.Bank.uiClick); // también se sale con Esc o Start, sin pasar por el botón
     }
 
     public void Retry() => JumpTo(0);

@@ -1,8 +1,7 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Pantalla de créditos. Se vuelve al menú con el botón o con Esc.
+// Pantalla de créditos. Se vuelve al menú con el botón, con Esc o con Start del mando.
 public class CreditsScreen : MonoBehaviour
 {
     public Button menuButton;
@@ -15,7 +14,7 @@ public class CreditsScreen : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) GoToMenu();
+        if (ShipInput.MenuPressed) GoToMenu();
     }
 
     void GoToMenu() => ScreenFader.Load(SceneNames.Menu);
