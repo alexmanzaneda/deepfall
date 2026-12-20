@@ -7903,6 +7903,7 @@ MonoBehaviour:
   playButton: {fileID: 316977705}
   creditsButton: {fileID: 978616134}
   quitButton: {fileID: 1722690213}
+  helpText: {fileID: 1175036276}
 --- !u!114 &966842482
 MonoBehaviour:
   m_ObjectHideFlags: 0

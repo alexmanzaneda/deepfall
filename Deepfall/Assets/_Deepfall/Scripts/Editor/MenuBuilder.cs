@@ -31,7 +31,7 @@ public static class MenuBuilder
         menu.creditsButton = CreateButton(root, "Credits", "Credits", new Vector2(120, -125), Left);
         menu.quitButton = CreateButton(root, "Quit", "Quit", new Vector2(120, -230), Left);
 
-        CreateText(root, "Help",
+        menu.helpText = CreateText(root, "Help",
             "WASD move  ·  Mouse aim  ·  Left click laser  ·  Right click bomb  ·  Space barrel roll  ·  Esc pause",
             25, TextAnchor.LowerCenter, new Vector2(0.5f, 0f), new Vector2(0, 40), new Vector2(1800, 40));
 
