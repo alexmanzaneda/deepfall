@@ -2,6 +2,8 @@
 
 A 3D underwater rail shooter made in Unity. Pilot a small submarine down into the abyss, fight invented deep-sea monsters across three biomes and defeat a giant abyssal serpent at the bottom.
 
+**[▶ Play in your browser](https://alexmanzaneda.github.io/deepfall/)** (desktop, keyboard and mouse)
+
 ![Main menu](docs/memoria/images/menu.jpg)
 
 > University project for the **Videojocs** (Video Games) course at the [Facultat d'Informàtica de Barcelona](https://www.fib.upc.edu/) (UPC), 2026/27 fall semester. The assignment was a rail shooter inspired by the classic on-rails space shooters of the 90s, built in pairs in about four weeks.
@@ -52,7 +54,7 @@ docs/memoria/          Project report (LaTeX source and PDF, in Catalan)
 docs/metodologia/      Planning, sprints and meeting notes (in Spanish)
 ```
 
-To open it, add the `Deepfall/` folder in Unity Hub and open `Assets/_Deepfall/Scenes/MainMenu.unity`.
+To open it, add the `Deepfall/` folder in Unity Hub and open `Assets/_Deepfall/Scenes/MainMenu.unity`. The `Deepfall > Compilar versión web` menu builds the web version into `Deepfall/Builds/Web`, which is published on the `gh-pages` branch.
 
 ## Team
 
