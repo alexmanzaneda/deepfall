@@ -13,12 +13,24 @@ public static class ShipInput
     // Cuánto hay que empujar el stick derecho para que dispare.
     // Por debajo solo se apunta: así se puede afinar la puntería sin gastar tiros.
     const float StickFireThreshold = 0.6f;
+    // En pantalla no hay gatillo: basta con desplazar un poco el joystick derecho para disparar.
+    const float TouchFireThreshold = 0.25f;
+
+    // Grupos de bindings. En modo táctil solo se escucha el grupo del mando, que es el que
+    // imitan los controles en pantalla. Así un toque no cuenta también como clic de ratón.
+    const string KeyboardMouse = "KeyboardMouse";
+    const string Gamepad = "Gamepad";
 
     static InputAction move, aimStick, fire, bomb, roll, menu;
 
     // Qué se usó por última vez para apuntar. Con el ratón la retícula sigue al cursor;
     // con el stick, la retícula se coloca alrededor de la nave.
-    public static bool AimingWithStick { get; private set; }
+    // En modo táctil siempre se apunta con el joystick.
+    public static bool AimingWithStick => TouchMode || aimingWithStick;
+    static bool aimingWithStick;
+
+    // Lo activa TouchControls cuando el juego corre en un móvil.
+    public static bool TouchMode { get; private set; }
 
     // ---------- lo que leen los demás scripts ----------
 
@@ -30,12 +42,22 @@ public static class ShipInput
 
     // Se mantiene mientras se quiere disparar en ráfaga.
     public static bool FireHeld =>
-        fire.IsPressed() || (AimingWithStick && AimStick.magnitude >= StickFireThreshold);
+        fire.IsPressed() ||
+        (AimingWithStick && AimStick.magnitude >= (TouchMode ? TouchFireThreshold : StickFireThreshold));
 
     // Solo en el frame en que se pulsa: un toque = una bomba, un toque = un barrel roll.
     public static bool BombPressed => bomb.WasPressedThisFrame();
     public static bool RollPressed => roll.WasPressedThisFrame();
     public static bool MenuPressed => menu.WasPressedThisFrame();
+
+    // bindingMask filtra los bindings de una acción: con la máscara puesta, solo cuentan los que
+    // son del grupo indicado. Sin máscara (null) cuentan todos.
+    public static void SetTouchMode(bool on)
+    {
+        TouchMode = on;
+        InputBinding? mask = on ? InputBinding.MaskByGroup(Gamepad) : (InputBinding?)null;
+        foreach (var action in All()) action.bindingMask = mask;
+    }
 
     // ---------- creación de las acciones ----------
 
@@ -57,47 +79,41 @@ public static class ShipInput
         InputSystem.onAfterUpdate -= WatchMouse;
         DisposeAll();
         move = aimStick = fire = bomb = roll = menu = null;
-        AimingWithStick = false;
+        aimingWithStick = false;
+        TouchMode = false;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Init()
     {
+
         // Cada acción puede tener varios "bindings": los controles que la activan.
         // <Gamepad>/... vale para cualquier mando (Xbox, PlayStation...) y para los táctiles.
+        // WithGroup / el tercer parámetro de With dicen a qué grupo pertenece cada binding.
         move = new InputAction("Move", InputActionType.Value);
         move.AddCompositeBinding("2DVector")
-            .With("Up", "<Keyboard>/w")
-            .With("Down", "<Keyboard>/s")
-            .With("Left", "<Keyboard>/a")
-            .With("Right", "<Keyboard>/d");
-        move.AddBinding("<Gamepad>/leftStick");
-        move.AddBinding("<Gamepad>/dpad");
+            .With("Up", "<Keyboard>/w", KeyboardMouse)
+            .With("Down", "<Keyboard>/s", KeyboardMouse)
+            .With("Left", "<Keyboard>/a", KeyboardMouse)
+            .With("Right", "<Keyboard>/d", KeyboardMouse);
+        move.AddBinding("<Gamepad>/leftStick").WithGroup(Gamepad);
+        move.AddBinding("<Gamepad>/dpad").WithGroup(Gamepad);
 
         // El procesador "stickDeadzone" ignora los movimientos muy pequeños: los sticks reales
         // nunca vuelven exactamente al centro y la retícula temblaría.
-        aimStick = new InputAction("AimStick", InputActionType.Value,
-                                   "<Gamepad>/rightStick", processors: "stickDeadzone");
+        aimStick = new InputAction("AimStick", InputActionType.Value);
+        aimStick.AddBinding("<Gamepad>/rightStick", processors: "stickDeadzone").WithGroup(Gamepad);
 
         // Button: acciones de pulsar y soltar. Mantener el láser = mantener el botón.
-        fire = new InputAction("Fire", InputActionType.Button, "<Mouse>/leftButton");
-        fire.AddBinding("<Gamepad>/rightTrigger");
-
-        bomb = new InputAction("Bomb", InputActionType.Button, "<Mouse>/rightButton");
-        bomb.AddBinding("<Gamepad>/rightShoulder");
-        bomb.AddBinding("<Gamepad>/buttonEast");   // B en Xbox, círculo en PlayStation
-
-        roll = new InputAction("Roll", InputActionType.Button, "<Keyboard>/space");
-        roll.AddBinding("<Gamepad>/leftShoulder");
-        roll.AddBinding("<Gamepad>/buttonSouth");  // A en Xbox, equis en PlayStation
-
-        menu = new InputAction("Menu", InputActionType.Button, "<Keyboard>/escape");
-        menu.AddBinding("<Gamepad>/start");
+        fire = Button("Fire", "<Mouse>/leftButton", "<Gamepad>/rightTrigger");
+        bomb = Button("Bomb", "<Mouse>/rightButton", "<Gamepad>/rightShoulder", "<Gamepad>/buttonEast"); // B / círculo
+        roll = Button("Roll", "<Keyboard>/space", "<Gamepad>/leftShoulder", "<Gamepad>/buttonSouth");   // A / equis
+        menu = Button("Menu", "<Keyboard>/escape", "<Gamepad>/start");
 
         foreach (var action in All()) action.Enable();
 
         // Cambio de modo de apuntado: gana el último que se haya tocado.
-        aimStick.performed += _ => AimingWithStick = true;
+        aimStick.performed += _ => aimingWithStick = true;
         InputSystem.onAfterUpdate += WatchMouse;
     }
 
@@ -105,9 +121,18 @@ public static class ShipInput
     static void WatchMouse()
     {
         var mouse = Mouse.current;
-        if (mouse == null || !AimingWithStick) return;
+        if (mouse == null || !aimingWithStick || TouchMode) return;
         if (mouse.delta.ReadValue().sqrMagnitude > 4f || mouse.leftButton.wasPressedThisFrame)
-            AimingWithStick = false;
+            aimingWithStick = false;
+    }
+
+    // Acción de botón: el primer binding es de teclado o ratón y el resto, del mando.
+    static InputAction Button(string name, string keyboardMouse, params string[] gamepad)
+    {
+        var action = new InputAction(name, InputActionType.Button);
+        action.AddBinding(keyboardMouse).WithGroup(KeyboardMouse);
+        foreach (var path in gamepad) action.AddBinding(path).WithGroup(Gamepad);
+        return action;
     }
 
     static InputAction[] All() => new[] { move, aimStick, fire, bomb, roll, menu };

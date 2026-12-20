@@ -176,6 +176,7 @@ public static class GameBaseBuilder
         hud.victoryPanel = victory.gameObject;
 
         CreateEventSystem();
+        TouchControlsBuilder.Build(root); // joysticks y botones para móvil, apagados en PC
         return hud;
     }
 
