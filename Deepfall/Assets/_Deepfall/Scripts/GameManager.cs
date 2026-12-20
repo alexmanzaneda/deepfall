@@ -59,6 +59,10 @@ public class GameManager : MonoBehaviour
 
     void ReadKeys()
     {
+        // En vertical, la página tapa el juego con el aviso de girar el móvil: pausamos para que
+        // la nave no siga sola mientras tanto. Al volver a horizontal se reanuda con el botón.
+        if (state == State.Playing && TouchControls.Enabled && Screen.height > Screen.width) Pause();
+
         // Esc o Start del mando
         if (ShipInput.MenuPressed)
         {
