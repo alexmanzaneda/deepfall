@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#02121c">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <!-- El juego ocupa toda la ventana, en ordenador y en móvil -->
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+    <!-- Pantalla de carga: se quita cuando el juego arranca -->
+    <div id="loading">
+      <div class="title">DEEPFALL</div>
+      <div class="bar"><div id="progress"></div></div>
+      <div class="hint" id="loading-hint">Loading the abyss...</div>
+    </div>
+
+    <!-- Solo en móvil y en vertical (ver style.css): el juego se juega en horizontal -->
+    <div id="rotate">
+      <div class="phone"></div>
+      <div class="hint">Rotate your device to play</div>
+    </div>
+
+    <!-- Pantalla completa: en el móvil esconde las barras del navegador -->
+    <button id="fullscreen" title="Fullscreen" aria-label="Fullscreen"></button>
+
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobile) document.body.classList.add("mobile");
+
+      var canvas = document.querySelector("#unity-canvas");
+      var progress = document.querySelector("#progress");
+      var loading = document.querySelector("#loading");
+
+      // Las pantallas de los móviles tienen 2 o 3 píxeles reales por cada píxel CSS. Dibujar a esa
+      // resolución es muy caro para la GPU de un teléfono: con 1,5 se ve nítido y va fluido.
+      var pixelRatio = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+
+      createUnityInstance(canvas, {
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_WASM
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        devicePixelRatio: pixelRatio,
+      }, function (value) {
+        progress.style.width = Math.round(value * 100) + "%";
+      }).then(function () {
+        loading.classList.add("done");
+      }).catch(function (message) {
+        document.querySelector("#loading-hint").textContent = message;
+      });
+
+      // Pantalla completa. En Android, además, se intenta bloquear la orientación en horizontal.
+      // iPhone no deja poner una página en pantalla completa: ahí el botón no aparece.
+      var fullscreenButton = document.querySelector("#fullscreen");
+      if (!document.documentElement.requestFullscreen) fullscreenButton.style.display = "none";
+      fullscreenButton.addEventListener("click", function () {
+        if (document.fullscreenElement) { document.exitFullscreen(); return; }
+        document.documentElement.requestFullscreen().then(function () {
+          if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
+        }).catch(function () {});
+      });
+    </script>
+  </body>
+</html>

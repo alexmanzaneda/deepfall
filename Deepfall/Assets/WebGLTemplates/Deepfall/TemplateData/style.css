@@ -1,0 +1,138 @@
+/* Plantilla web de Deepfall: mismos colores que la interfaz del juego (cristal oscuro y cian). */
+
+@font-face {
+  font-family: "Deepfall";
+  src: url("deepfall.ttf") format("truetype");
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #02121c;
+  font-family: "Deepfall", sans-serif;
+  color: #73fff2;
+  /* Que un toque largo no seleccione texto ni abra menús encima del juego */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+#unity-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #02121c;
+}
+
+/* ---------- carga ---------- */
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5vh;
+  background: radial-gradient(circle at 50% 30%, #0b4a63 0%, #02121c 70%);
+  transition: opacity 0.6s;
+}
+
+#loading.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.title {
+  font-size: min(16vw, 20vh);
+  letter-spacing: 0.05em;
+  color: #9ff6ff;
+  text-shadow: 0.04em 0.05em 0 rgba(0, 10, 20, 0.8);
+}
+
+.bar {
+  width: min(60vw, 520px);
+  height: 14px;
+  padding: 4px;
+  border: 2px solid rgba(115, 255, 242, 0.75);
+  background: rgba(2, 18, 28, 0.85);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px),
+                     calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+
+#progress {
+  width: 0;
+  height: 100%;
+  background: #73fff2;
+  transition: width 0.2s;
+}
+
+.hint {
+  font-size: clamp(14px, 2.4vh, 22px);
+  color: #cdeef0;
+}
+
+/* ---------- girar el móvil ---------- */
+
+#rotate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4vh;
+  background: #02121c;
+}
+
+/* Solo en móvil y en vertical */
+@media (orientation: portrait) {
+  body.mobile #rotate { display: flex; }
+}
+
+.phone {
+  width: 70px;
+  height: 120px;
+  border: 4px solid #73fff2;
+  border-radius: 12px;
+  animation: turn 2.2s ease-in-out infinite;
+}
+
+@keyframes turn {
+  0%, 25% { transform: rotate(0deg); }
+  55%, 100% { transform: rotate(-90deg); }
+}
+
+/* ---------- pantalla completa ---------- */
+
+#fullscreen {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(115, 255, 242, 0.6);
+  background: rgba(2, 18, 28, 0.6) center / 18px no-repeat;
+  /* Cuatro esquinas: el icono típico de pantalla completa */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%2373fff2' stroke-width='2'%3E%3Cpath d='M1 6V1h5M12 1h5v5M17 12v5h-5M6 17H1v-5'/%3E%3C/svg%3E");
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+#fullscreen:hover { opacity: 1; }
+
+/* En el móvil, en la esquina inferior izquierda: abajo a la derecha están los botones, arriba
+   la pausa y la barra del boss, y en el centro de abajo la línea de ayuda del menú */
+body.mobile #fullscreen {
+  right: auto;
+  left: 8px;
+  bottom: 8px;
+}

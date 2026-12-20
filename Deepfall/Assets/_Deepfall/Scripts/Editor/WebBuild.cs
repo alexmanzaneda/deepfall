@@ -20,6 +20,9 @@ public static class WebBuild
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
         PlayerSettings.WebGL.decompressionFallback = true;
         PlayerSettings.WebGL.dataCaching = true;
+        // Plantilla propia (Assets/WebGLTemplates/Deepfall): pantalla completa, carga con la
+        // tipografía del juego y aviso de girar el móvil.
+        PlayerSettings.WebGL.template = "PROJECT:Deepfall";
 
         string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
         BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
